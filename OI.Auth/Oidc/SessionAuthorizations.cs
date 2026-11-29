@@ -17,7 +17,7 @@ public sealed class SessionAuthorizations(
     TimeProvider clock) : IUserSessionRevoker
 {
     /// <summary>The authorization property that holds the sign-in session id.</summary>
-    public const string SessionProperty = "oi_sid";
+    public const string SESSION_PROPERTY = "oi_sid";
 
     /// <summary>
     /// The id of this user's authorization for this client in this sign-in session, creating it if it does not exist.
@@ -53,7 +53,7 @@ public sealed class SessionAuthorizations(
         {
             descriptor.Scopes.Add(scope);
         }
-        descriptor.Properties[SessionProperty] = JsonSerializer.SerializeToElement(sessionId);
+        descriptor.Properties[SESSION_PROPERTY] = JsonSerializer.SerializeToElement(sessionId);
 
         object created = await authorizations.CreateAsync(descriptor, cancellationToken);
         return await authorizations.GetIdAsync(created, cancellationToken)
@@ -92,7 +92,7 @@ public sealed class SessionAuthorizations(
     private async Task<bool> BelongsToSessionAsync(object authorization, string sessionId, CancellationToken cancellationToken)
     {
         var properties = await authorizations.GetPropertiesAsync(authorization, cancellationToken);
-        return properties.TryGetValue(SessionProperty, out JsonElement value)
+        return properties.TryGetValue(SESSION_PROPERTY, out JsonElement value)
                && value.ValueKind == JsonValueKind.String
                && string.Equals(value.GetString(), sessionId, StringComparison.Ordinal);
     }

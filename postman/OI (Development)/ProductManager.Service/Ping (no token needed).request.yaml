@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: "{{productUrl}}/api/Ping"
+method: GET
+auth:
+  type: noauth
+order: 1000

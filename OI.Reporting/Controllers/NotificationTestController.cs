@@ -22,9 +22,9 @@ public class NotificationTestController(
     
     
     // hard coded on purpose: this step is about the plumbing, not the content
-    public const string MessageType = "success";
-    public const string MessageTitle = "Hello from Reporting";
-    public const string MessageBody = "This message was sent by the Reporting API through the central hub, just for you.";
+    public const string MESSAGE_TYPE = "success";
+    public const string MESSAGE_TITLE = "Hello from Reporting";
+    public const string MESSAGE_BODY = "This message was sent by the Reporting API through the central hub, just for you.";
 
     /// <summary>Sends a fixed test message to the person who called, on every browser tab they have open.</summary>
     /// <returns>200 when the hub accepted the message; 503 when the hub could not be reached.</returns>
@@ -39,7 +39,7 @@ public class NotificationTestController(
             return Unauthorized();
         }
         bool accepted = await _notificationPublisher.PublishAsync(
-            NotificationTarget.User(_clientContext.UserId), MessageType, MessageTitle, MessageBody, cancellationToken);
+            NotificationTarget.User(_clientContext.UserId), MESSAGE_TYPE, MESSAGE_TITLE, MESSAGE_BODY, cancellationToken);
 
         if (!accepted)
         {

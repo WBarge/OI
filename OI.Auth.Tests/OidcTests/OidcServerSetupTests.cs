@@ -184,7 +184,7 @@ public class OidcServerSetupTests
         }).Build());
         using ServiceProvider provider = services.BuildServiceProvider();
 
-        var cookie = provider.GetRequiredService<IOptionsMonitor<Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions>>().Get(SessionCookie.Scheme);
+        var cookie = provider.GetRequiredService<IOptionsMonitor<Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions>>().Get(SessionCookie.SCHEME);
 
         cookie.ExpireTimeSpan.Should().Be(TimeSpan.FromHours(5));
         cookie.SlidingExpiration.Should().BeTrue();

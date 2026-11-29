@@ -18,7 +18,7 @@ public sealed class ClaimsClientContextFactory : IClientContextFactory
         // Only a person's token makes a client context. Another application's service token is valid too
         // (it is how Reporting talks to the hub), but it must never be mistaken for a user.
         bool isUserToken = user.Identity?.IsAuthenticated == true
-                           && user.HasClaim(OiAuthSetup.TokenUseClaim, OiAuthSetup.UserToken);
+                           && user.HasClaim(OiAuthSetup.TOKEN_USE_CLAIM, OiAuthSetup.USER_TOKEN);
         string? userId = user.FindFirst("sub")?.Value;
         if (!isUserToken || string.IsNullOrWhiteSpace(userId))
         {

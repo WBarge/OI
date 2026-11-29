@@ -26,7 +26,7 @@ public sealed class HubNotificationPublisher(
         try
         {
             string token = await tokens.GetTokenAsync(cancellationToken);
-            HttpClient client = httpClientFactory.CreateClient(IntegrationDi.HubClient);
+            HttpClient client = httpClientFactory.CreateClient(IntegrationDi.HUB_CLIENT);
 
             using HttpRequestMessage request = new(HttpMethod.Post, "api/publish")
             {

@@ -86,10 +86,10 @@ public class IdentityPasswordServiceTests
     [Test, Description("Verify should work with passwords that contain non-ASCII characters")]
     public void Verify_WorksWithUnicodePasswords()
     {
-        const string password = "pässwörd-日本語-🔐-12345";
-        string hash = _sut.Hash(password);
+        const string PASSWORD = "pässwörd-日本語-🔐-12345";
+        string hash = _sut.Hash(PASSWORD);
 
-        _sut.Verify(hash, password).Should().BeTrue();
+        _sut.Verify(hash, PASSWORD).Should().BeTrue();
         _sut.Verify(hash, "passwörd-日本語-🔐-12345").Should().BeFalse();
     }
 

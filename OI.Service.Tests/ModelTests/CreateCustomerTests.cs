@@ -48,7 +48,7 @@ public class CreateCustomerTests
     [Test, Description("CreateCustomer should deserialize a camelCase JSON body with every value")]
     public void CreateCustomer_DeserializesCamelCaseJson()
     {
-        const string json = """
+        const string JSON = """
             {
               "lastName": "Smith",
               "firstName": "Jane",
@@ -66,7 +66,7 @@ public class CreateCustomerTests
             }
             """;
 
-        CreateCustomer? sut = JsonSerializer.Deserialize<CreateCustomer>(json, WebOptions);
+        CreateCustomer? sut = JsonSerializer.Deserialize<CreateCustomer>(JSON, WebOptions);
 
         sut.Should().NotBeNull();
         sut!.LastName.Should().Be("Smith");

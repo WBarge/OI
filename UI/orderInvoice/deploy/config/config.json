@@ -21,5 +21,5 @@
   "companyContactPhone": "(555) 987-6543",
   "defaultShippingAmount": 0.00,
   "forceEstimateCreation": true,
-  "taxRate": 0.09
+  "taxRate": 0.065
 }

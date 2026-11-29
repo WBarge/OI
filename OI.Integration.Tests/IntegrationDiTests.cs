@@ -23,8 +23,8 @@ public class IntegrationDiTests
     [Test, Description("The client names should be stable, because configuration and tests refer to them")]
     public void ClientNames_AreStable()
     {
-        IntegrationDi.AuthClient.Should().Be("oi-auth");
-        IntegrationDi.HubClient.Should().Be("oi-hub");
+        IntegrationDi.AUTH_CLIENT.Should().Be("oi-auth");
+        IntegrationDi.HUB_CLIENT.Should().Be("oi-hub");
     }
 
     [Test, Description("AddNotificationPublisher should throw when Auth:Authority is not configured")]
@@ -100,7 +100,7 @@ public class IntegrationDiTests
         services.AddNotificationPublisher(FullConfig());
         using ServiceProvider provider = services.BuildServiceProvider();
 
-        HttpClient client = provider.GetRequiredService<IHttpClientFactory>().CreateClient(IntegrationDi.AuthClient);
+        HttpClient client = provider.GetRequiredService<IHttpClientFactory>().CreateClient(IntegrationDi.AUTH_CLIENT);
 
         client.BaseAddress.Should().Be(new Uri("https://auth.test/"));
     }
@@ -112,7 +112,7 @@ public class IntegrationDiTests
         services.AddNotificationPublisher(FullConfig());
         using ServiceProvider provider = services.BuildServiceProvider();
 
-        HttpClient client = provider.GetRequiredService<IHttpClientFactory>().CreateClient(IntegrationDi.HubClient);
+        HttpClient client = provider.GetRequiredService<IHttpClientFactory>().CreateClient(IntegrationDi.HUB_CLIENT);
 
         client.BaseAddress.Should().Be(new Uri("https://hub.test/"));
     }
@@ -127,8 +127,8 @@ public class IntegrationDiTests
         using ServiceProvider provider = services.BuildServiceProvider();
         IHttpClientFactory factory = provider.GetRequiredService<IHttpClientFactory>();
 
-        factory.CreateClient(IntegrationDi.AuthClient).BaseAddress.Should().Be(new Uri("https://auth.test/"));
-        factory.CreateClient(IntegrationDi.HubClient).BaseAddress.Should().Be(new Uri("https://hub.test/"));
+        factory.CreateClient(IntegrationDi.AUTH_CLIENT).BaseAddress.Should().Be(new Uri("https://auth.test/"));
+        factory.CreateClient(IntegrationDi.HUB_CLIENT).BaseAddress.Should().Be(new Uri("https://hub.test/"));
     }
 
     [Test, Description("AddNotificationPublisher should keep a clock the application registered first")]

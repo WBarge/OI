@@ -37,7 +37,7 @@ public class PublishControllerEventTests
     public async Task Publish_PassesTheEventAndCorrelationIdOn()
     {
         PublishRequest request = new(NotificationTargetKind.User, "user-1", null, "success", "Estimate Generated", "Done",
-            NotificationEvents.ReportReady, "3f2504e0-4f89-11d3-9a0c-0305e82c3301");
+            NotificationEvents.REPORT_READY, "3f2504e0-4f89-11d3-9a0c-0305e82c3301");
 
         IActionResult result = await _sut.Publish(request, Ct);
 

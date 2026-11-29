@@ -75,7 +75,7 @@ public class LoginModel(IAuthManager authManager, IOptions<BrandingOptions> bran
 
         string sessionId = Guid.NewGuid().ToString("N");
         await HttpContext.SignInAsync(
-            SessionCookie.Scheme,
+            SessionCookie.SCHEME,
             SessionCookie.CreatePrincipal(user.Id, sessionId),
             new AuthenticationProperties { IsPersistent = true });   // lasts Oidc:SessionHours, sliding
 

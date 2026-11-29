@@ -76,7 +76,7 @@ public class LoginModelTests
 
         _auth.Verify(a => a.SignInAsync(
             _http,
-            SessionCookie.Scheme,
+            SessionCookie.SCHEME,
             It.Is<ClaimsPrincipal>(p => p.FindFirst("sub")!.Value == "user-42" && !string.IsNullOrEmpty(p.FindFirst("sid")!.Value)),
             It.Is<AuthenticationProperties>(p => p.IsPersistent)), Times.Once);
     }
@@ -114,7 +114,7 @@ public class LoginModelTests
 
         result.Should().BeOfType<PageResult>();
         model.SignedIn.Should().BeTrue();
-        _auth.Verify(a => a.SignInAsync(It.IsAny<HttpContext>(), SessionCookie.Scheme, It.IsAny<ClaimsPrincipal>(), It.IsAny<AuthenticationProperties?>()), Times.Once);
+        _auth.Verify(a => a.SignInAsync(It.IsAny<HttpContext>(), SessionCookie.SCHEME, It.IsAny<ClaimsPrincipal>(), It.IsAny<AuthenticationProperties?>()), Times.Once);
     }
 
     [Test, Description("OnPostAsync should trim the email before checking it")]

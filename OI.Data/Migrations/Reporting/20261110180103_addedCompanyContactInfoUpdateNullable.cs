@@ -5,7 +5,7 @@
 namespace OI.Data.Migrations.Reporting
 {
     /// <inheritdoc />
-    public partial class addedCompanyContactInfoUpdateNullable : Migration
+    public partial class AddedCompanyContactInfoUpdateNullable : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

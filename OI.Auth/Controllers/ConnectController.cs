@@ -42,8 +42,8 @@ public sealed class ConnectController(
         OpenIddictRequest request = HttpContext.GetOpenIddictServerRequest()
             ?? throw new InvalidOperationException("The OpenID Connect request cannot be retrieved.");
 
-        AuthenticateResult session = await HttpContext.AuthenticateAsync(SessionCookie.Scheme);
-        string? userId = session.Succeeded ? session.Principal!.FindFirst(SessionCookie.SubjectClaim)?.Value : null;
+        AuthenticateResult session = await HttpContext.AuthenticateAsync(SessionCookie.SCHEME);
+        string? userId = session.Succeeded ? session.Principal!.FindFirst(SessionCookie.SUBJECT_CLAIM)?.Value : null;
 
         // Every visit re-checks the user: a deleted, disabled or locked account must not get a code from an old cookie.
         IAuthUser? user = userId is null ? null : await authManager.FindActiveUserAsync(userId, cancellationToken);
@@ -51,7 +51,7 @@ public sealed class ConnectController(
         {
             if (session.Succeeded)
             {
-                await HttpContext.SignOutAsync(SessionCookie.Scheme);
+                await HttpContext.SignOutAsync(SessionCookie.SCHEME);
             }
 
             if (request.HasPromptValue(PromptValues.None))
@@ -67,10 +67,10 @@ public sealed class ConnectController(
                 {
                     RedirectUri = Request.PathBase + Request.Path + QueryString.Create(Request.HasFormContentType ? Request.Form : Request.Query),
                 },
-                SessionCookie.Scheme);
+                SessionCookie.SCHEME);
         }
 
-        string sessionId = session.Principal!.FindFirst(SessionCookie.SessionClaim)?.Value ?? Guid.NewGuid().ToString("N");
+        string sessionId = session.Principal!.FindFirst(SessionCookie.SESSION_CLAIM)?.Value ?? Guid.NewGuid().ToString("N");
         var scopes = request.GetScopes();
 
         ClaimsIdentity identity = UserIdentityBuilder.Create(user, scopes, jwtOptions.Value.Audience);
@@ -119,17 +119,17 @@ public sealed class ConnectController(
     [EnableRateLimiting("login-page")]
     public async Task<IActionResult> Logout(CancellationToken cancellationToken)
     {
-        AuthenticateResult session = await HttpContext.AuthenticateAsync(SessionCookie.Scheme);
+        AuthenticateResult session = await HttpContext.AuthenticateAsync(SessionCookie.SCHEME);
         if (session.Succeeded)
         {
-            string? userId = session.Principal!.FindFirst(SessionCookie.SubjectClaim)?.Value;
-            string? sessionId = session.Principal.FindFirst(SessionCookie.SessionClaim)?.Value;
+            string? userId = session.Principal!.FindFirst(SessionCookie.SUBJECT_CLAIM)?.Value;
+            string? sessionId = session.Principal.FindFirst(SessionCookie.SESSION_CLAIM)?.Value;
             if (userId is not null && sessionId is not null)
             {
                 int revoked = await sessions.RevokeSessionAsync(userId, sessionId, cancellationToken);
                 logger.LogInformation("Sign-out ended {Count} authorization(s) for user {UserId}", revoked, userId);
             }
-            await HttpContext.SignOutAsync(SessionCookie.Scheme);
+            await HttpContext.SignOutAsync(SessionCookie.SCHEME);
         }
 
         // OpenIddict redirects to the (registered) post_logout_redirect_uri, or to this address when none was asked for.

@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: 99ebbb90-0e50-42d4-b844-f1f1159d36b4
+
+localResources:
+  collections:
+    - ../OI (Development)
+  environments:
+    - ../OI Development.environment.yaml

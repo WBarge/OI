@@ -13,9 +13,9 @@ namespace OI.Integration.Security;
 /// </summary>
 public static class OiAuthSetup
 {
-    public const string TokenUseClaim = "token_use";
-    public const string UserToken = "user";
-    public const string ServiceToken = "service";
+    public const string TOKEN_USE_CLAIM = "token_use";
+    public const string USER_TOKEN = "user";
+    public const string SERVICE_TOKEN = "service";
 
     /// <summary>Reads Auth:Authority (e.g. https://localhost:7300) and Auth:Audience (default "oi").</summary>
     public static AuthenticationBuilder AddOiJwtBearer(this IServiceCollection services, IConfiguration configuration)
@@ -64,7 +64,7 @@ public static class OiAuthSetup
         {
             AuthorizationPolicy userOnly = new AuthorizationPolicyBuilder()
                 .RequireAuthenticatedUser()
-                .RequireClaim(TokenUseClaim, UserToken)
+                .RequireClaim(TOKEN_USE_CLAIM, USER_TOKEN)
                 .Build();
             o.DefaultPolicy = userOnly;
             o.FallbackPolicy = userOnly;

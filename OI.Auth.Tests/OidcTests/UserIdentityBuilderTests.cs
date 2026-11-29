@@ -23,7 +23,7 @@ public class UserIdentityBuilderTests
         identity.GetClaim(Claims.Name).Should().Be("Pat Example");
         identity.GetClaim(Claims.Email).Should().Be("pat@example.com");
         identity.GetClaims(Claims.Role).ToArray().Should().BeEquivalentTo("Admin", "User");
-        identity.GetClaim(UserIdentityBuilder.TokenUseClaim).Should().Be("user");
+        identity.GetClaim(UserIdentityBuilder.TOKEN_USE_CLAIM).Should().Be("user");
     }
 
     [Test, Description("Create should name the audience the APIs require, whatever scopes were asked for")]
@@ -82,7 +82,7 @@ public class UserIdentityBuilderTests
         identity.FindAll(type).Select(c => c.Value).Should().NotContain(value);
         identity.GetClaim(Claims.Subject).Should().Be("user-1");
         identity.GetClaims(Claims.Role).ToArray().Should().Equal("User");
-        identity.GetClaim(UserIdentityBuilder.TokenUseClaim).Should().Be("user");
+        identity.GetClaim(UserIdentityBuilder.TOKEN_USE_CLAIM).Should().Be("user");
     }
 
     // ---- destinations
@@ -92,27 +92,27 @@ public class UserIdentityBuilderTests
     {
         ClaimsIdentity identity = UserIdentityBuilder.Create(TestUsers.Make(roles: ["Admin"], claims: [("group", "sales")]), ["openid", "profile", "email"], "oi");
 
-        DestinationsOf(identity, Claims.Role).Should().Equal(Destinations_.AccessToken);
-        DestinationsOf(identity, "group").Should().Equal(Destinations_.AccessToken);
-        DestinationsOf(identity, UserIdentityBuilder.TokenUseClaim).Should().Equal(Destinations_.AccessToken);
+        DestinationsOf(identity, Claims.Role).Should().Equal(Destinations.ACCESS_TOKEN);
+        DestinationsOf(identity, "group").Should().Equal(Destinations.ACCESS_TOKEN);
+        DestinationsOf(identity, UserIdentityBuilder.TOKEN_USE_CLAIM).Should().Equal(Destinations.ACCESS_TOKEN);
     }
 
     [Test, Description("The name should go into the ID token only when the profile scope was granted")]
     public void Destinations_NameFollowsTheProfileScope()
     {
         DestinationsOf(UserIdentityBuilder.Create(TestUsers.Make(), ["openid", "profile"], "oi"), Claims.Name)
-            .Should().BeEquivalentTo(Destinations_.AccessToken, Destinations_.IdentityToken);
+            .Should().BeEquivalentTo(Destinations.ACCESS_TOKEN, Destinations.IDENTITY_TOKEN);
         DestinationsOf(UserIdentityBuilder.Create(TestUsers.Make(), ["openid"], "oi"), Claims.Name)
-            .Should().Equal(Destinations_.AccessToken);
+            .Should().Equal(Destinations.ACCESS_TOKEN);
     }
 
     [Test, Description("The email should go into the ID token only when the email scope was granted")]
     public void Destinations_EmailFollowsTheEmailScope()
     {
         DestinationsOf(UserIdentityBuilder.Create(TestUsers.Make(), ["openid", "email"], "oi"), Claims.Email)
-            .Should().BeEquivalentTo(Destinations_.AccessToken, Destinations_.IdentityToken);
+            .Should().BeEquivalentTo(Destinations.ACCESS_TOKEN, Destinations.IDENTITY_TOKEN);
         DestinationsOf(UserIdentityBuilder.Create(TestUsers.Make(), ["openid"], "oi"), Claims.Email)
-            .Should().Equal(Destinations_.AccessToken);
+            .Should().Equal(Destinations.ACCESS_TOKEN);
     }
 
     // ---- renewal
@@ -140,8 +140,8 @@ public class UserIdentityBuilderTests
 }
 
 // OpenIddict's constants class is "Destinations"; this alias keeps the test file's own helper method named Destinations.
-internal static class Destinations_
+internal static class Destinations
 {
-    public const string AccessToken = OpenIddictConstants.Destinations.AccessToken;
-    public const string IdentityToken = OpenIddictConstants.Destinations.IdentityToken;
+    public const string ACCESS_TOKEN = OpenIddictConstants.Destinations.AccessToken;
+    public const string IDENTITY_TOKEN = OpenIddictConstants.Destinations.IdentityToken;
 }

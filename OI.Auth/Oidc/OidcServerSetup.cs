@@ -19,7 +19,7 @@ namespace OI.Auth.Oidc;
 public static class OidcServerSetup
 {
     /// <summary>The cookie's name in the browser.</summary>
-    public const string CookieName = "oi.auth.session";
+    public const string COOKIE_NAME = "oi.auth.session";
 
     /// <summary>Registers OpenIddict, the sign-in cookie and the services that go with them.</summary>
     public static IServiceCollection AddOiSignIn(this IServiceCollection services, IConfiguration configuration)
@@ -88,16 +88,16 @@ public static class OidcServerSetup
                 });
 
         services.AddAuthentication()
-            .AddCookie(SessionCookie.Scheme, options =>
+            .AddCookie(SessionCookie.SCHEME, options =>
             {
-                options.Cookie.Name = CookieName;
+                options.Cookie.Name = COOKIE_NAME;
                 options.Cookie.HttpOnly = true;
                 options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
                 options.Cookie.SameSite = SameSiteMode.Lax;   // sent when a UI sends the browser here, not on requests made by other sites' scripts
                 options.LoginPath = "/account/login";
                 options.SlidingExpiration = true;
             });
-        services.AddOptions<CookieAuthenticationOptions>(SessionCookie.Scheme)
+        services.AddOptions<CookieAuthenticationOptions>(SessionCookie.SCHEME)
             .Configure<IOptions<OidcOptions>>((cookie, oidc) =>
                 cookie.ExpireTimeSpan = TimeSpan.FromHours(Math.Max(1, oidc.Value.SessionHours)));
 

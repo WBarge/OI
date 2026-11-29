@@ -7,8 +7,8 @@ namespace OI.Glue.Notifications;
 public static class NotificationEvents
 {
     /// <summary>A report finished and can be downloaded. The correlation id is the report id.</summary>
-    public const string ReportReady = "report.ready";
+    public const string REPORT_READY = "report.ready";
 
     /// <summary>A report could not be generated. The correlation id is the report id.</summary>
-    public const string ReportFailed = "report.failed";
+    public const string REPORT_FAILED = "report.failed";
 }

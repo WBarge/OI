@@ -73,9 +73,9 @@ public class UpdateOrderAndFilterMetaDataTests
     [Test, Description("FilterMetaData should be read from the camelCase names the client sends")]
     public void FilterMetaData_DeserialisesTheClientNames()
     {
-        const string json = """{"searchValue":"Smith","matchMode":"startsWith","logicalOperator":"or"}""";
+        const string JSON = """{"searchValue":"Smith","matchMode":"startsWith","logicalOperator":"or"}""";
 
-        FilterMetaData? sut = JsonConvert.DeserializeObject<FilterMetaData>(json);
+        FilterMetaData? sut = JsonConvert.DeserializeObject<FilterMetaData>(JSON);
 
         sut!.SearchValue.Should().Be("Smith");
         sut.MatchMode.Should().Be("startsWith");

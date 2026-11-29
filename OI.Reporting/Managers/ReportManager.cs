@@ -194,7 +194,7 @@ public class ReportManager(ILogger<ReportManager> logger, IReportFactory reportF
         string message = $"{reportName} failed to generate by User: {userName}. Contact support or your administrator for assistance.";
 
         await _notificationPublisher.PublishEventAsync(NotificationTarget.User(userId), ERROR_MESSAGE_TYPE, title, message,
-            NotificationEvents.ReportFailed, reportId.ToString(), token);
+            NotificationEvents.REPORT_FAILED, reportId.ToString(), token);
     }
 
     /// <summary>
@@ -212,7 +212,7 @@ public class ReportManager(ILogger<ReportManager> logger, IReportFactory reportF
         string message = $"{reportName} was generated successfully by User: {userName}";
             
         bool accepted = await _notificationPublisher.PublishEventAsync(NotificationTarget.User(userId), SUCCESS_MESSAGE_TYPE, title, message,
-            NotificationEvents.ReportReady, reportId.ToString(), token);
+            NotificationEvents.REPORT_READY, reportId.ToString(), token);
 
         if (!accepted)
         {

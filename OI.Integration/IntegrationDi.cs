@@ -8,8 +8,8 @@ namespace OI.Integration;
 
 public static class IntegrationDi
 {
-    public const string AuthClient = "oi-auth";
-    public const string HubClient = "oi-hub";
+    public const string AUTH_CLIENT = "oi-auth";
+    public const string HUB_CLIENT = "oi-hub";
 
     /// <summary>
     /// Registers INotificationPublisher. Needs these settings:
@@ -24,8 +24,8 @@ public static class IntegrationDi
         string hub = configuration["Hub:BaseUrl"] ?? throw new InvalidOperationException("Hub:BaseUrl is not configured.");
 
         services.Configure<IntegrationOptions>(configuration.GetSection("Integration"));
-        services.AddHttpClient(AuthClient, c => c.BaseAddress = new Uri(authority.TrimEnd('/') + "/"));
-        services.AddHttpClient(HubClient, c => c.BaseAddress = new Uri(hub.TrimEnd('/') + "/"));
+        services.AddHttpClient(AUTH_CLIENT, c => c.BaseAddress = new Uri(authority.TrimEnd('/') + "/"));
+        services.AddHttpClient(HUB_CLIENT, c => c.BaseAddress = new Uri(hub.TrimEnd('/') + "/"));
 
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton<ServiceTokenProvider>();

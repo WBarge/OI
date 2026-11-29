@@ -1,0 +1,7 @@
+$kind: http-request
+description: "Public. The OpenID Connect settings: endpoints, issuer, supported scopes."
+url: "{{authUrl}}/.well-known/openid-configuration"
+method: GET
+auth:
+  type: noauth
+order: 2000

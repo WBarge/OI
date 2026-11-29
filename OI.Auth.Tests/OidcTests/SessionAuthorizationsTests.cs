@@ -64,7 +64,7 @@ public class SessionAuthorizationsTests
         created.Status.Should().Be(Statuses.Valid);
         created.CreationDate.Should().Be(Now);
         created.Scopes.Should().BeEquivalentTo("openid", "profile");
-        created.Properties[SessionAuthorizations.SessionProperty].GetString().Should().Be("sid-1");
+        created.Properties[SessionAuthorizations.SESSION_PROPERTY].GetString().Should().Be("sid-1");
     }
 
     [Test, Description("EnsureAsync should create an authorization when the user has none at all")]

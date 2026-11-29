@@ -1,0 +1,22 @@
+name: OI Development
+values:
+  - key: authUrl
+    value: 'https://localhost:7300'
+  - key: serviceUrl
+    value: 'https://localhost:7128'
+  - key: reportingUrl
+    value: 'https://localhost:7267'
+  - key: productUrl
+    value: 'https://localhost:7253'
+  - key: hubUrl
+    value: 'https://localhost:7400'
+  - key: clientId
+    value: postman-dev
+  - key: email
+    value: ''
+  - key: password
+    value: ''
+  - key: accessToken
+    value: ''
+  - key: accessTokenExpiresAt
+    value: '0'

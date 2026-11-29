@@ -1,0 +1,42 @@
+$kind: collection
+description: Calls to the OI APIs with a token fetched automatically from OI.Auth (the Development-only password grant, client postman-dev). Select the environment 'OI Development' and fill in email and password.
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      // Gets an access token for the Development password grant (client "postman-dev") when there is none, or it is about to run out.
+      // Needs OI.Auth in Development with Oidc:PasswordGrantEnabled = true. See "how it works" for the setup.
+      const expiresAt = Number(pm.environment.get('accessTokenExpiresAt') || 0);
+      if (pm.environment.get('accessToken') && Date.now() < expiresAt - 60000) {
+          return;   // the token we have is still good
+      }
+
+      pm.sendRequest({
+          url: pm.environment.get('authUrl') + '/connect/token',
+          method: 'POST',
+          header: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: {
+              mode: 'urlencoded',
+              urlencoded: [
+                  { key: 'grant_type', value: 'password' },
+                  { key: 'client_id', value: pm.environment.get('clientId') },
+                  { key: 'username', value: pm.environment.get('email') },
+                  { key: 'password', value: pm.environment.get('password') },
+                  { key: 'scope', value: 'openid' }
+              ]
+          }
+      }, (error, response) => {
+          if (error || response.code !== 200) {
+              const why = error ? String(error) : response.code + ' ' + response.text();
+              throw new Error('Could not get a token from OI.Auth: ' + why);
+          }
+          const token = response.json();
+          pm.environment.set('accessToken', token.access_token);
+          pm.environment.set('accessTokenExpiresAt', Date.now() + token.expires_in * 1000);
+      });
+    language: text/javascript
+auth:
+  - id: 32883c37-05b9-40a8-8fe2-b8ccb8d1c6f3
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{accessToken}}"

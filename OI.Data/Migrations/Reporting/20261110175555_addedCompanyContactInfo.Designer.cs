@@ -13,7 +13,7 @@ namespace OI.Data.Migrations.Reporting
 {
     [DbContext(typeof(OiReportingDbContext))]
     [Migration("20261110175555_addedCompanyContactInfo")]
-    partial class addedCompanyContactInfo
+    partial class AddedCompanyContactInfo
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

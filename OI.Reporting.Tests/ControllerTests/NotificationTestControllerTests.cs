@@ -80,9 +80,9 @@ public class NotificationTestControllerTests
 
         _publisher.Verify(p => p.PublishAsync(
             It.IsAny<NotificationTarget>(),
-            NotificationTestController.MessageType,
-            NotificationTestController.MessageTitle,
-            NotificationTestController.MessageBody,
+            NotificationTestController.MESSAGE_TYPE,
+            NotificationTestController.MESSAGE_TITLE,
+            NotificationTestController.MESSAGE_BODY,
             It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -135,8 +135,8 @@ public class NotificationTestControllerTests
     [Test, Description("The fixed message should have a type the UI turns into a toast, a title and some text")]
     public void TheFixedMessage_IsComplete()
     {
-        NotificationTestController.MessageType.Should().Be("success");
-        NotificationTestController.MessageTitle.Should().NotBeNullOrWhiteSpace();
-        NotificationTestController.MessageBody.Should().NotBeNullOrWhiteSpace();
+        NotificationTestController.MESSAGE_TYPE.Should().Be("success");
+        NotificationTestController.MESSAGE_TITLE.Should().NotBeNullOrWhiteSpace();
+        NotificationTestController.MESSAGE_BODY.Should().NotBeNullOrWhiteSpace();
     }
 }

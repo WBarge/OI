@@ -1,0 +1,5 @@
+$kind: http-request
+description: "A secured API call: needs a user token with the Admin role."
+url: "{{authUrl}}/api/admin/users"
+method: GET
+order: 5000

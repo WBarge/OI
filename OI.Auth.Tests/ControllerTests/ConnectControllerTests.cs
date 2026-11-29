@@ -30,7 +30,7 @@ public class ConnectControllerTests
 {
     private static readonly DateTimeOffset Now = new(2026, 11, 20, 9, 0, 0, TimeSpan.Zero);
     private static readonly CancellationToken Ct = CancellationToken.None;
-    private const string OpenIddictScheme = OpenIddictServerAspNetCoreDefaults.AuthenticationScheme;
+    private const string OPEN_IDDICT_SCHEME = OpenIddictServerAspNetCoreDefaults.AuthenticationScheme;
 
     private Mock<IAuthManager> _manager = null!;
     private OidcManagers _oidc = null!;
@@ -74,16 +74,16 @@ public class ConnectControllerTests
     {
         AuthenticateResult result = userId is null
             ? AuthenticateResult.NoResult()
-            : AuthenticateResult.Success(new AuthenticationTicket(SessionCookie.CreatePrincipal(userId, sessionId), SessionCookie.Scheme));
-        _auth.Setup(a => a.AuthenticateAsync(_http, SessionCookie.Scheme)).ReturnsAsync(result);
+            : AuthenticateResult.Success(new AuthenticationTicket(SessionCookie.CreatePrincipal(userId, sessionId), SessionCookie.SCHEME));
+        _auth.Setup(a => a.AuthenticateAsync(_http, SessionCookie.SCHEME)).ReturnsAsync(result);
     }
 
     private void GivenStoredPrincipal(ClaimsPrincipal? principal)
     {
         AuthenticateResult result = principal is null
             ? AuthenticateResult.NoResult()
-            : AuthenticateResult.Success(new AuthenticationTicket(principal, OpenIddictScheme));
-        _auth.Setup(a => a.AuthenticateAsync(_http, OpenIddictScheme)).ReturnsAsync(result);
+            : AuthenticateResult.Success(new AuthenticationTicket(principal, OPEN_IDDICT_SCHEME));
+        _auth.Setup(a => a.AuthenticateAsync(_http, OPEN_IDDICT_SCHEME)).ReturnsAsync(result);
     }
 
     private void GivenActiveUser(IAuthUser user) =>
@@ -109,7 +109,7 @@ public class ConnectControllerTests
         IActionResult result = await sut.Authorize(Ct);
 
         ChallengeResult challenge = result.Should().BeOfType<ChallengeResult>().Subject;
-        challenge.AuthenticationSchemes.Should().Equal(SessionCookie.Scheme);
+        challenge.AuthenticationSchemes.Should().Equal(SessionCookie.SCHEME);
         challenge.Properties!.RedirectUri.Should().StartWith("/connect/authorize?").And.Contain("client_id=oi-ui").And.Contain("state=abc");
     }
 
@@ -122,7 +122,7 @@ public class ConnectControllerTests
         IActionResult result = await Sut().Authorize(Ct);
 
         Error(result).Should().Be(Errors.LoginRequired);
-        result.Should().BeOfType<ForbidResult>().Which.AuthenticationSchemes.Should().Equal(OpenIddictScheme);
+        result.Should().BeOfType<ForbidResult>().Which.AuthenticationSchemes.Should().Equal(OPEN_IDDICT_SCHEME);
     }
 
     [Test, Description("Authorize should return a code at once, with no password, when the OI.Auth session is valid (single sign-on)")]
@@ -137,11 +137,11 @@ public class ConnectControllerTests
         IActionResult result = await Sut().Authorize(Ct);
 
         SignInResult signIn = result.Should().BeOfType<SignInResult>().Subject;
-        signIn.AuthenticationScheme.Should().Be(OpenIddictScheme);
+        signIn.AuthenticationScheme.Should().Be(OPEN_IDDICT_SCHEME);
         ClaimsPrincipal principal = signIn.Principal;
         principal.GetClaim(Claims.Subject).Should().Be("user-1");
         principal.GetClaims(Claims.Role).ToArray().Should().Equal("Admin");
-        principal.GetClaim(UserIdentityBuilder.TokenUseClaim).Should().Be("user");
+        principal.GetClaim(UserIdentityBuilder.TOKEN_USE_CLAIM).Should().Be("user");
         principal.GetResources().ToArray().Should().Equal("oi");
         principal.GetScopes().ToArray().Should().BeEquivalentTo("openid", "profile", "email", "offline_access");
         principal.GetAuthorizationId().Should().Be("auth-1");
@@ -162,7 +162,7 @@ public class ConnectControllerTests
 
         await Sut().Authorize(Ct);
 
-        created!.Properties[SessionAuthorizations.SessionProperty].GetString().Should().Be("sid-77");
+        created!.Properties[SessionAuthorizations.SESSION_PROPERTY].GetString().Should().Be("sid-77");
     }
 
     [Test, Description("Authorize should refuse an old cookie whose user is gone or locked out: it clears the cookie and asks for a password")]
@@ -176,7 +176,7 @@ public class ConnectControllerTests
         IActionResult result = await Sut().Authorize(Ct);
 
         result.Should().BeOfType<ChallengeResult>();
-        _auth.Verify(a => a.SignOutAsync(_http, SessionCookie.Scheme, It.IsAny<AuthenticationProperties?>()), Times.Once);
+        _auth.Verify(a => a.SignOutAsync(_http, SessionCookie.SCHEME, It.IsAny<AuthenticationProperties?>()), Times.Once);
         _oidc.Authorizations.Verify(m => m.CreateAsync(It.IsAny<OpenIddictAuthorizationDescriptor>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -213,7 +213,7 @@ public class ConnectControllerTests
         IActionResult result = await Sut().Token(Ct);
 
         SignInResult signIn = result.Should().BeOfType<SignInResult>().Subject;
-        signIn.AuthenticationScheme.Should().Be(OpenIddictScheme);
+        signIn.AuthenticationScheme.Should().Be(OPEN_IDDICT_SCHEME);
         signIn.Principal.GetClaims(Claims.Role).ToArray().Should().Equal("User");
         signIn.Principal.GetClaim("group").Should().Be("ops");
         signIn.Principal.GetAuthorizationId().Should().Be("auth-1");
@@ -283,7 +283,7 @@ public class ConnectControllerTests
 
         SignInResult signIn = result.Should().BeOfType<SignInResult>().Subject;
         signIn.Principal.GetClaims(Claims.Role).ToArray().Should().Equal("Admin");
-        signIn.Principal.GetClaim(UserIdentityBuilder.TokenUseClaim).Should().Be("user");
+        signIn.Principal.GetClaim(UserIdentityBuilder.TOKEN_USE_CLAIM).Should().Be("user");
         signIn.Principal.GetResources().ToArray().Should().Equal("oi");
         signIn.Principal.GetAuthorizationId().Should().Be("auth-5");
     }
@@ -327,9 +327,9 @@ public class ConnectControllerTests
         IActionResult result = await Sut().Logout(Ct);
 
         _oidc.Tokens.Verify(m => m.RevokeByAuthorizationIdAsync("auth-1", It.IsAny<CancellationToken>()), Times.Once);
-        _auth.Verify(a => a.SignOutAsync(_http, SessionCookie.Scheme, It.IsAny<AuthenticationProperties?>()), Times.Once);
+        _auth.Verify(a => a.SignOutAsync(_http, SessionCookie.SCHEME, It.IsAny<AuthenticationProperties?>()), Times.Once);
         SignOutResult signOut = result.Should().BeOfType<SignOutResult>().Subject;
-        signOut.AuthenticationSchemes.Should().Equal(OpenIddictScheme);
+        signOut.AuthenticationSchemes.Should().Equal(OPEN_IDDICT_SCHEME);
         signOut.Properties!.RedirectUri.Should().Be("/account/signed-out");
     }
 

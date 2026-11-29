@@ -1,0 +1,23 @@
+$kind: http-request
+description: "Development only. Not needed for the other requests: the collection fetches and renews the token by itself. Use it to see what OI.Auth returns."
+url: "{{authUrl}}/connect/token"
+method: POST
+body:
+  type: urlencoded
+  content:
+    grant_type: password
+    client_id: "{{clientId}}"
+    username: "{{email}}"
+    password: "{{password}}"
+    scope: openid
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('OI.Auth issued a token', () => pm.response.to.have.status(200));
+      const token = pm.response.json();
+      pm.environment.set('accessToken', token.access_token);
+      pm.environment.set('accessTokenExpiresAt', Date.now() + token.expires_in * 1000);
+    language: text/javascript
+order: 1000

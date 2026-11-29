@@ -26,7 +26,7 @@ public static class Program
         builder.Services.AddOiJwtBearer(builder.Configuration);
         builder.Services.AddOiAuthorization(o => o.AddPolicy(HubPolicies.PUBLISH, p => p
             .RequireAuthenticatedUser()
-            .RequireClaim(OiAuthSetup.TokenUseClaim, OiAuthSetup.ServiceToken)
+            .RequireClaim(OiAuthSetup.TOKEN_USE_CLAIM, OiAuthSetup.SERVICE_TOKEN)
             .RequireClaim("scope", "hub:publish")));
 
         // To run more than one instance of OI.Hub, add a Redis backplane here

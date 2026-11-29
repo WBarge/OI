@@ -35,7 +35,7 @@ public class ServiceTokenProviderTests
 
     private ServiceTokenProvider Create(StubHttpHandler handler, string clientId = "oi-reporting", string clientSecret = "secret-value")
     {
-        Mock<IHttpClientFactory> factory = HttpTestSupport.FactoryFor(IntegrationDi.AuthClient, handler, "https://auth.test/");
+        Mock<IHttpClientFactory> factory = HttpTestSupport.FactoryFor(IntegrationDi.AUTH_CLIENT, handler, "https://auth.test/");
         IOptions<IntegrationOptions> options = Options.Create(new IntegrationOptions { ClientId = clientId, ClientSecret = clientSecret });
         return new ServiceTokenProvider(factory.Object, options, _clock);
     }

@@ -61,11 +61,11 @@ internal static class HttpTestSupport
     public static IHttpClientFactory FactoryFor(HttpMessageHandler authHandler, HttpMessageHandler hubHandler)
     {
         Mock<IHttpClientFactory> factory = new();
-        factory.Setup(f => f.CreateClient(IntegrationDi.AuthClient)).Returns(() => new HttpClient(authHandler, disposeHandler: false)
+        factory.Setup(f => f.CreateClient(IntegrationDi.AUTH_CLIENT)).Returns(() => new HttpClient(authHandler, disposeHandler: false)
         {
             BaseAddress = new Uri("https://auth.test/"),
         });
-        factory.Setup(f => f.CreateClient(IntegrationDi.HubClient)).Returns(() => new HttpClient(hubHandler, disposeHandler: false)
+        factory.Setup(f => f.CreateClient(IntegrationDi.HUB_CLIENT)).Returns(() => new HttpClient(hubHandler, disposeHandler: false)
         {
             BaseAddress = new Uri("https://hub.test/"),
         });

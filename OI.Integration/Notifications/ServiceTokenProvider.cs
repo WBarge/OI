@@ -26,7 +26,7 @@ public sealed class ServiceTokenProvider(IHttpClientFactory httpClientFactory, I
                 throw new InvalidOperationException("Integration:ClientId and Integration:ClientSecret are not configured.");
             }
 
-            HttpClient client = httpClientFactory.CreateClient(IntegrationDi.AuthClient);
+            HttpClient client = httpClientFactory.CreateClient(IntegrationDi.AUTH_CLIENT);
             using HttpResponseMessage response = await client.PostAsJsonAsync(
                 "api/auth/service-token", new { clientId = o.ClientId, clientSecret = o.ClientSecret }, cancellationToken);
             response.EnsureSuccessStatusCode();

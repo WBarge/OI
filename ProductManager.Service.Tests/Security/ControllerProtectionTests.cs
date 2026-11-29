@@ -15,11 +15,11 @@ namespace ProductManager.Service.Tests.Security;
 [TestFixture, Description("Every endpoint that changes product data must be admin-only; reads are open to any valid token")]
 public class ControllerProtectionTests
 {
-    private static readonly string[] _changingVerbs = ["POST", "PUT", "DELETE", "PATCH"];
+    private static readonly string[] ChangingVerbs = ["POST", "PUT", "DELETE", "PATCH"];
 
     // The only POST endpoints that merely READ data (they take a filter in the body). Every other
     // POST, PUT, DELETE or PATCH changes data and therefore needs the admin policy.
-    private static readonly string[] _readOnlyPosts =
+    private static readonly string[] ReadOnlyPosts =
     [
         $"{nameof(ProductsController)}.{nameof(ProductsController.GetProducts)}",
         $"{nameof(OptionsController)}.{nameof(OptionsController.GetOptions)}"
@@ -57,8 +57,8 @@ public class ControllerProtectionTests
     public void EveryActionThatChangesData_RequiresTheAdminPolicy()
     {
         List<string> unprotected = Actions()
-            .Where(a => a.Verbs.Any(v => _changingVerbs.Contains(v)))
-            .Where(a => !_readOnlyPosts.Contains(Name(a.Controller, a.Action)))
+            .Where(a => a.Verbs.Any(v => ChangingVerbs.Contains(v)))
+            .Where(a => !ReadOnlyPosts.Contains(Name(a.Controller, a.Action)))
             .Where(a => !Authorizations(a.Controller, a.Action).Any(x => x.Policy == AdminPolicy.NAME) ||
                         IsAnonymous(a.Controller, a.Action))
             .Select(a => Name(a.Controller, a.Action))
@@ -75,14 +75,14 @@ public class ControllerProtectionTests
             .Select(a => Name(a.Controller, a.Action))
             .ToList();
 
-        found.Should().Contain(_readOnlyPosts);
+        found.Should().Contain(ReadOnlyPosts);
     }
 
     [Test, Description("The read-only POST endpoints should be open to any valid token, not admin-only")]
     public void TheReadOnlyPosts_AreNotAdminOnly()
     {
         List<string> adminOnly = Actions()
-            .Where(a => _readOnlyPosts.Contains(Name(a.Controller, a.Action)))
+            .Where(a => ReadOnlyPosts.Contains(Name(a.Controller, a.Action)))
             .Where(a => Authorizations(a.Controller, a.Action).Any(x => x.Policy == AdminPolicy.NAME))
             .Select(a => Name(a.Controller, a.Action))
             .ToList();

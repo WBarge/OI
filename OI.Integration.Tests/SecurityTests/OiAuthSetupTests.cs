@@ -29,7 +29,7 @@ public class OiAuthSetupTests
     private static ClaimsPrincipal Principal(string? tokenUse, bool authenticated = true)
     {
         List<Claim> claims = [new("sub", "id-1")];
-        if (tokenUse is not null) claims.Add(new Claim(OiAuthSetup.TokenUseClaim, tokenUse));
+        if (tokenUse is not null) claims.Add(new Claim(OiAuthSetup.TOKEN_USE_CLAIM, tokenUse));
         return new ClaimsPrincipal(authenticated ? new ClaimsIdentity(claims, "Bearer") : new ClaimsIdentity(claims));
     }
 
@@ -44,9 +44,9 @@ public class OiAuthSetupTests
     [Test, Description("The claim and its two values should be stable, because the tokens and the policies must agree")]
     public void Constants_AreStable()
     {
-        OiAuthSetup.TokenUseClaim.Should().Be("token_use");
-        OiAuthSetup.UserToken.Should().Be("user");
-        OiAuthSetup.ServiceToken.Should().Be("service");
+        OiAuthSetup.TOKEN_USE_CLAIM.Should().Be("token_use");
+        OiAuthSetup.USER_TOKEN.Should().Be("user");
+        OiAuthSetup.SERVICE_TOKEN.Should().Be("service");
     }
 
     // ---- AddOiJwtBearer
@@ -173,7 +173,7 @@ public class OiAuthSetupTests
         using ServiceProvider provider = services.BuildServiceProvider();
         AuthorizationOptions options = provider.GetRequiredService<IOptions<AuthorizationOptions>>().Value;
 
-        (await PassesAsync(provider, options.DefaultPolicy, Principal(OiAuthSetup.UserToken))).Should().BeTrue();
+        (await PassesAsync(provider, options.DefaultPolicy, Principal(OiAuthSetup.USER_TOKEN))).Should().BeTrue();
     }
 
     [Test, Description("AddOiAuthorization should turn a service token away by default")]
@@ -185,7 +185,7 @@ public class OiAuthSetupTests
         using ServiceProvider provider = services.BuildServiceProvider();
         AuthorizationOptions options = provider.GetRequiredService<IOptions<AuthorizationOptions>>().Value;
 
-        (await PassesAsync(provider, options.DefaultPolicy, Principal(OiAuthSetup.ServiceToken))).Should().BeFalse(
+        (await PassesAsync(provider, options.DefaultPolicy, Principal(OiAuthSetup.SERVICE_TOKEN))).Should().BeFalse(
             "service tokens are for other applications and must not reach endpoints meant for people");
     }
 
@@ -210,7 +210,7 @@ public class OiAuthSetupTests
         using ServiceProvider provider = services.BuildServiceProvider();
         AuthorizationOptions options = provider.GetRequiredService<IOptions<AuthorizationOptions>>().Value;
 
-        (await PassesAsync(provider, options.DefaultPolicy, Principal(OiAuthSetup.UserToken, authenticated: false))).Should().BeFalse();
+        (await PassesAsync(provider, options.DefaultPolicy, Principal(OiAuthSetup.USER_TOKEN, authenticated: false))).Should().BeFalse();
     }
 
     [Test, Description("AddOiAuthorization should apply the same rule to endpoints that name no policy at all")]

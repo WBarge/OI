@@ -22,7 +22,7 @@ internal sealed class FilterTestItem
 [TestFixture, Description("Tests for FilteringEngine")]
 public class FilteringEngineTests
 {
-    private static readonly List<FilterTestItem> _items =
+    private static readonly List<FilterTestItem> Items =
     [
         new() { Name = "Alpha", Qty = 1, Price = 1.5m, When = new DateTime(2026, 1, 1), Active = true },
         new() { Name = "Beta", Qty = 2, Price = 2.5m, When = new DateTime(2026, 2, 1), Active = false },
@@ -30,7 +30,7 @@ public class FilteringEngineTests
         new() { Name = "Zeta", Qty = 2, Price = 1.5m, When = new DateTime(2026, 1, 1), Active = false }
     ];
 
-    private static readonly string[] _everyName = ["Alpha", "Beta", "Alphabet", "Zeta"];
+    private static readonly string[] EveryName = ["Alpha", "Beta", "Alphabet", "Zeta"];
 
     #region constants
 
@@ -56,7 +56,7 @@ public class FilteringEngineTests
     {
         List<string> names = Apply(new Dictionary<string, IFilterMetaData[]>());
 
-        names.Should().Equal(_everyName);
+        names.Should().Equal(EveryName);
     }
 
     [Test, Description("A property with an empty array of filters should not restrict the result")]
@@ -64,7 +64,7 @@ public class FilteringEngineTests
     {
         List<string> names = Apply(Filters(("Name", Array.Empty<FilterCriteria>())));
 
-        names.Should().Equal(_everyName);
+        names.Should().Equal(EveryName);
     }
 
     #endregion
@@ -162,7 +162,7 @@ public class FilteringEngineTests
     {
         List<string> names = Apply(Filters(("Qty", [Filter("2", matchMode)])));
 
-        names.Should().Equal(_everyName);
+        names.Should().Equal(EveryName);
     }
 
     #endregion
@@ -205,7 +205,7 @@ public class FilteringEngineTests
     {
         List<string> names = Apply(Filters(("Name", [Filter("", "equals")])));
 
-        names.Should().Equal(_everyName);
+        names.Should().Equal(EveryName);
     }
 
     [Test, Description("A filter with a null search value should be skipped")]
@@ -213,7 +213,7 @@ public class FilteringEngineTests
     {
         List<string> names = Apply(Filters(("Name", [Filter(null, "equals")])));
 
-        names.Should().Equal(_everyName);
+        names.Should().Equal(EveryName);
     }
 
     [Test, Description("A filter with no match mode should be skipped")]
@@ -221,7 +221,7 @@ public class FilteringEngineTests
     {
         List<string> names = Apply(Filters(("Name", [Filter("Alpha", "")])));
 
-        names.Should().Equal(_everyName);
+        names.Should().Equal(EveryName);
     }
 
     [Test, Description("A filter with no logical operator should be skipped, even the first one for a property")]
@@ -229,7 +229,7 @@ public class FilteringEngineTests
     {
         List<string> names = Apply(Filters(("Name", [Filter("Alpha", "equals", "")])));
 
-        names.Should().Equal(_everyName);
+        names.Should().Equal(EveryName);
     }
 
     [Test, Description("A valid filter followed by a blank one for the same property should apply the valid one")]
@@ -458,7 +458,7 @@ public class FilteringEngineTests
     private static List<string> Apply(Dictionary<string, IFilterMetaData[]> filters)
     {
         Func<FilterTestItem, bool> predicate = FilteringEngine.BuildLambdaExpressionForCollections<FilterTestItem>(filters);
-        return _items.Where(predicate).Select(i => i.Name).ToList();
+        return Items.Where(predicate).Select(i => i.Name).ToList();
     }
 
     private static async Task SeedCustomersAsync(IsolatedDatabase db, params string[] lastNames)

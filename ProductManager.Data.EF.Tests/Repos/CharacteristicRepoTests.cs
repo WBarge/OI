@@ -158,7 +158,7 @@ namespace ProductManager.Data.EF.Tests.Repos
         [Test, Description("Test to delete a characteristic")]
         public async Task Delete_RemovesCharacteristic_Success()
         {
-            Guid existingID = Guid.Empty;
+            Guid existingId = Guid.Empty;
             // Create the initial service scope and context
             using (IServiceScope serviceScope =
                    _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope())
@@ -167,7 +167,7 @@ namespace ProductManager.Data.EF.Tests.Repos
                 {
                     // Get an existing characteristic
                     Characteristic existingCharacteristic = context.Characteristics.First();
-                    existingID = existingCharacteristic.Id;
+                    existingId = existingCharacteristic.Id;
                     // Create the repository
                     CharacteristicRepo sut = new(context);
                     // Delete the characteristic
@@ -185,7 +185,7 @@ namespace ProductManager.Data.EF.Tests.Repos
                        validationScope.ServiceProvider.GetRequiredService<ProductDbContext>())
                 {
                     // Validate that the characteristic no longer exists in the database
-                    validationContext.Characteristics.FirstOrDefault(c => c.Id == existingID)
+                    validationContext.Characteristics.FirstOrDefault(c => c.Id == existingId)
                         .Should()
                         .BeNull("The characteristic should be removed from the database.");
                 }
@@ -195,7 +195,7 @@ namespace ProductManager.Data.EF.Tests.Repos
         [Test, Description("Test to retrieve a full characteristic by ID")]
         public async Task GetFullCharacteristicAsync_ReturnsFullCharacteristic_Success()
         {
-            Guid existingID;
+            Guid existingId;
             string expectedName;
             int expectedValueCount;
 
@@ -205,7 +205,7 @@ namespace ProductManager.Data.EF.Tests.Repos
                 using (ProductDbContext context1 = scope1.ServiceProvider.GetRequiredService<ProductDbContext>())
                 {
                     Characteristic characteristic = context1.Characteristics.Include(c => c.Values).First();
-                    existingID = characteristic.Id;
+                    existingId = characteristic.Id;
                     expectedName = characteristic.Name;
                     expectedValueCount = characteristic.Values!.Count;
                 }
@@ -219,11 +219,11 @@ namespace ProductManager.Data.EF.Tests.Repos
                     CharacteristicRepo sut = new(context2);
                     
                     // Retrieve the full characteristic
-                    IFullCharacteristic result = await sut.GetFullCharacteristicAsync(existingID, CancellationToken.None);
+                    IFullCharacteristic result = await sut.GetFullCharacteristicAsync(existingId, CancellationToken.None);
                     
                     // Assert
                     result.Should().NotBeNull();
-                    result.Id.Should().Be(existingID);
+                    result.Id.Should().Be(existingId);
                     result.Name.Should().Be(expectedName);
                     result.Values.Should().NotBeNull();
                     result.Values.Count().Should().Be(expectedValueCount, "Values should be loaded from the database even in a fresh context");
@@ -234,7 +234,7 @@ namespace ProductManager.Data.EF.Tests.Repos
         [Test, Description("Test to retrieve a full characteristic by ID that does not exist")]
         public void GetFullCharacteristicAsync_ThrowsKeyNotFoundException_WhenCharacteristicNotFound()
         {
-            Guid nonExistentID = Guid.NewGuid();
+            Guid nonExistentId = Guid.NewGuid();
             // Create the initial service scope and context
             using (IServiceScope serviceScope =
                    _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope())
@@ -245,9 +245,9 @@ namespace ProductManager.Data.EF.Tests.Repos
                     CharacteristicRepo sut = new(context);
                     // Act & Assert
                     Func<Task> act = async () =>
-                        await sut.GetFullCharacteristicAsync(nonExistentID, CancellationToken.None);
+                        await sut.GetFullCharacteristicAsync(nonExistentId, CancellationToken.None);
                     act.Should().ThrowAsync<KeyNotFoundException>()
-                        .WithMessage($"Characteristic with ID {nonExistentID} not found.");
+                        .WithMessage($"Characteristic with ID {nonExistentId} not found.");
                 }
             }
         }

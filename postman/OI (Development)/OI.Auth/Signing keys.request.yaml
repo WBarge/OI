@@ -1,0 +1,7 @@
+$kind: http-request
+description: Public. The keys other applications use to check tokens.
+url: "{{authUrl}}/.well-known/jwks.json"
+method: GET
+auth:
+  type: noauth
+order: 3000

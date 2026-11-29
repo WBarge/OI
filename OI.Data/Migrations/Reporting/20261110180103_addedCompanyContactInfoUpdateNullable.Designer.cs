@@ -13,7 +13,7 @@ namespace OI.Data.Migrations.Reporting
 {
     [DbContext(typeof(OiReportingDbContext))]
     [Migration("20261110180103_addedCompanyContactInfoUpdateNullable")]
-    partial class addedCompanyContactInfoUpdateNullable
+    partial class AddedCompanyContactInfoUpdateNullable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

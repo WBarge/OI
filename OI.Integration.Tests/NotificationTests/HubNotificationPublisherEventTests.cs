@@ -45,7 +45,7 @@ public class HubNotificationPublisherEventTests
     public async Task PublishEventAsync_SendsTheEventAndCorrelationId()
     {
         bool result = await Create().PublishEventAsync(NotificationTarget.User("user-1"), "success", "Estimate Generated", "Done",
-            NotificationEvents.ReportReady, "3f2504e0-4f89-11d3-9a0c-0305e82c3301", Ct);
+            NotificationEvents.REPORT_READY, "3f2504e0-4f89-11d3-9a0c-0305e82c3301", Ct);
 
         result.Should().BeTrue();
         using JsonDocument body = JsonDocument.Parse(_hub.Requests.Single().Body);
@@ -74,7 +74,7 @@ public class HubNotificationPublisherEventTests
         _hub = new StubHttpHandler(_ => new HttpResponseMessage(HttpStatusCode.Forbidden));
 
         bool result = await Create().PublishEventAsync(NotificationTarget.User("user-1"), "success", "Done", null,
-            NotificationEvents.ReportReady, "id-1", Ct);
+            NotificationEvents.REPORT_READY, "id-1", Ct);
 
         result.Should().BeFalse();
     }

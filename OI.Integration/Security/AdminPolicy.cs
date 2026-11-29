@@ -23,6 +23,6 @@ public static class AdminPolicy
     public static void Configure(AuthorizationOptions options) =>
         options.AddPolicy(NAME, policy => policy
             .RequireAuthenticatedUser()
-            .RequireClaim(OiAuthSetup.TokenUseClaim, OiAuthSetup.UserToken)
+            .RequireClaim(OiAuthSetup.TOKEN_USE_CLAIM, OiAuthSetup.USER_TOKEN)
             .RequireRole(ADMIN_ROLE));
 }

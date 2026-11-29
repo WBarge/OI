@@ -16,10 +16,10 @@ namespace OI.Auth.Oidc;
 public static class UserIdentityBuilder
 {
     /// <summary>The claim that tells the APIs this token is for a person (the APIs reject service tokens on user endpoints and the reverse).</summary>
-    public const string TokenUseClaim = "token_use";
+    public const string TOKEN_USE_CLAIM = "token_use";
 
-    /// <summary>The value of <see cref="TokenUseClaim"/> for a person.</summary>
-    public const string UserTokenUse = "user";
+    /// <summary>The value of <see cref="TOKEN_USE_CLAIM"/> for a person.</summary>
+    public const string USER_TOKEN_USE = "user";
 
     // Stored claims may not overwrite the ones this class sets itself.
     private static readonly HashSet<string> Reserved = new(StringComparer.OrdinalIgnoreCase)
@@ -62,7 +62,7 @@ public static class UserIdentityBuilder
         {
             identity.AddClaim(new Claim(extra.Key, extra.Value));
         }
-        identity.SetClaim(TokenUseClaim, UserTokenUse);
+        identity.SetClaim(TOKEN_USE_CLAIM, USER_TOKEN_USE);
 
         identity.SetScopes(scopes);
         identity.SetResources(audience);
