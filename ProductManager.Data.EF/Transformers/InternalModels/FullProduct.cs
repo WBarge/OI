@@ -33,6 +33,7 @@ namespace ProductManager.Data.EF.Transformers.InternalModels
         /// <param name="price"></param>
         /// <param name="description"></param>
         /// <param name="est"></param>
+        /// <param name="nonTaxable"></param>
         /// <param name="characteristics"></param>
         /// <param name="options"></param>
         /// <param name="sells"></param>
@@ -45,6 +46,7 @@ namespace ProductManager.Data.EF.Transformers.InternalModels
             string? description,
             decimal cost,
             decimal est,
+            bool nonTaxable,
             IEnumerable<IProductCharacteristic> characteristics, 
             IEnumerable<IFullProductOption> options, 
             IEnumerable<IProductSell> sells)
@@ -57,6 +59,7 @@ namespace ProductManager.Data.EF.Transformers.InternalModels
             Description = description;
             Cost = cost;
             Estimated = est;
+            NonTaxable = nonTaxable;
             Characteristics = characteristics;
             Options = options;
             Sells = sells;
@@ -100,6 +103,8 @@ namespace ProductManager.Data.EF.Transformers.InternalModels
         public decimal Cost { get; set; }
 
         public decimal Estimated { get; set; }
+        public bool NonTaxable { get; set; }
+
         /// <summary>
         /// Gets or sets the description.
         /// The full description of the product.

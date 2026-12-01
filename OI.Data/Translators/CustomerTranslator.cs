@@ -22,7 +22,8 @@ internal static class CustomerTranslator
             DefaultShippingAddress2 = customer.DefaultShippingAddress2,
             DefaultShippingCity = customer.DefaultShippingCity,
             DefaultShippingStateCode = customer.DefaultShippingStateCode,
-            DefaultShippingZipCode = customer.DefaultShippingZipCode
+            DefaultShippingZipCode = customer.DefaultShippingZipCode,
+            Email = customer.Email
         };
     }
 
@@ -39,7 +40,8 @@ internal static class CustomerTranslator
             Id = c.Id,
             FirstName = c.FirstName ?? string.Empty,
             LastName = c.LastName,
-            PhoneNumber = c.PhoneNumber
+            PhoneNumber = c.PhoneNumber,
+            Email =  c.Email ?? string.Empty
         });
     }
 }

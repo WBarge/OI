@@ -40,6 +40,9 @@ import { TableModule } from 'primeng/table';
 import { Trash } from '@primeicons/angular/trash';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
+import { SplitterModule } from 'primeng/splitter';
+import { it } from 'vitest';
+
 
 
 @Component({
@@ -60,6 +63,7 @@ import { ButtonModule } from 'primeng/button';
     Trash,
     DialogModule,
     ButtonModule,
+    SplitterModule,
     FormsModule, ProductSelection],
   selector: 'app-order-invoice',
   providers:[CustomerService],
@@ -96,6 +100,7 @@ export class OrderInvoice implements OnInit {
   public customerId:string = "";
   public customerName: string = "";
   public customerPhone: string = "555-555-5555";
+  public customerEmail:string="";
   public billingAddress:Address = new Address();
   public shippingAddress:Address = new Address();
   public items:ProductOrdered[]= [];
@@ -247,6 +252,7 @@ export class OrderInvoice implements OnInit {
             this.customerName = result.firstName+" "+result.lastName;
             this.customerName = this.customerName.trim();
             this.customerPhone = result.phoneNumber;
+            this.customerEmail = result.email;
             this.billingAddress = new Address();
             this.billingAddress.address1 = result.defaultBillingAddress1;
             this.billingAddress.address2 = result.defaultBillingAddress2;
@@ -276,6 +282,7 @@ export class OrderInvoice implements OnInit {
       tempItem.productId = data.idValue;
       tempItem.name= data.name;
       tempItem.description= data.shortDescription;
+      tempItem.nonTaxable = data.nonTaxable;
       tempItem.sku= data.sku;
       tempItem.price= data.price;
       tempItem.quantity= 1;
@@ -286,8 +293,13 @@ export class OrderInvoice implements OnInit {
   }
 
   calculateTotals() {
+    console.log(this.items.map(item => ({
+    nonTaxable: item.nonTaxable,
+    total: item.total,
+    })));
     this.subtotal = this.items.reduce((acc, item) => acc + item.total, 0);
-    this.tax = this.subtotal * this.taxRate;
+    const taxableTotal = this.items.reduce((acc, item) => (item.nonTaxable !== true ? acc + item.total : acc), 0);
+    this.tax = taxableTotal * this.taxRate;
     this.total = this.subtotal + this.shipping + this.tax;
   }
 
@@ -388,6 +400,7 @@ export class OrderInvoice implements OnInit {
     this.customerId = order.customerId;
     this.customerName = order.customerName;
     this.customerPhone = order.phoneNumber;
+    this.customerEmail = order.customerEmail;
     this.billingAddress = new Address();
     this.billingAddress.address1 = order.billingAddress1;
     this.billingAddress.address2 = order.billingAddress2;

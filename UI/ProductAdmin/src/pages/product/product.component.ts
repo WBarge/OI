@@ -12,6 +12,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { SplitterModule } from 'primeng/splitter';
 import { TextareaModule } from 'primeng/textarea';
 import { ButtonModule } from 'primeng/button';
+import { CheckboxModule } from 'primeng/checkbox';
 import { ScrollAreaModule } from 'primeng/scrollarea';
 import { ScrollArea, ScrollAreaViewport, ScrollAreaContent, ScrollAreaScrollbar, ScrollAreaHandle } from 'primeng/scrollarea';
 import { SelectModule } from 'primeng/select';
@@ -32,6 +33,7 @@ import { ProductSell } from '../../models/results/product-sell';
     SplitterModule,
     TextareaModule,
     ButtonModule,
+    CheckboxModule,
     ScrollAreaModule,
     ScrollArea,
     ScrollAreaViewport,

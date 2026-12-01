@@ -621,6 +621,7 @@ public class CustomerManagerTests
         public string? DefaultShippingCity { get; set; }
         public string? DefaultShippingStateCode { get; set; }
         public string? DefaultShippingZipCode { get; set; }
+        public string? Email { get; set; }
     }
     private static ICustomer CreateFullCustomer(Guid id)
     {

@@ -71,4 +71,10 @@ public interface ICustomer
     /// Gets or sets the default shipping zip code.
     /// </summary>
     string? DefaultShippingZipCode { get; set; }
+
+    /// <summary>
+    /// Gets or sets the email address.
+    /// </summary>
+    string? Email { get; set; }
+
 }

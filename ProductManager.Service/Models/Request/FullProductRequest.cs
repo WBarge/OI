@@ -49,6 +49,12 @@ namespace ProductManager.Service.Models.Request
         public string? Description { get; set; } = string.Empty;
 
         /// <summary>
+        /// Can Tax be skipped for the product
+        /// </summary>
+        public bool NonTaxable { get; set; } = false;
+
+
+        /// <summary>
         /// the characteristics of the product
         /// </summary>
         public List<ProdChar> Characteristics { get; set; } = [];

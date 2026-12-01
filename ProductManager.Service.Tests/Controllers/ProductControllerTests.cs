@@ -73,6 +73,7 @@ namespace ProductManager.Service.Tests.Controllers
                 "Full Test",
                 0,
                 0,
+                false,
                 null!,
                 null!,
                 null!

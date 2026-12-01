@@ -78,6 +78,7 @@ export class CustomerSelection implements OnInit{
   public customerFirstName: string = "";
   public customerLastName: string = "";
   public customerPhone: string = "";
+  public customerEmail:string = "";
   public billingAddress:Address = new Address();
   public shippingAddress:Address = new Address();
   public shippingSameAsBilling:boolean = false;
@@ -135,6 +136,7 @@ export class CustomerSelection implements OnInit{
     custToCreate.firstName = this.customerFirstName;
     custToCreate.lastName = this.customerLastName;
     custToCreate.phoneNumber = this.customerPhone;
+    custToCreate.email = this.customerEmail;
     custToCreate.defaultBillingAddress1 = this.billingAddress.address1;
     custToCreate.defaultBillingAddress2 = this.billingAddress.address2;
     custToCreate.defaultBillingCity = this.billingAddress.city;

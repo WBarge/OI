@@ -19,4 +19,6 @@ public interface ICreateOrderItem
     /// Gets or sets the total price of the order item (Price * Quantity). This value is calculated and overridden if it does not match the calculated value.
     /// </summary>
     decimal? Total { get; set; }
+
+    bool NonTaxable { get; set; }
 }

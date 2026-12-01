@@ -479,6 +479,7 @@ public class CustomerRepoTests
         public string? DefaultShippingCity { get; set; }
         public string? DefaultShippingStateCode { get; set; }
         public string? DefaultShippingZipCode { get; set; }
+        public string? Email { get; set; }
     }
 
     private static string UniqueLastName() => $"Test-{Guid.NewGuid():N}";

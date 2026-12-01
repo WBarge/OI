@@ -25,4 +25,6 @@ public interface ICustomerSearch
     /// Gets or sets the phone number.
     /// </summary>
     string PhoneNumber { get; set; }
+
+    string? Email { get; set; }
 }

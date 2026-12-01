@@ -118,6 +118,11 @@ internal class OrderItem
     public decimal Total { get; set; }
 
     /// <summary>
+    /// Gets or sets whether the item is exempt from tax.
+    /// </summary>
+    public bool NonTaxable { get; set; }
+
+    /// <summary>
     /// Gets or sets the created.
     /// represents when the record was created
     /// </summary>

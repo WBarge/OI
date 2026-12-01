@@ -67,6 +67,7 @@ export class ProductService {
             tempProduct.sku = product.sku;
             tempProduct.price = product.price;
             tempProduct.description = product.description;
+            tempProduct.nonTaxable = product.nonTaxable;
             return tempProduct;
           });
           return returnValue;
@@ -89,6 +90,7 @@ export class ProductService {
         tempProduct.cost = product.cost;
         tempProduct.estimated = product.estimated;
         tempProduct.description = product.description;
+        tempProduct.nonTaxable = product.nonTaxable;
         tempProduct.options = product.options.map((option:any)=>{
           const tempOption = new ProductOption();
           tempOption.idValue =option.id;
@@ -145,6 +147,7 @@ export class ProductService {
       cost:productToUpdate.cost,
       estimated: productToUpdate.estimated,
       description:productToUpdate.description,
+      nonTaxable:productToUpdate.nonTaxable,
       characteristics: productToUpdate.characteristics.map ((prodChar:ProductCharacteristic)=>{
          return {
           id: prodChar.idValue,

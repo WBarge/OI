@@ -53,4 +53,6 @@ public interface IShortProduct
     /// </summary>
     decimal Estimated { get; set; }
 
+    bool NonTaxable { get; set; }
+
 }

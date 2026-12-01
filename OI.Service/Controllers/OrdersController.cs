@@ -34,12 +34,20 @@ namespace OI.Service.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetOrders(CancellationToken cancellationToken, [FromBody] ListRequest? request)
         {
-            _logger.LogInformation("POST api/orders called");
-            request ??= new ListRequest();
-            Dictionary<string, IFilterMetaData[]>? filters = FilterTransformers.TransformFilters(request);
-            PagedResult<IOrderSearch> result =
-                await _orderManager.GetOrdersPagedAsync(filters, request.Page, request.PageSize, cancellationToken);
-            return Ok(new { data = result.Data, totalRecordSize = result.TotalRecordSize });
+            try
+            {
+                _logger.LogInformation("POST api/orders called");
+                request ??= new ListRequest();
+                Dictionary<string, IFilterMetaData[]>? filters = FilterTransformers.TransformFilters(request);
+                PagedResult<IOrderSearch> result =
+                    await _orderManager.GetOrdersPagedAsync(filters, request.Page, request.PageSize, cancellationToken);
+                return Ok(new { data = result.Data, totalRecordSize = result.TotalRecordSize });
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
+            }
         }
 
         /// <summary>

@@ -26,4 +26,9 @@ public class CreateOrderItem : ICreateOrderItem
     /// Gets or sets the total price of the order item (Price * Quantity). This value is calculated and overridden if it does not match the calculated value.
     /// </summary>
     public decimal? Total { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the item is exempt from taxation.
+    /// </summary>
+    public bool NonTaxable { get; set; }
 }

@@ -76,6 +76,7 @@ export class CustomerManager implements OnInit{
   public customerFirstName: string = "";
   public customerLastName: string = "";
   public customerPhone: string = "";
+  public customerEmail:string = "";
   public billingAddress:Address = new Address();
   public shippingAddress:Address = new Address();
   public shippingSameAsBilling:boolean = false;
@@ -128,6 +129,7 @@ export class CustomerManager implements OnInit{
     this.customerFirstName = "";
     this.customerLastName = "";
     this.customerPhone = "";
+    this.customerEmail = "";
     this.billingAddress = new Address();
     this.shippingAddress = new Address();
     this.showNewCustomerDialog.set(true);
@@ -155,6 +157,7 @@ export class CustomerManager implements OnInit{
     custToPopulate.firstName = this.customerFirstName;
     custToPopulate.lastName = this.customerLastName;
     custToPopulate.phoneNumber = this.customerPhone;
+    custToPopulate.email = this.customerEmail;
     custToPopulate.defaultBillingAddress1 = this.billingAddress.address1;
     custToPopulate.defaultBillingAddress2 = this.billingAddress.address2;
     custToPopulate.defaultBillingCity = this.billingAddress.city;
@@ -181,7 +184,8 @@ export class CustomerManager implements OnInit{
     this.customerId = custToPopulate.idValue;
     this.customerFirstName = custToPopulate.firstName;
     this.customerLastName = custToPopulate.lastName;
-    this.customerPhone = custToPopulate.phoneNumber
+    this.customerPhone = custToPopulate.phoneNumber;
+    this.customerEmail = custToPopulate.email;
     this.billingAddress = new Address();
     this.shippingAddress = new Address();
     this.billingAddress.address1 = custToPopulate.defaultBillingAddress1;

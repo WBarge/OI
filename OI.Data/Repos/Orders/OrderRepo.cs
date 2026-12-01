@@ -109,21 +109,55 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         pageNumber = Math.Max(pageNumber, 1);
         pageSize = Math.Max(pageSize, 1);
         int skip = (int)Math.Min((long)pageSize * (pageNumber - 1), int.MaxValue);
+        Dictionary<string, IFilterMetaData[]>? postFilter = new();
+
+        if (filterCriteria != null)
+        {
+            if (filterCriteria.ContainsKey("customerName"))
+            {
+                IFilterMetaData[] criterion = filterCriteria["customerName"];
+                filterCriteria.Remove("customerName");
+                postFilter.Add("CustomerName",criterion);
+            }
+            if (filterCriteria.ContainsKey("phoneNumber"))
+            {
+                IFilterMetaData[] criterion = filterCriteria["phoneNumber"];
+                filterCriteria.Remove("phoneNumber");
+                postFilter.Add("PhoneNumber",criterion);
+            }
+
+        }
 
         IQueryable<Order> filtered = await DbContext.Orders.BuildFilterQueryAsync(filterCriteria!, cancellationToken);
         filtered = filtered.Where(o => o.CanceledDate == null);
-        List<IOrderSearch> orders = await filtered
-            .Include(o=>o.Customer)
-            .Include(o=>o.OrderItems)
-            .OrderBy(c => c.Customer!.LastName)
-            .ThenBy(c => c.Customer!.FirstName)
-            .ThenBy(c => c.Id)
-            .Skip(skip)
-            .Take(pageSize)
-            .ToSearchResult()//rework this to not be the whole order object - just search result object
-            .Cast<IOrderSearch>()
-            .ToListAsync(cancellationToken);
-        return orders;
+        try
+        {
+            List<IOrderSearch> orders = await filtered
+                .Include(o=>o.Customer)
+                .Include(o=>o.OrderItems)
+                .OrderByDescending(c => c.OrderDate)
+                .ThenBy(c=>c.Customer!.LastName)
+                .ThenBy(c => c.Customer!.FirstName)
+                .ThenBy(c => c.Id)
+                .Skip(skip)
+                .Take(pageSize)
+                .ToSearchResult()//rework this to not be the whole order object - just search result object
+                .Cast<IOrderSearch>()
+                .ToListAsync(cancellationToken);
+            if (postFilter.Keys.Count > 1)
+            {
+                IQueryable<IOrderSearch> temp = await orders.AsQueryable().BuildFilterQueryAsync(postFilter, cancellationToken);
+                List<IOrderSearch> postResult = temp.ToList();
+                orders = postResult;
+            }
+            return orders;
+
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
 
     }
     /// <summary>
@@ -322,6 +356,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             Price = request.Price ?? decimal.Zero,
             Quantity = request.Quantity ?? 0,
             Total = request.Total ?? (request.Price ?? decimal.Zero) * (request.Quantity ?? 0),
+            NonTaxable = request.NonTaxable,
             Created = DateTime.UtcNow
         };
     }

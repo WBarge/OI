@@ -13,6 +13,7 @@ export class Order {
   public customerId:string = "";
   public customerName:string = "";
   public phoneNumber:string="";
+  public customerEmail:string = "";
   public billingAddress1: string = "";
   public billingAddress2: string = "";
   public billingCity: string = "";

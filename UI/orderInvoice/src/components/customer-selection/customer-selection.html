@@ -30,6 +30,9 @@ currentPageReportTemplate="{first}-{last} of {totalRecords}"
       <th>Phone Number
         <p-column-filter type="text" field="PhoneNumber" display="menu" />
       </th>
+      <th>Email
+        <p-column-filter type="text" field="Email" display="menu" />
+      </th>
     </tr>
   </ng-template>
   <ng-template #body let-customer>
@@ -37,6 +40,7 @@ currentPageReportTemplate="{first}-{last} of {totalRecords}"
       <td>{{customer.firstName}}</td>
       <td>{{customer.lastName}}</td>
       <td>{{customer.phoneNumber |phoneFormat}}</td>
+      <td>{{customer.email}}</td>
     </tr>
   </ng-template>
 </p-table>
@@ -56,6 +60,10 @@ currentPageReportTemplate="{first}-{last} of {totalRecords}"
     <span class="fieldOnSide">
       <label >Phone Number: </label>
       <input pInputText id="phone" pInputMask="(999) 999-9999" placeholder="(999) 999-9999" [(ngModel)]="customerPhone"/>
+    </span>
+    <span class="fieldOnSide">
+      <label >Email: </label>
+      <input pInputText id="email" placeholder="some@company.net" [(ngModel)]="customerEmail"/>
     </span>
   </p-fieldset>
   @if (configuration(); as config) {

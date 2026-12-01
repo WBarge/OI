@@ -12,6 +12,7 @@ import { FilterDetail, FilterDictionary } from '../model/requests/filter-detail'
 import { ListRequest } from '../model/requests/list-request';
 import { CustomerSearch } from '../model/results/customer-search';
 import { Customer } from '../model/results/customer';
+import { emitDistinctChangesOnlyDefaultValue } from '@angular/compiler';
 
 @Service()
 export class CustomerService {
@@ -59,6 +60,7 @@ export class CustomerService {
               tempCustomer.firstName = customer.firstName;
               tempCustomer.lastName = customer.lastName;
               tempCustomer.phoneNumber = customer.phoneNumber;
+              tempCustomer.email = customer.email;
               return tempCustomer;
             });
             return returnValue;
@@ -77,6 +79,7 @@ export class CustomerService {
         tempCustomer.firstName = customer.firstName;
         tempCustomer.lastName = customer.lastName;
         tempCustomer.phoneNumber = customer.phoneNumber;
+        tempCustomer.email = customer.email;
         tempCustomer.defaultBillingAddress1 = customer.defaultBillingAddress1;
         tempCustomer.defaultBillingAddress2 = customer.defaultBillingAddress2;
         tempCustomer.defaultBillingCity = customer.defaultBillingCity;
@@ -106,6 +109,7 @@ export class CustomerService {
       firstName:custToPopulate.firstName,
       lastName:custToPopulate.lastName,
       phoneNumber:custToPopulate.phoneNumber,
+      email:custToPopulate.email,
       defaultBillingAddress1:custToPopulate.defaultBillingAddress1,
       defaultBillingAddress2:custToPopulate.defaultBillingAddress2,
       defaultBillingCity:custToPopulate.defaultBillingCity,

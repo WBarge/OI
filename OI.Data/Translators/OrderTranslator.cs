@@ -49,7 +49,8 @@ internal static class OrderTranslator
     public static IQueryable<Internal_Models.OrderSearch> ToSearchResult(this IQueryable<Order> orders)
     {
         //the last name and phone number are required in the system but the code is to get the complier and IDE to shut up
-        return orders.Select(c => new Internal_Models.OrderSearch
+        return
+            orders.Select(c => new Internal_Models.OrderSearch
         {
             Id = c.Id,
             OrderNumber = c.OrderNumber,

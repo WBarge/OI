@@ -18,4 +18,5 @@ public interface ICreateCustomer
     string? DefaultShippingCity { get; set; }
     string? DefaultShippingStateCode { get; set; }
     string? DefaultShippingZipCode { get; set; }
+    string? Email { get; set; }
 }

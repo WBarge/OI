@@ -90,6 +90,7 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
         p.Price = product.Price;
         p.Cost = product.Cost;
         p.Description = product.Description;
+        p.NonTaxable = product.NonTaxable;
         await InsertAsync(p, cancellationToken);
         await SaveAsync(cancellationToken);
         return p.Id;
@@ -261,6 +262,7 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
             existingProduct.Cost = product.Cost <= 0 ? existingProduct.Cost : product.Cost;
             existingProduct.Cost = product.Cost <= 0 ? existingProduct.Cost : product.Cost;
             existingProduct.Estimated = product.Estimated <= 0 ? existingProduct.Estimated : product.Estimated;
+            existingProduct.NonTaxable = product.NonTaxable;
             await SaveAsync(cancellationToken);
 
 

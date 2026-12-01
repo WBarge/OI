@@ -76,6 +76,11 @@ internal class Customer
     public string? DefaultShippingZipCode { get; set; }
 
     /// <summary>
+    /// Gets or sets the customer's email address.
+    /// </summary>
+    public string? Email { get; set; }
+
+    /// <summary>
     /// Gets or sets the created.
     /// represents when the record was created
     /// </summary>

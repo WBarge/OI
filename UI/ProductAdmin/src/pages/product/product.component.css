@@ -59,6 +59,12 @@ p-scrollarea {
   flex-shrink: 0;
   box-sizing: border-box;
 }
+.fieldOnSide p-checkbox{
+  flex-basis: 5rem;
+  flex-grow: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
 
 .field {
   display: flex;

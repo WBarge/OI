@@ -28,7 +28,7 @@ namespace ProductManager.Service.Models.Transformers
                 Cost = request.Cost,
                 Estimated = request.Estimated,
                 Description = request.Description,
-
+                NonTaxable = request.NonTaxable,
                 // ProdChar already implements IProductCharacteristic, ProOption already
                 // implements IFullProductOption, and ProdSell already implements
                 // IProductSell, but List<T> is not covariant so each item needs to be
@@ -56,6 +56,7 @@ namespace ProductManager.Service.Models.Transformers
             public decimal Price { get; set; } = decimal.Zero;
             public decimal Cost { get; set; } = decimal.Zero;
             public decimal Estimated { get; set; } = decimal.Zero;
+            public bool NonTaxable { get; set; }
             public string? Description { get; set; }  = string.Empty;
             public IEnumerable<IProductCharacteristic> Characteristics { get; set; } = null!;
             public IEnumerable<IFullProductOption> Options { get; set; } = null!;

@@ -133,6 +133,8 @@ internal class Product : IProduct
     /// <value><c>true</c> if deleted; otherwise, <c>false</c>.</value>
     public bool Deleted { get;set; }
 
+    public bool NonTaxable { get; set; }
+
     /// <summary>
     /// Gets or sets the created.
     /// represents when the record was created

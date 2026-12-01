@@ -59,6 +59,9 @@ internal class CustomerConfig : IEntityTypeConfiguration<Customer>,IServiceConfi
         builder.Property(c => c.DefaultShippingZipCode)
             .HasColumnName("DefaultShippingZipCode")
             .HasMaxLength(10);
+        builder.Property(c => c.Email)
+            .HasColumnName("Email")
+            .HasMaxLength(255);
         // Configure audit properties
         builder.Property(c => c.Created)
             .HasColumnName("Created")

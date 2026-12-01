@@ -16,14 +16,24 @@
   </div>
 <p-divider />
 <p-fieldset legend="Customer" class="customerDetails" (dblclick)="onCustomerDoubleClick($event)">
-    <span class="fieldOnSide">
-      <label for="customerName">Name: </label>
-      <input id="customerName" type="text" readonly pInputText [(ngModel)]="customerName " readonly="isReadOnly"/>
-    </span>
-    <span class="fieldOnSide">
-      <label >Phone Number: </label>
-      <input pInputText id="phone" readonly [value]="customerPhone|phoneFormat" readonly="isReadOnly"/>
-    </span>
+    <p-splitter class="customerArea"  [panelSizes]="[50, 50]">
+      <p-splitter-panel class="form-panel">
+        <span class="fieldOnSide">
+          <label for="customerName">Name: </label>
+          <input id="customerName" type="text" readonly pInputText [(ngModel)]="customerName " readonly="isReadOnly"/>
+        </span>
+      </p-splitter-panel>
+      <p-splitter-panel class="form-panel">
+        <span class="fieldOnSide">
+          <label >Phone Number: </label>
+          <input pInputText id="phone" readonly [value]="customerPhone|phoneFormat" readonly="isReadOnly"/>
+        </span>
+        <span class="fieldOnSide">
+          <label >Email: </label>
+          <input pInputText id="email" readonly [value]="customerEmail" readonly="isReadOnly"/>
+        </span>
+      </p-splitter-panel>
+    </p-splitter>
 </p-fieldset>
 @if (configuration(); as config) {
   @if (!config.disableAddresses) {

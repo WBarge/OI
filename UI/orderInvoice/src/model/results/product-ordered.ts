@@ -3,6 +3,7 @@ export class ProductOrdered {
   productId!:string;
   name!: string;
   description!: string;
+  nonTaxable!:boolean;
   sku!: string;
   price!: number;
   quantity!: number;

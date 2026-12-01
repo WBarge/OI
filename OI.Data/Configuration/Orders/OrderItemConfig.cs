@@ -46,6 +46,10 @@ internal class OrderItemConfig : IEntityTypeConfiguration<OrderItem>,IServiceCon
         builder.Property(oi => oi.Total)
             .HasColumnName("Total")
             .IsRequired();
+        builder.Property(oi => oi.NonTaxable)
+            .HasColumnName("NonTaxable")
+            .IsRequired()
+            .HasDefaultValue(false);
         // Configure audit properties
         builder.Property(oi => oi.Created)
             .HasColumnName("Created")

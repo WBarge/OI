@@ -85,6 +85,7 @@ public class CreateOrder : ICreateOrder
             Sku = item.Sku,
             Price = item.Price,
             Quantity = item.Quantity,
+            NonTaxable = item.NonTaxable,
             Total = item.Total
         };
     }

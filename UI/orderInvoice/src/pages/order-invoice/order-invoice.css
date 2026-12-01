@@ -13,6 +13,24 @@
 	gap: 0.5rem;
 }
 
+.customerArea{
+  border: none;
+}
+
+::ng-deep .customerArea .p-splitter-gutter {
+    display: none !important;
+}
+
+::ng-deep .customerArea .form-panel {
+  padding-left: 3rem;
+}
+
+.form-panel p-splitter-panel{
+   border: none;
+   display: flex;
+   flex-direction: column;
+}
+
 .address-panels {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

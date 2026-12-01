@@ -12,6 +12,7 @@ export class Product {
     cost!:number;
     estimated!:number;
     description!: string;
+    nonTaxable!:boolean;
     options!: ProductOption[];
     characteristics!:ProductCharacteristic[];
     sells!:ProductSell[];

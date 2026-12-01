@@ -36,10 +36,8 @@ export class ProductService {
     this.handleError = this.httpErrorHandler.createHandleError('ProductService');
   }
 
-  getProducts( currentPage: number =1 ,
-                pageSize: number = 10 ,
-                filters?:FilterDictionary
-              ):Observable<ProductsListResult>{
+  getProducts( currentPage: number =1 , pageSize: number = 10 ,
+                filters?:FilterDictionary):Observable<ProductsListResult>{
     var filtersAsObject:any = null;
     if(filters && filters?.size>0){
       filtersAsObject = {};
@@ -89,6 +87,7 @@ export class ProductService {
         tempProduct.cost = product.cost;
         tempProduct.estimated = product.estimated;
         tempProduct.description = product.description;
+        tempProduct.nonTaxable = product.nonTaxable
         tempProduct.options = product.options.map((option:any)=>{
           const tempOption = new ProductOption();
           tempOption.idValue =option.id;
@@ -145,6 +144,7 @@ export class ProductService {
       cost:productToUpdate.cost,
       estimated: productToUpdate.estimated,
       description:productToUpdate.description,
+      nonTaxable:productToUpdate.nonTaxable,
       characteristics: productToUpdate.characteristics.map ((prodChar:ProductCharacteristic)=>{
          return {
           id: prodChar.idValue,

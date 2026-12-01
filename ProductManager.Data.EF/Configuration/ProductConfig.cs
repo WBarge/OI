@@ -59,6 +59,9 @@ internal class ProductConfig :IEntityTypeConfiguration<Product>
             .ValueGeneratedOnAdd();
         builder.Property(p => p.Modified)
             .ValueGeneratedOnUpdate();
+        builder.Property(p => p.NonTaxable)
+            .IsRequired()
+            .HasDefaultValue(false);
         builder.HasMany<ProductOption>(p => p.Options)
             .WithOne(o => o.Product);
         builder.HasMany<ProductCharacteristic>(p => p.Characteristics)

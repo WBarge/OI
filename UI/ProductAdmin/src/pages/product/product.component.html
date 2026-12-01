@@ -88,6 +88,16 @@
               [ngModel]="_productObj?.description"
               (ngModelChange)="_productObj && (_productObj.description = $event)"></textarea>
           </span>
+          <span class="fieldOnSide">
+              <label for="nonTaxable">Non-Taxable</label>
+              <p-checkbox
+                id="nonTaxable"
+                [binary]="true"
+                [ngModel]="_productObj?.nonTaxable"
+                (ngModelChange)="_productObj && (_productObj.nonTaxable = $event)"
+              />
+          </span>
+
         </p-fieldset>
       </p-splitter-panel>
       <p-splitter-panel class="form-panel">

@@ -49,6 +49,7 @@ export class OrdersService {
             tempOrder.customerId = order.customerId;
             tempOrder.customerName = order.customer  ? `${order.customer.firstName} ${order.customer.lastName}`  : '';
             tempOrder.phoneNumber = order.customer  ? `${order.customer.phoneNumber}`  : '';
+            tempOrder.customerEmail = order.customer ? `${order.customer.email}`  : '';
             tempOrder.billingAddress1 = order.billingAddress1;
             tempOrder.billingAddress2 = order.billingAddress2;
             tempOrder.billingCity = order.billingCity;
@@ -200,6 +201,7 @@ export class OrdersService {
       ? `${created.customer.firstName ?? ""} ${created.customer.lastName ?? ""}`.trim()
       : submitted.customerName;
     order.phoneNumber = created.customer ? created.customer.phoneNumber : submitted.phoneNumber;
+    order.customerEmail = created.customer ? created.customer.email : submitted.customerEmail;
     order.billingAddress1 = created.billingAddress1;
     order.billingAddress2 = created.billingAddress2;
     order.billingCity = created.billingCity;

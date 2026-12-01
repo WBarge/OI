@@ -91,6 +91,7 @@ internal class CustomerRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<Oi
             DefaultShippingCity = request.DefaultShippingCity,
             DefaultShippingStateCode = request.DefaultShippingStateCode,
             DefaultShippingZipCode = request.DefaultShippingZipCode,
+            Email = request.Email
         };
 
         await InsertAsync(customer, cancellationToken);
@@ -119,6 +120,7 @@ internal class CustomerRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<Oi
         preexisting.DefaultShippingCity = request.DefaultShippingCity;
         preexisting.DefaultShippingStateCode = request.DefaultShippingStateCode;
         preexisting.DefaultShippingZipCode = request.DefaultShippingZipCode;
+        preexisting.Email = request.Email;
 
         base.Update(preexisting);
         await SaveAsync(token);

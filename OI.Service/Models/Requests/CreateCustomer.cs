@@ -60,4 +60,9 @@ public class CreateCustomer : ICreateCustomer
     /// default shipping address zip
     /// </summary>
     public string? DefaultShippingZipCode { get; set; }
+
+    /// <summary>
+    /// Gets or sets the customer's email address.
+    /// </summary>
+    public string? Email { get; set; }
 }

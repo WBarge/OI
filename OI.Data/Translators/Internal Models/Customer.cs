@@ -18,4 +18,5 @@ internal class Customer : ICustomer
     public string? DefaultShippingCity { get; set; }
     public string? DefaultShippingStateCode { get; set; }
     public string? DefaultShippingZipCode { get; set; }
+    public string? Email { get; set; }
 }
