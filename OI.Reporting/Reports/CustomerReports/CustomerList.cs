@@ -88,7 +88,7 @@ public class CustomerList(ILogger<CustomerList> logger, Guid reportId, ICompanyP
                                         item.DefaultShippingCity!,item.DefaultShippingStateCode!,
                                         item.DefaultShippingZipCode!,10);
                                     table.Cell().Text(item.PhoneNumber).FontSize(10);
-                                    table.Cell().Text("").FontSize(10);//item.email when we have it
+                                    table.Cell().Text(item.Email).FontSize(10);//item.email when we have it
                                 }
                             });
                         });
