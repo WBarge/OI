@@ -111,28 +111,45 @@
     </tr>
   </ng-template>
 </p-table>
-
-<p-fieldset class="totals" legend="Totals">
-  <div class="totalRow">
-    <span>Subtotal:</span>
-    <span class="totalValue">{{subtotal | currency}}</span>
-  </div>
-  <div class="totalRow">
-    <span>Shipping:</span>
-    <p-inputnumber id="shipping"  [(ngModel)]="shipping" (ngModelChange)="calculateTotals()"  [readonly]="isReadOnly" [inputStyle]="{ 'text-align': 'right', 'width': '6rem' }" mode="currency" currency="USD" locale="en-US"/>
-  </div>
-  <div class="totalRow">
-    <span>Tax @ {{taxRate * 100 }}%:</span>
-    <p-inputnumber id="tax"  [(ngModel)]="tax" (ngModelChange)="calculateTotals()"  [readonly]="isReadOnly" [inputStyle]="{ 'text-align': 'right', 'width': '6rem' }" mode="currency" currency="USD" locale="en-US"/>
-  </div>
-  <div class="totalRow">
-    <span>Total:</span>
-    <span class="totalValue">{{total | currency}}</span>
-  </div>
-</p-fieldset>
-
+<p-splitter class="customerArea" [panelSizes]="[72, 28]">
+  <p-splitter-panel class="form-panel">
+    <span class="orderNotes">
+      <p-iftalabel>
+        <label for="notes">Notes</label>
+        <textarea rows="8" cols="500"
+          pTextarea
+          fluid
+          id="notes"
+          [(ngModel)]="notes"
+          [autoResize]="true"
+          [readOnly]="isReadOnly">
+        </textarea>
+      </p-iftalabel>
+      </span>
+  </p-splitter-panel>
+  <p-splitter-panel class="form-panel">
+    <p-fieldset class="totals" legend="Totals">
+      <div class="totalRow">
+        <span>Subtotal:</span>
+        <span class="totalValue">{{subtotal | currency}}</span>
+      </div>
+      <div class="totalRow">
+        <span>Shipping:</span>
+        <p-inputnumber id="shipping"  [(ngModel)]="shipping" (ngModelChange)="calculateTotals()"  [readonly]="isReadOnly" [inputStyle]="{ 'text-align': 'right', 'width': '6rem' }" mode="currency" currency="USD" locale="en-US"/>
+      </div>
+      <div class="totalRow">
+        <span>Tax @ {{taxRate * 100 }}%:</span>
+        <p-inputnumber id="tax"  [(ngModel)]="tax" (ngModelChange)="calculateTotals()"  [readonly]="isReadOnly" [inputStyle]="{ 'text-align': 'right', 'width': '6rem' }" mode="currency" currency="USD" locale="en-US"/>
+      </div>
+      <div class="totalRow">
+        <span>Total:</span>
+        <span class="totalValue">{{total | currency}}</span>
+      </div>
+    </p-fieldset>
+  </p-splitter-panel>
+</p-splitter>
 <div class="buttonRow">
-  @if (canSubmit) {
+  @if (canSubmit  && !IsCompleted) {
 
     @if (editable) {
       <button type="button" pButton (click)="cancelOrder($event)" label="Cancel">Cancel Order</button>
@@ -172,7 +189,6 @@
   }
 </div>
 
-
 <p-dialog header="Please select a customer" [style]="{ width: '75vw',height:'75vw' }" [(visible)]="showCustomerDialog" (onShow)="customerSelection.refresh()" [modal]="true" [closable]="false" >
   <app-customer-selection #customerSelection (selectedCustomer)="processSelectedCustomer($event)">
   </app-customer-selection>
@@ -188,5 +204,3 @@
       <button type="button" pButton (click)="showProductDialog = false" label="Close">Close</button>
   </ng-template>
 </p-dialog>
-
-

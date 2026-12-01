@@ -1,4 +1,6 @@
-﻿namespace OI.Glue.Models;
+﻿using System.Text.Json.Serialization;
+
+namespace OI.Glue.Models;
 
 public interface IOrderSearch
 {
@@ -11,4 +13,7 @@ public interface IOrderSearch
     decimal Total { get; set; }
     bool IsPending { get; set; }
     OrderStatus Status { get; }
+
+    [JsonIgnore]
+    string StatusAsString { get;}
 }

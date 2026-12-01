@@ -5,7 +5,7 @@ export class Order {
   public idValue:string="";
   public orderNumber:string="";
   public orderDate:Date = new Date();
-  public completedDate:Date = new Date();
+  public completedDate:Date|null = new Date();
   public canceledDate:Date|null = null;
   public canceledBy:string|null = null;
   public poNumber:string = "";
@@ -35,5 +35,6 @@ export class Order {
   public orderReportId:string|null = null;
   public invoiceReportId:string|null = null;
   public status:OrderStatus = OrderStatus.None;
+  public notes:string|null = null;
 
 }

@@ -21,5 +21,6 @@ public interface ICreateOrder
     decimal? Shipping { get; set; }
     decimal? Tax { get; set; }
     decimal? Total { get; set; }
+    string? Notes { get; set; }
     IEnumerable<ICreateOrderItem>? OrderItems { get; set; }
 }

@@ -40,7 +40,7 @@ export class OrdersService {
             tempOrder.idValue = order.id;
             tempOrder.orderNumber= order.orderNumber;
             tempOrder.orderDate = new Date(order.orderDate);
-            tempOrder.completedDate = new Date(order.completedDate);
+            tempOrder.completedDate =  order.completedDate !==null ? new Date(order.completedDate) :null;
             tempOrder.canceledDate = order.canceledDate !==null ? new Date(order.canceledDate) : null;
             tempOrder.canceledBy = order.canceledBy;
             tempOrder.poNumber = order.poNumber ?? "";
@@ -60,6 +60,7 @@ export class OrdersService {
             tempOrder.shippingCity = order.shippingCity;
             tempOrder.shippingStateCode = order.shippingStateCode;
             tempOrder.shippingZipCode = order.shippingZipCode;
+            tempOrder.notes = order.notes;
             tempOrder.orderItems = order.orderItems.map((item:any)=>{
               const tempItem = new ProductOrdered();
               tempItem.idValue = item.id;
@@ -216,6 +217,7 @@ export class OrdersService {
     order.shippingStateCode = created.shippingStateCode;
     order.shippingZipCode = created.shippingZipCode;
     order.status = created.status;
+    order.notes  = created.notes;
     order.orderItems = (created.orderItems ?? []).map((item:any)=>{
       const orderItem = new ProductOrdered();
       orderItem.idValue = item.id;
@@ -277,6 +279,7 @@ export class OrdersService {
       shipping: order.shipping,
       tax: order.tax,
       total: order.total,
+      notes: order.notes,
       orderItems: order.orderItems.map((item:ProductOrdered)=>({
         id: item.idValue || null,
         productId: item.productId,

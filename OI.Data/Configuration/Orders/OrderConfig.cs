@@ -119,6 +119,9 @@ internal class OrderConfig : IEntityTypeConfiguration<Order>,IServiceConfigurati
             .HasColumnName("OrderId");
         builder.Property(o => o.InvoiceId)
             .HasColumnName("InvoiceId");
+        builder.Property(o => o.Notes)
+            .HasColumnName("Notes")
+            .HasColumnType("nvarchar(max)");
     }
 
 }

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using OI.Common.Exceptions;
 using OI.Common.Extensions.Comparison;
+using OI.Common.Extensions.Transformations;
 using OI.Data.Contexts;
 using OI.Data.Helpers;
 using OI.Data.Model.Orders;
@@ -74,7 +75,8 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             Total = request.Total ?? 0m,
             OrderItems = [],
             Created = DateTime.UtcNow,
-            CreatedBy = userCreating
+            CreatedBy = userCreating,
+            Notes = request.Notes
         };
         if (request.OrderItems != null && request.OrderItems.Any())
         {
@@ -110,7 +112,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         pageNumber = Math.Max(pageNumber, 1);
         pageSize = Math.Max(pageSize, 1);
         int skip = (int)Math.Min((long)pageSize * (pageNumber - 1), int.MaxValue);
-        Dictionary<string, IFilterMetaData[]>? postFilter = new();
+        Dictionary<string, IFilterMetaData[]> postFilter = new();
 
         if (filterCriteria != null)
         {
@@ -125,6 +127,12 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
                 IFilterMetaData[] criterion = filterCriteria["phoneNumber"];
                 filterCriteria.Remove("phoneNumber");
                 postFilter.Add("PhoneNumber",criterion);
+            }
+            if (filterCriteria.ContainsKey("status"))
+            {
+                IFilterMetaData[] criterion = filterCriteria["status"];
+                filterCriteria.Remove("status");
+                postFilter.Add("StatusAsString",criterion);
             }
 
         }
@@ -148,7 +156,11 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             if (postFilter.Keys.Count > 1)
             {
                 IQueryable<IOrderSearch> temp = await orders.AsQueryable().BuildFilterQueryAsync(postFilter, cancellationToken);
-                List<IOrderSearch> postResult = temp.ToList();
+                List<IOrderSearch> postResult = temp
+                    .OrderByDescending(os=>os.OrderDate)
+                    .ThenBy(os=>os.CustomerName)
+                    .ThenBy(os=>os.Status)
+                    .ToList();
                 orders = postResult;
             }
             return orders;
@@ -219,7 +231,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         order.EstimateId = request.EstimateReportId.IsNotEmpty() ? request.EstimateReportId : null; //tech debt - if this overwrites a previous estimate id, we should delete the old estimate record from the system - should be handled in the service/manager layer.
         order.OrderId ??= request.OrderReportId;
         order.InvoiceId ??= request.InvoiceReportId;
-
+        order.Notes = request.Notes;
         if (request.OrderItems != null && request.OrderItems.Any())
         {
             //List<OrderItem> orderItems = await this.DbContext.OrderItems
@@ -256,7 +268,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
                 return;
             }
 
-            foreach (OrderItem orderOrderItem in order!.OrderItems!)
+            foreach (OrderItem orderOrderItem in order.OrderItems!)
             {
                 bool missing = request.OrderItems!.FirstOrDefault(o => o.ProductId == orderOrderItem.ProductId) == null;
                 if (missing)
@@ -371,7 +383,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
     /// <param name="request"></param>
     /// <param name="orderId"></param>
     /// <returns></returns>
-    private OrderItem CreateOrderItem(ICreateOrderItem request, Guid orderId)
+    private static OrderItem CreateOrderItem(ICreateOrderItem request, Guid orderId)
     {
         return new OrderItem()
         {

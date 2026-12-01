@@ -280,6 +280,7 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
         public decimal? Shipping { get; set; }
         public decimal? Tax { get; set; }
         public decimal? Total { get; set; }
+        public string? Notes { get; set; } = string.Empty;
         public IEnumerable<ICreateOrderItem>? OrderItems { get; set; }
     }
 }

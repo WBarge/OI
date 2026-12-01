@@ -42,6 +42,8 @@ import { Trash } from '@primeicons/angular/trash';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { SplitterModule } from 'primeng/splitter';
+import { TextareaModule } from 'primeng/textarea';
+import { IftaLabelModule  } from 'primeng/iftalabel';
 import { it } from 'vitest';
 
 
@@ -49,6 +51,7 @@ import { it } from 'vitest';
 @Component({
   imports: [AddressPanel,
     CustomerSelection,
+    ProductSelection,
     PhoneFormatPipe,
     FieldsetModule,
     SelectModule,
@@ -65,7 +68,9 @@ import { it } from 'vitest';
     DialogModule,
     ButtonModule,
     SplitterModule,
-    FormsModule, ProductSelection],
+    TextareaModule,
+    IftaLabelModule ,
+    FormsModule],
   selector: 'app-order-invoice',
   providers:[CustomerService],
   styleUrl: './order-invoice.css',
@@ -113,6 +118,7 @@ export class OrderInvoice implements OnInit {
   public total: number = 0;
   public canceledDate: Date | null = null;
   public canceledBy: string | null = null;
+  public notes:string|null=null;
 
   public estimateReportId:string|null = null;
   public orderReportId:string|null = null;
@@ -172,7 +178,7 @@ export class OrderInvoice implements OnInit {
   }
 
   public get canSubmit():boolean{
-    return (!this.customerId) === false && this.items.length > 0  && !this.IsCompleted
+    return (!this.customerId) === false && this.items.length > 0
   }
 
   public get canCreateEstimateDocument():boolean{
@@ -413,7 +419,7 @@ export class OrderInvoice implements OnInit {
     order.estimateReportId = this.estimateReportId;
     order.orderReportId = this.orderReportId;
     order.invoiceReportId = this.invoiceReportId;
-
+    order.notes = this.notes;
     return order;
   }
 
@@ -472,6 +478,7 @@ export class OrderInvoice implements OnInit {
     this.orderReportId = order.orderReportId;
     this.invoiceReportId = order.invoiceReportId;
     this.orderStatus = order.status;
+    this.notes = order.notes;
     this.changeDetector.markForCheck();   // plain fields, so tell the view the report ids arrived
   }
 

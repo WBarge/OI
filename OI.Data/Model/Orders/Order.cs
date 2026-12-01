@@ -184,4 +184,9 @@ internal class Order
     /// The report ID of the invoice associated with the order.
     /// </summary>
     public Guid? InvoiceId { get; set; }
+
+    /// <summary>
+    /// Additional notes associated with the order.
+    /// </summary>
+    public string? Notes { get; set; }
 }

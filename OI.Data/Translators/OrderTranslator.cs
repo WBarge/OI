@@ -16,7 +16,7 @@ internal static class OrderTranslator
             Id = order.Id,
             OrderNumber = order.OrderNumber,
             OrderDate = order.OrderDate,
-            CompletedDate = order.CompletedDate ?? DateTime.MinValue,
+            CompletedDate = order.CompletedDate ?? null,
             CanceledDate = order.CanceledDate ?? null,
             CanceledBy = order.CanceledBy ?? null,
             PoNumber = order.PoNumber,  
@@ -43,6 +43,7 @@ internal static class OrderTranslator
             EstimateId = order.EstimateId,
             OrderId = order.OrderId,
             InvoiceId = order.InvoiceId,
+            Notes = order.Notes,
             Status = order.CalculateOrderStatus()
         };
     }

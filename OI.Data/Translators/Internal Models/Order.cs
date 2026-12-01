@@ -7,7 +7,7 @@ internal class Order : IOrder
     public Guid Id { get; set; }
     public int OrderNumber { get; set; }
     public DateTime OrderDate { get; set; }
-    public DateTime CompletedDate { get; set; }
+    public DateTime? CompletedDate { get; set; }
     public DateTime? CanceledDate { get; set; }
     public string? CanceledBy { get; set; }
 
@@ -49,4 +49,5 @@ internal class Order : IOrder
     public Guid? InvoiceId { get; set; }
 
     public OrderStatus Status { get; internal set; }
+    public string? Notes { get; set; }
 }

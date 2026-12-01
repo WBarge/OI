@@ -20,7 +20,7 @@ public interface IOrder
     /// <summary>
     /// Gets or sets the completed date. The date when the order was completed or fulfilled.
     /// </summary>
-    DateTime CompletedDate { get; set; }
+    DateTime? CompletedDate { get; set; }
     
     /// <summary>
     /// The date the order was canceled
@@ -154,5 +154,13 @@ public interface IOrder
     /// </summary>
     Guid? InvoiceId { get; set; }
 
+    /// <summary>
+    /// Gets the current status of the order.
+    /// </summary>
     OrderStatus Status { get; }
+
+    /// <summary>
+    /// Gets or sets any notes associated with the order.
+    /// </summary>
+    string? Notes { get; set; }
 }

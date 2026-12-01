@@ -16,7 +16,9 @@ currentPageReportTemplate="{first}-{last} of {totalRecords}"
   <ng-template #header>
     <tr>
       <th>Order #</th>
-      <th>Status</th>
+      <th>Status
+        <p-column-filter type="text" field="status" display="menu" />
+      </th>
       <th>Customer
         <p-column-filter type="text" field="customerName" display="menu" />
       </th>

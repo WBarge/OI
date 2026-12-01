@@ -13,4 +13,12 @@ public class OrderSearch :IOrderSearch
     public decimal Total { get; set; }
     public bool IsPending { get; set; }
     public OrderStatus Status { get; internal set; }
+
+    public string StatusAsString
+    {
+        get
+        {
+            return Enum.Parse<OrderStatus>(Status.ToString(),true).ToString();
+        }
+    }
 }

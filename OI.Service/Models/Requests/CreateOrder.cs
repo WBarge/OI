@@ -56,6 +56,11 @@ public class CreateOrder : ICreateOrder
     public decimal? Total { get; set; }
 
     /// <summary>
+    /// Gets or sets the notes for the order.
+    /// </summary>
+    public string? Notes { get; set; }
+
+    /// <summary>
     /// Gets or sets the order items. Optional; if provided, SubTotal and Total are recalculated.
     /// Typed as the concrete <see cref="CreateOrderItem"/> so System.Text.Json can deserialize it
     /// (it cannot deserialize interface types).
