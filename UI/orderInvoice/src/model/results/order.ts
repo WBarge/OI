@@ -33,6 +33,7 @@ export class Order {
   public isPending:boolean=true;
   public estimateReportId:string|null = null;
   public orderReportId:string|null = null;
+  public invoiceReportId:string|null = null;
   public status:OrderStatus = OrderStatus.None;
 
 }

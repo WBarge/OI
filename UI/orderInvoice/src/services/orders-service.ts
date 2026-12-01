@@ -79,6 +79,7 @@ export class OrdersService {
             tempOrder.isPending = order.isPending;
             tempOrder.estimateReportId = order.estimateId;
             tempOrder.orderReportId = order.orderId;
+            tempOrder.invoiceReportId = order.invoiceId
             tempOrder.status = order.status;
             return tempOrder;
           }),
@@ -214,6 +215,7 @@ export class OrdersService {
     order.shippingCity = created.shippingCity;
     order.shippingStateCode = created.shippingStateCode;
     order.shippingZipCode = created.shippingZipCode;
+    order.status = created.status;
     order.orderItems = (created.orderItems ?? []).map((item:any)=>{
       const orderItem = new ProductOrdered();
       orderItem.idValue = item.id;
@@ -244,6 +246,14 @@ export class OrdersService {
       .pipe(
         catchError(this.handleError<any>('updateOrder'))
       );
+  }
+
+  public completeOrder(orderId: string | null):Observable<any>{
+    if (orderId !== null){
+      var requestURl = this.orderServiceLocation+'/'+ orderId +'/Complete';
+      return this.http.put<any>(requestURl,null).pipe(catchError(this.handleError<any>('cancelOrder')));
+    }
+    return EMPTY;
   }
 
   private toRequest(order:Order){
@@ -278,7 +288,8 @@ export class OrdersService {
         total: item.total
       })),
       estimateReportId: order.estimateReportId,
-      orderReportId: order.orderReportId
+      orderReportId: order.orderReportId,
+      invoiceReportId: order.invoiceReportId
     };
   }
 }

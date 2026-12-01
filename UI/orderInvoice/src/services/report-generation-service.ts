@@ -42,4 +42,17 @@ export class ReportGenerationService {
         catchError(this.handleError<string>('generateOrderReport'))
       );
   }
+
+  public generateInvoiceReport(orderId:string):Observable<string>{
+    var reportUrl = this.configService.config.reportingApiUrl + 'Invoice';
+
+    return this.http.post(reportUrl,JSON.stringify(orderId),{ headers: { 'Content-Type': 'application/json' } })
+      .pipe(
+        map((results:any) => {
+          return results as string;
+        }),
+        catchError(this.handleError<string>('generateInvoiceReport'))
+      );
+  }
+
 }

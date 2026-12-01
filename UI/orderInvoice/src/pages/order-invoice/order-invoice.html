@@ -163,6 +163,13 @@
     }
   }
   <button type="button" pButton (click)="done($event)" label="Done">Done</button>
+  @if (canCreateInvoiceDocument ){
+    <button type="button" pButton label="invoiceDoc"(click)="createInvoiceDocument($event)">Invoice</button>
+  }@else {
+    @if(canDownloadInvoice){
+      <button type="button" pButton label="downloadInvoiceDoc"(click)="downloadInvoiceDocument($event)">Download Invoice</button>
+    }
+  }
 </div>
 
 

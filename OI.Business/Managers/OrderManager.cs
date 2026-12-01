@@ -131,6 +131,13 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
 
     }
 
+    /// <summary>
+    /// Completes the order identified by the specified ID.
+    /// </summary>
+    /// <param name="id">The unique identifier of the order.</param>
+    /// <param name="token">A token that can cancel the operation.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    /// <exception cref="RequiredObjectException">Thrown when id is empty.</exception>
     public async Task CompleteOrderAsync(Guid id, CancellationToken token = default)
     {
         if (id.IsEmpty())

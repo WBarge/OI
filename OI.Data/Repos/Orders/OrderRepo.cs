@@ -362,6 +362,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         }
         order.CompletedDate = completedDate;
         order.CompletedBy = completedByUserName;
+        await SaveAsync(token);
     }
 
     /// <summary>

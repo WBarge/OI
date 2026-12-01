@@ -118,7 +118,7 @@ public class OrderController(IOrderManager orderManager, ILogger<OrderController
             return new BadRequestResult();
         }
         _logger.LogDebug("request to complete order {id}",id);
-        await _orderManager.CompleteOrderAsync(id);
+        await _orderManager.CompleteOrderAsync(id, token);
         return Ok();
     }
 }

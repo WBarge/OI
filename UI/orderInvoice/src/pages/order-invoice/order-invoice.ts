@@ -98,7 +98,7 @@ export class OrderInvoice implements OnInit {
   public orderNumber: string = "";
   public orderStatus:OrderStatus = OrderStatus.None;
   public orderDate:Date = new Date();
-  public orderCompleted:Date = new Date();
+  public orderCompletedDate:Date|null = null;
   public customerId:string = "";
   public customerName: string = "";
   public customerPhone: string = "555-555-5555";
@@ -116,6 +116,7 @@ export class OrderInvoice implements OnInit {
 
   public estimateReportId:string|null = null;
   public orderReportId:string|null = null;
+  public invoiceReportId:string|null = null;
 
 
   public mode = signal<OrderMode>(OrderMode.New);
@@ -171,7 +172,7 @@ export class OrderInvoice implements OnInit {
   }
 
   public get canSubmit():boolean{
-    return (!this.customerId) === false && this.items.length > 0
+    return (!this.customerId) === false && this.items.length > 0  && !this.IsCompleted
   }
 
   public get canCreateEstimateDocument():boolean{
@@ -217,6 +218,48 @@ export class OrderInvoice implements OnInit {
     return status === 'ready';
   }
 
+  public get canDownloadInvoiceDocument():boolean{
+    const status = this.reportStatus.status(this.invoiceReportId);
+    if (this.invoiceReportId === null) {
+      return false;
+    }
+    if (status === 'pending' || status === 'failed') {
+      return false;
+    }
+    if (status === undefined && this.invoiceReportId !== null) {
+      return true;
+    }
+    return status === 'ready';
+  }
+
+  public get IsCompleted():boolean{
+    return this.orderCompletedDate !== null;
+  }
+
+  public get canCreateInvoiceDocument():boolean{
+    if (!this.IsCompleted){
+      return false;
+    }
+    if (this.invoiceReportId !== null)
+    {
+      return false;
+    }
+    return this.mode() === OrderMode.Edit && !this.canSubmit;
+  }
+
+  public get canDownloadInvoice():boolean{
+    const status = this.reportStatus.status(this.invoiceReportId);
+    if (this.invoiceReportId === null) {
+      return false;
+    }
+    if (status === 'pending' || status === 'failed') {
+      return false;
+    }
+    if (status === undefined && this.estimateReportId !== null) {
+      return true;
+    }
+    return status === 'ready';
+  }
   public processTermsReusults(terms:string[]){
     if (terms.length > 0){
       const termObjects:DropDownValues[] = terms.map(term => ({ name: term, code: term }));
@@ -369,6 +412,7 @@ export class OrderInvoice implements OnInit {
     order.total = this.total;
     order.estimateReportId = this.estimateReportId;
     order.orderReportId = this.orderReportId;
+    order.invoiceReportId = this.invoiceReportId;
 
     return order;
   }
@@ -400,7 +444,7 @@ export class OrderInvoice implements OnInit {
     this.poNumber = order.poNumber;
     this.termsSelected = order.terms;
     this.via = order.via;
-    this.orderCompleted = order.completedDate;
+    this.orderCompletedDate = order.completedDate;
     this.canceledDate = order.canceledDate;
     this.canceledBy = order.canceledBy;
     this.customerId = order.customerId;
@@ -426,6 +470,7 @@ export class OrderInvoice implements OnInit {
     this.total = order.total;
     this.estimateReportId = order.estimateReportId;
     this.orderReportId = order.orderReportId;
+    this.invoiceReportId = order.invoiceReportId;
     this.orderStatus = order.status;
     this.changeDetector.markForCheck();   // plain fields, so tell the view the report ids arrived
   }
@@ -446,7 +491,8 @@ export class OrderInvoice implements OnInit {
       this.estimateReportId = reportId;
       this.reportStatus.markPending(reportId);
       this.changeDetector.markForCheck();   // the id is a plain field, so tell the view it changed
-      const TOAST_LIFE_MS:number = 2000;
+      this.orderStatus = OrderStatus.Estimated;
+      const TOAST_LIFE_MS:number = 1000;
       this.notify.success("Estimate Creation","The estimate creation has been started successfully. You will be notified when the estimate is ready to download",TOAST_LIFE_MS);
       this.updateOrder(event);
     });
@@ -457,13 +503,37 @@ export class OrderInvoice implements OnInit {
       this.notify.error("ERROR","An order must be created before an order document can be generated");
       return;
     }
-      this.reportService.generateOrderReport(this.orderId).subscribe((reportId:string)=>{
+    this.reportService.generateOrderReport(this.orderId).subscribe((reportId:string)=>{
       if (typeof reportId !== 'string' || !reportId) {
         return;   // the request failed and the error handler has already told the user
       }
       this.orderReportId = reportId;
       this.reportStatus.markPending(reportId);
       this.changeDetector.markForCheck();   // the id is a plain field, so tell the view it changed
+      this.orderStatus = OrderStatus.Ordered;
+      const TOAST_LIFE_MS:number = 2000;
+      this.notify.success("Order Document Creation","The order document creation has been started successfully. You will be notified when the document is ready to download",TOAST_LIFE_MS);
+      this.updateOrder(event);
+    });
+  }
+
+  createInvoiceDocument(event:any){
+    if (!this.orderId){
+      this.notify.error("ERROR","An order must be created before an invoice can be generated");
+      return;
+    }
+    if (!this.IsCompleted){
+      this.notify.error("ERROR","An order must be completed before an invoice can be generated");
+      return;
+    }
+    this.reportService.generateInvoiceReport(this.orderId).subscribe((reportId:string)=>{
+      if (typeof reportId !== 'string' || !reportId) {
+        return;   // the request failed and the error handler has already told the user
+      }
+      this.invoiceReportId = reportId;
+      this.reportStatus.markPending(reportId);
+      this.changeDetector.markForCheck();   // the id is a plain field, so tell the view it changed
+      this.orderStatus = OrderStatus.Invoiced;
       const TOAST_LIFE_MS:number = 2000;
       this.notify.success("Order Document Creation","The order document creation has been started successfully. You will be notified when the document is ready to download",TOAST_LIFE_MS);
       this.updateOrder(event);
@@ -475,7 +545,7 @@ export class OrderInvoice implements OnInit {
       this.notify.error("ERROR","An estimate must be created before it can be downloaded");
       return;
     }
-    this.reportDownloadService.downloadReport(this.estimateReportId,"Estimate.pdf").subscribe((result:boolean)=>{
+    this.reportDownloadService.downloadReport(this.estimateReportId,`${this.orderNumber}_Estimate.pdf`).subscribe((result:boolean)=>{
       if (result){
         this.notify.success("Estimate Download","The estimate has been downloaded successfully");
       }
@@ -487,9 +557,21 @@ export class OrderInvoice implements OnInit {
       this.notify.error("ERROR","An order document must be created before it can be downloaded");
       return;
     }
-    this.reportDownloadService.downloadReport(this.orderReportId,"Order.pdf").subscribe((result:boolean)=>{
+    this.reportDownloadService.downloadReport(this.orderReportId,`${this.orderNumber}_Order.pdf`).subscribe((result:boolean)=>{
       if (result){
         this.notify.success("Order Download","The order document has been downloaded successfully");
+      }
+    });
+  }
+
+  downloadInvoiceDocument(event:any){
+    if (!this.invoiceReportId){
+      this.notify.error("ERROR","An invoice must be created before it can be downloaded");
+      return;
+    }
+    this.reportDownloadService.downloadReport(this.invoiceReportId,`${this.orderNumber}_Invoice.pdf`).subscribe((result:boolean)=>{
+      if (result){
+        this.notify.success("Estimate Download","The estimate has been downloaded successfully");
       }
     });
   }
@@ -499,6 +581,13 @@ export class OrderInvoice implements OnInit {
       this.done(event);
     });
   }
+
+  completeOrder(event:any){
+    this.orderService.completeOrder(this.orderId).subscribe(()=>{
+      this.loadOrder(null);
+    });
+  }
+
 }
 
 enum OrderMode {

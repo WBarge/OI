@@ -16,19 +16,19 @@ internal static class OrderStatusCalculations
         {
             returnValue = OrderStatus.Quoted;
         }
-        else if (order.EstimateId != null && order.OrderId == null)
+        else if (order is { EstimateId: not null, OrderId: null })
         {
             returnValue = OrderStatus.Estimated;
         }
-        else if (order.EstimateId != null && order.OrderId != null && order.CompletedDate != default(DateTime))
+        else if (order is { EstimateId: not null, OrderId: not null, CompletedDate: null })
         {
             returnValue = OrderStatus.Ordered;
         }
-        else if (order.EstimateId != null && order.OrderId != null && order.CompletedDate != default(DateTime) && order.InvoiceId == null)
+        else if (order is { EstimateId: not null, OrderId: not null, CompletedDate: not null, InvoiceId: null })
         {
             returnValue = OrderStatus.Completed;
         }
-        else if (order.EstimateId != null && order.OrderId != null && order.CompletedDate != default(DateTime) && order.InvoiceId != null)
+        else if (order is { EstimateId: not null, OrderId: not null, CompletedDate: not null, InvoiceId: not null })
         {
             returnValue = OrderStatus.Invoiced;
         }
