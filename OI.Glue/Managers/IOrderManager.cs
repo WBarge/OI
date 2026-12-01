@@ -10,8 +10,10 @@ public interface IOrderManager
 
     Task UpdateOrderAsync(IUpdateOrder request, CancellationToken cancellationToken= default);
     Task<IOrder?> GetOrderByIdAsync(Guid id, CancellationToken token = default);
-    Task CancelOrderAsync(Guid id, CancellationToken token);
+    Task CancelOrderAsync(Guid id, CancellationToken token = default);
 
     Task<PagedResult<IOrderSearch>> GetCanceledOrdersPagedAsync(Dictionary<string, IFilterMetaData[]> filters, int? page, 
-        int? pageSize, CancellationToken cancellationToken);
+        int? pageSize, CancellationToken cancellationToken = default);
+
+    Task CompleteOrderAsync(Guid id, CancellationToken token = default);
 }

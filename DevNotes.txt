@@ -23,4 +23,13 @@
 11.14.25 - Tech Debt - The ablity to cancel an order and get a list of canceled orders was added to the service.  We need to add the ablity to UN-CANCEL an order
            This will just be setting the canceldate and  cancelBy fields to null but we may want historical tracking in place so we can audit if needed. Maybe a temporal table??
 
+12.1.26 - Order flow:
+		   The order flow is as follows:
+		   1. The order is started in the system. order status is Quoted
+		   2. An estimate is generated. order status is updated to Estimated
+		   3. The order is Created. order status is Ordered.
+		   4. The order is Completed. order status is Completed.
+		   5. An invoice is generated.  order status is Invoiced.
+		   6. The order is canceled at any time in the above flow .  order status is Canceled.
+
 		   

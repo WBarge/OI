@@ -24,6 +24,11 @@ internal class Order
     /// Gets or sets the completed date. The date when the order was completed or fulfilled.
     /// </summary>
     public DateTime? CompletedDate { get; set; }
+    
+    /// <summary>
+    /// Gets or sets the name or identifier of the user who completed the order.
+    /// </summary>
+    public string? CompletedBy { get; set; }
 
     /// <summary>
     /// The date and time the order was canceled
@@ -149,11 +154,21 @@ internal class Order
     public DateTime Created { get; set; }
 
     /// <summary>
+    /// Gets or sets the name of the user who created the entity.
+    /// </summary>
+    public string CreatedBy { get; set; }
+
+    /// <summary>
     /// Gets or sets the modified.
     /// represents when the record was last changed
     /// </summary>
     /// <value>The modified.</value>
     public DateTime? Modified { get; set; }
+
+    /// <summary>
+    /// Gets or sets the identifier of the user who most recently modified the order.
+    /// </summary>
+    public string? ModifiedBy { get; set; }
 
     /// <summary>
     /// The report ID of the estimate associated with the order. 

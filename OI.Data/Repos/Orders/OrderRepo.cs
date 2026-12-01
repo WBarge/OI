@@ -45,7 +45,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         return orderNumber;
     }
 
-    public async Task<IOrder> CreateOrderAsync(ICreateOrder request, int orderNumber, bool isPending, CancellationToken cancellationToken = default)
+    public async Task<IOrder> CreateOrderAsync(ICreateOrder request, int orderNumber, bool isPending, string userCreating, CancellationToken cancellationToken = default)
     {
         Order order = new()
         {
@@ -73,7 +73,8 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             Tax = request.Tax ?? 0m,
             Total = request.Total ?? 0m,
             OrderItems = [],
-            Created = DateTime.UtcNow
+            Created = DateTime.UtcNow,
+            CreatedBy = userCreating
         };
         if (request.OrderItems != null && request.OrderItems.Any())
         {
@@ -177,10 +178,11 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
     /// updates the order
     /// </summary>
     /// <param name="request"></param>
+    /// <param name="userUpdating"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     /// <exception cref="RequiredObjectException"></exception>
-    public async Task UpdateOrder(IUpdateOrder request, CancellationToken cancellationToken = default)
+    public async Task UpdateOrder(IUpdateOrder request, string userUpdating, CancellationToken cancellationToken = default)
     {
         Order? order = await DbContext.Orders
             .Where(o => o.Id == request.Id)
@@ -213,6 +215,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         order.Tax = request.Tax ?? 0m;
         order.Total = request.Total ?? 0m;
         order.Modified = DateTime.UtcNow;
+        order.ModifiedBy = userUpdating;
         order.EstimateId = request.EstimateReportId.IsNotEmpty() ? request.EstimateReportId : null; //tech debt - if this overwrites a previous estimate id, we should delete the old estimate record from the system - should be handled in the service/manager layer.
         order.OrderId ??= request.OrderReportId;
         order.InvoiceId ??= request.InvoiceReportId;
@@ -336,6 +339,30 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         return await filtered.LongCountAsync(cancellationToken);
     }
 
+    /// <summary>
+    /// Marks an order as completed.
+    /// </summary>
+    /// <param name="id">The unique identifier of the order.</param>
+    /// <param name="completedDate">The date and time the order was completed.</param>
+    /// <param name="completedByUserName">The name of the user who completed the order.</param>
+    /// <param name="token">The token used to observe cancellation requests.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    /// <exception cref="RequiredObjectException">The order identified by <paramref name="id"/> does not exist.</exception>
+    public async Task CompleteOrderAsync(Guid id, DateTime completedDate, string completedByUserName, CancellationToken token = default)
+    {
+        Order? order = await DbContext.Orders
+            .Where(o => o.Id == id)
+            .Include(o => o.Customer)
+            .Include(o => o.OrderItems)
+            .FirstOrDefaultAsync(token);
+
+        if (order == null)
+        {
+            throw new RequiredObjectException("invalid order id");
+        }
+        order.CompletedDate = completedDate;
+        order.CompletedBy = completedByUserName;
+    }
 
     /// <summary>
     /// creates an order

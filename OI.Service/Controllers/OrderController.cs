@@ -103,4 +103,22 @@ public class OrderController(IOrderManager orderManager, ILogger<OrderController
         await _orderManager.CancelOrderAsync(id, token);
         return Ok();
     }
+
+    /// <summary>
+    /// Complete the order
+    /// </summary>
+    /// <param name="id">the id of the order to complete</param>
+    /// <param name="token"></param>
+    /// <returns></returns>
+    [HttpPut("{id:guid}/Complete")]
+    public async Task<IActionResult> CompleteOrder(Guid id, CancellationToken token)
+    {
+        if (id.IsEmpty())
+        {
+            return new BadRequestResult();
+        }
+        _logger.LogDebug("request to complete order {id}",id);
+        await _orderManager.CompleteOrderAsync(id);
+        return Ok();
+    }
 }

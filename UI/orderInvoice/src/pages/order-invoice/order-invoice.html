@@ -159,6 +159,7 @@
 
     @if(canDownloadOrderDocument) {
       <button type="button" pButton (click)="downloadOrderDocument($event)" >Download Order</button>
+      <button type="button" pButton (click)="completeOrder($event)"> Complete</button>
     }
   }
   <button type="button" pButton (click)="done($event)" label="Done">Done</button>

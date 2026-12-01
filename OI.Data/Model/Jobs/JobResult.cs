@@ -8,4 +8,6 @@ internal class JobResult
     public StoredFile? Result { get; set; } = null;
     public required string CreatedBy { get; set; }
     public required DateTime Created { get; set; }
+    public bool IsReport { get; set; }
+    public bool IsJob { get;set; }
 }

@@ -18,8 +18,7 @@ namespace OI.Reporting.Managers;
 ///     A guid to be used as the reportId so the results can be retrieved later with-out any searching
 /// 
 /// </summary>
-public class ReportManager(ILogger<ReportManager> logger, IReportFactory reportFactory, IJobResultRepo jobResultRepo,INotificationPublisher notificationPublisher)
-    : IReportManager
+public class ReportManager(ILogger<ReportManager> logger, IReportFactory reportFactory, IJobResultRepo jobResultRepo,INotificationPublisher notificationPublisher) : IReportManager
 {
     private readonly ILogger<ReportManager> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     private readonly IReportFactory _reportFactory = reportFactory ?? throw new ArgumentNullException(nameof(reportFactory));
@@ -161,7 +160,7 @@ public class ReportManager(ILogger<ReportManager> logger, IReportFactory reportF
         try
         {
             //This is an async process so we want to create a job record in case the user tries to get the report before its finished
-            await _jobResultRepo.CreateJobResultPlaceholderAsync(reportId, reportingName,userName, token);
+            await _jobResultRepo.CreateJobResultPlaceholderAsync(reportId, reportingName,userName, true, token);
             
             BaseReport report = _reportFactory.GetReport<TReportType>(reportId,properties );
             reportName = report.ReportName;

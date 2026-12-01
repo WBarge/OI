@@ -26,7 +26,14 @@ internal class JobResultConfig : IEntityTypeConfiguration<JobResult>,IReportingC
         builder.Property(o => o.CreatedBy)
             .HasColumnName("CreatedBy")
             .IsRequired();
-
+        builder.Property(o => o.IsReport)
+            .HasColumnName("IsReport")
+            .IsRequired()
+            .HasDefaultValue(false);
+        builder.Property(o => o.IsJob)
+            .HasColumnName("IsJob")
+            .IsRequired()
+            .HasDefaultValue(false);
         builder.HasOne(o => o.Result)
             .WithOne()
             .HasForeignKey<JobResult>(o => o.ResultId)

@@ -32,6 +32,9 @@ internal class OrderConfig : IEntityTypeConfiguration<Order>,IServiceConfigurati
             .IsRequired();
         builder.Property(o => o.CompletedDate)
             .HasColumnName("CompletedDate");
+        builder.Property(o => o.CompletedBy)
+            .HasColumnName("CompletedBy")
+            .HasMaxLength(150);
         builder.Property(o => o.CanceledDate)
             .HasColumnName("CanceledDate");
         builder.Property(o=>o.CanceledBy)
@@ -99,9 +102,17 @@ internal class OrderConfig : IEntityTypeConfiguration<Order>,IServiceConfigurati
             .HasColumnName("Created")
             .ValueGeneratedOnAdd()
             .IsRequired();
+        builder.Property(o => o.CreatedBy)
+            .HasColumnName("CreatedBy")
+            .HasMaxLength(150)
+            .IsRequired()
+            .HasDefaultValue("System");
         builder.Property(o => o.Modified)
             .HasColumnName("Modified")
             .ValueGeneratedOnUpdate();
+        builder.Property(o => o.ModifiedBy)
+            .HasColumnName("ModifiedBy")
+            .HasMaxLength(150);
         builder.Property(o => o.EstimateId)
             .HasColumnName("EstimateId");
         builder.Property(o => o.OrderId)

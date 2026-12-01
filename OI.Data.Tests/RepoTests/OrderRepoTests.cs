@@ -75,7 +75,7 @@ public class OrderRepoTests
         ICreateOrder request = CreateRequest();
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(request, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(request, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.OrderDate.Date.Should().Be(DateTime.UtcNow.Date, "order date should default to today when not provided");
@@ -103,7 +103,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.ShippingZipCode).Returns("78701");
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.OrderDate.Should().Be(specificDate, "order date should use the value from the request");
@@ -132,7 +132,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.ShippingZipCode).Returns("75201");
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.CustomerId.Should().Be(customerId);
@@ -158,7 +158,7 @@ public class OrderRepoTests
         ICreateOrder request = CreateRequest();
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(request, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(request, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.IsPending.Should().BeTrue("orders are created in a pending state");
@@ -174,7 +174,7 @@ public class OrderRepoTests
         ICreateOrder request = CreateRequest();
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(request, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(request, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.SubTotal.Should().Be(0m, "SubTotal should default to zero when not provided");
@@ -207,7 +207,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.ShippingZipCode).Returns("78701");
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.SubTotal.Should().Be(49.99m);
@@ -259,7 +259,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.OrderItems).Returns([item1Mock.Object, item2Mock.Object]);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -316,7 +316,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.OrderItems).Returns([itemMock.Object]);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -350,7 +350,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.OrderItems).Returns((IEnumerable<ICreateOrderItem>?)null);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -382,7 +382,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.OrderItems).Returns(new List<ICreateOrderItem>());
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -426,7 +426,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.OrderItems).Returns([item1Mock.Object, item2Mock.Object]);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -471,7 +471,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.OrderItems).Returns([item1Mock.Object, item2Mock.Object]);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -512,14 +512,14 @@ public class OrderRepoTests
         requestMock.Setup(r => r.Total).Returns(60.10m);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1234, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1234, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
         using OiServiceDbContext verifyContext = verifyScope.ServiceProvider.GetRequiredService<OiServiceDbContext>();
         Order? saved = await verifyContext.Set<Order>().SingleOrDefaultAsync(o => o.Id == result.Id);
         saved.Should().NotBeNull("the order should have been saved");
-        saved!.OrderNumber.Should().Be(1234);
+        saved.OrderNumber.Should().Be(1234);
         saved.CustomerId.Should().Be(customerId);
         saved.BillingAddress1.Should().Be("123 Main St");
         saved.ShippingCity.Should().Be("Dallas");
@@ -561,7 +561,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.OrderItems).Returns([itemMock.Object]);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -622,7 +622,7 @@ public class OrderRepoTests
         ICreateOrder request = CreateRequest();
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(request, 1000, false, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(request, 1000, false, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.IsPending.Should().BeFalse("the isPending parameter was false");
@@ -638,7 +638,7 @@ public class OrderRepoTests
         ICreateOrder request = CreateRequest();
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(request, 4321, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(request, 4321, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.OrderNumber.Should().Be(4321);
@@ -654,7 +654,7 @@ public class OrderRepoTests
         ICreateOrder request = CreateRequest();
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(request, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(request, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -673,7 +673,7 @@ public class OrderRepoTests
         ICreateOrder request = CreateRequest();
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(request, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(request, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -693,8 +693,8 @@ public class OrderRepoTests
         ICreateOrder request2 = CreateRequest();
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder first = await sut.CreateOrderAsync(request1, 1000, true, TestContext.CurrentContext.CancellationToken);
-        IOrder second = await sut.CreateOrderAsync(request2, 1001, true, TestContext.CurrentContext.CancellationToken);
+        IOrder first = await sut.CreateOrderAsync(request1, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
+        IOrder second = await sut.CreateOrderAsync(request2, 1001, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         first.Id.Should().NotBe(Guid.Empty);
@@ -707,24 +707,24 @@ public class OrderRepoTests
     [Test, Description("GetNextOrderNumberAsync should throw when the token is already cancelled")]
     public async Task GetNextOrderNumberAsync_ThrowsWhenCancelled()
     {
-        await TestContext.Out.WriteLineAsync("Setting up test");
+        await TestContext.Out.WriteLineAsync("Setting up test", TestContext.CurrentContext.CancellationToken);
         using IServiceScope serviceScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
         using OiServiceDbContext context = serviceScope.ServiceProvider.GetRequiredService<OiServiceDbContext>();
         OrderRepo sut = new(context);
         using CancellationTokenSource cts = new();
         await cts.CancelAsync();
 
-        await TestContext.Out.WriteLineAsync("Executing test");
+        await TestContext.Out.WriteLineAsync("Executing test", TestContext.CurrentContext.CancellationToken);
         Func<Task> act = () => sut.GetNextOrderNumberAsync(cts.Token);
 
-        await TestContext.Out.WriteLineAsync("Examining results");
+        await TestContext.Out.WriteLineAsync("Examining results", TestContext.CurrentContext.CancellationToken);
         await act.Should().ThrowAsync<OperationCanceledException>("the token was cancelled before the call");
     }
 
     [Test, Description("CreateOrderAsync should throw when the token is already cancelled")]
     public async Task CreateOrderAsync_ThrowsWhenCancelled()
     {
-        await TestContext.Out.WriteLineAsync("Setting up test");
+        await TestContext.Out.WriteLineAsync("Setting up test", TestContext.CurrentContext.CancellationToken);
         using IServiceScope serviceScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
         using OiServiceDbContext context = serviceScope.ServiceProvider.GetRequiredService<OiServiceDbContext>();
         OrderRepo sut = new(context);
@@ -732,10 +732,10 @@ public class OrderRepoTests
         using CancellationTokenSource cts = new();
         await cts.CancelAsync();
 
-        await TestContext.Out.WriteLineAsync("Executing test");
-        Func<Task> act = () => sut.CreateOrderAsync(request, 1000, true, cts.Token);
+        await TestContext.Out.WriteLineAsync("Executing test", TestContext.CurrentContext.CancellationToken);
+        Func<Task> act = () => sut.CreateOrderAsync(request, 1000, true, "unitTest", cts.Token);
 
-        await TestContext.Out.WriteLineAsync("Examining results");
+        await TestContext.Out.WriteLineAsync("Examining results", TestContext.CurrentContext.CancellationToken);
         await act.Should().ThrowAsync<OperationCanceledException>("the token was cancelled before the call");
     }
 
@@ -743,7 +743,7 @@ public class OrderRepoTests
      Description("GetNextOrderNumberAsync should throw InvalidOperationException when no OrderCounter row exists")]
     public async Task GetNextOrderNumberAsync_ThrowsWhenNoCounterExists()
     {
-        await TestContext.Out.WriteLineAsync("Setting up test");
+        await TestContext.Out.WriteLineAsync("Setting up test", TestContext.CurrentContext.CancellationToken);
         ServiceCollection services = new();
         services.AddEntityFrameworkInMemoryDatabase()
             .AddDbContext<OiServiceDbContext>(optionsBuilder =>
@@ -825,7 +825,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.OrderItems).Returns([item1Mock.Object, item2Mock.Object]);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         List<IOrderItem> items = result.OrderItems.ToList();
@@ -866,7 +866,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.OrderItems).Returns((IEnumerable<ICreateOrderItem>?)null);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.OrderItems.Should().NotBeNull().And
@@ -908,7 +908,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.ShippingZipCode).Returns("78701");
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.Customer.Should().NotBeNull("the customer should be loaded for the returned order");
@@ -952,7 +952,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.ShippingZipCode).Returns("78701");
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.Customer.Should().NotBeNull();
@@ -995,11 +995,11 @@ public class OrderRepoTests
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.Should().NotBeNull();
-        result!.Id.Should().Be(created.Id);
+        result.Id.Should().Be(created.Id);
         result.OrderNumber.Should().Be(created.OrderNumber);
         List<IOrderItem> items = result.OrderItems.ToList();
         items.Should().HaveCount(2, "the items are loaded together with the order");
-        items.Select(i => i.ProductId).Should().BeEquivalentTo(new[] { productId1, productId2 });
+        items.Select(i => i.ProductId).Should().BeEquivalentTo([productId1, productId2]);
         items.Single(i => i.Sku == "WID-001").Quantity.Should().Be(2);
         items.Single(i => i.Sku == "GAD-002").Total.Should().Be(15.75m, "an item without a total gets price * quantity");
     }
@@ -1033,7 +1033,7 @@ public class OrderRepoTests
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.Should().NotBeNull();
-        result!.Customer.Should().NotBeNull("the customer is loaded with the order from a context that never saw it");
+        result.Customer.Should().NotBeNull("the customer is loaded with the order from a context that never saw it");
         result.Customer!.Id.Should().Be(customerId);
         result.Customer.LastName.Should().Be("Smith");
         result.Customer.FirstName.Should().Be("Jane");
@@ -1053,7 +1053,7 @@ public class OrderRepoTests
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.Should().NotBeNull();
-        result!.OrderItems.Should().NotBeNull().And.BeEmpty();
+        result.OrderItems.Should().NotBeNull().And.BeEmpty();
     }
 
     [Test, Description("CreateOrderAsync should save an order with no billing and no shipping address because both are optional")]
@@ -1077,7 +1077,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.ShippingZipCode).Returns((string?)null);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -1105,7 +1105,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.ShippingCity).Returns("Dallas");
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1001, true, TestContext.CurrentContext.CancellationToken);
+        IOrder result = await sut.CreateOrderAsync(requestMock.Object, 1001, true, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         result.BillingAddress1.Should().BeEmpty();
@@ -1128,7 +1128,7 @@ public class OrderRepoTests
         OrderRepo sut = new(context);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        await sut.UpdateOrder(requestMock.Object, TestContext.CurrentContext.CancellationToken);
+        await sut.UpdateOrder(requestMock.Object, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -1152,7 +1152,7 @@ public class OrderRepoTests
         IUpdateOrder request = CreateUpdateRequest(Guid.NewGuid(), Guid.NewGuid());
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        Func<Task> act = () => sut.UpdateOrder(request, TestContext.CurrentContext.CancellationToken);
+        Func<Task> act = () => sut.UpdateOrder(request, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         await act.Should().ThrowAsync<RequiredObjectException>("there is no order to update");
@@ -1170,7 +1170,7 @@ public class OrderRepoTests
         OrderRepo sut = new(context);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        await sut.UpdateOrder(request, TestContext.CurrentContext.CancellationToken);
+        await sut.UpdateOrder(request, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -1202,7 +1202,7 @@ public class OrderRepoTests
         OrderRepo sut = new(context);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        await sut.UpdateOrder(request, TestContext.CurrentContext.CancellationToken);
+        await sut.UpdateOrder(request, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -1230,14 +1230,14 @@ public class OrderRepoTests
         OrderRepo sut = new(context);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        await sut.UpdateOrder(request, TestContext.CurrentContext.CancellationToken);
+        await sut.UpdateOrder(request, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
         using OiServiceDbContext verifyContext = verifyScope.ServiceProvider.GetRequiredService<OiServiceDbContext>();
         List<OrderItem> items = await verifyContext.Set<OrderItem>().Where(i => i.OrderId == created.Id).ToListAsync();
         items.Should().HaveCount(2);
-        items.Select(i => i.ProductId).Should().BeEquivalentTo(new[] { existingProductId, newProductId });
+        items.Select(i => i.ProductId).Should().BeEquivalentTo([existingProductId, newProductId]);
         OrderItem added = items.Single(i => i.ProductId == newProductId);
         added.Sku.Should().Be("GAD-002");
         added.Quantity.Should().Be(3);
@@ -1261,7 +1261,7 @@ public class OrderRepoTests
         OrderRepo sut = new(context);
 
         await TestContext.Out.WriteLineAsync("Executing test");
-        await sut.UpdateOrder(request, TestContext.CurrentContext.CancellationToken);
+        await sut.UpdateOrder(request, "unitTest", TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
         using IServiceScope verifyScope = _serviceProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
@@ -1283,10 +1283,10 @@ public class OrderRepoTests
         using CancellationTokenSource cts = new();
         await cts.CancelAsync();
 
-        await TestContext.Out.WriteLineAsync("Executing test");
-        Func<Task> act = () => sut.UpdateOrder(request, cts.Token);
+        await TestContext.Out.WriteLineAsync("Executing test",TestContext.CurrentContext.CancellationToken);
+        Func<Task> act = () => sut.UpdateOrder(request, "unitTest", cts.Token);
 
-        await TestContext.Out.WriteLineAsync("Examining results");
+        await TestContext.Out.WriteLineAsync("Examining results",TestContext.CurrentContext.CancellationToken);
         await act.Should().ThrowAsync<OperationCanceledException>("the token was cancelled before the call");
     }
 
@@ -1314,7 +1314,7 @@ public class OrderRepoTests
         requestMock.Setup(r => r.ShippingZipCode).Returns("78701");
         requestMock.Setup(r => r.OrderItems).Returns(items.Length == 0 ? null : items);
         int orderNumber = await repo.GetNextOrderNumberAsync(TestContext.CurrentContext.CancellationToken);
-        return await repo.CreateOrderAsync(requestMock.Object, orderNumber, true, TestContext.CurrentContext.CancellationToken);
+        return await repo.CreateOrderAsync(requestMock.Object, orderNumber, true, "unitTest", TestContext.CurrentContext.CancellationToken);
     }
 
     /// <summary>

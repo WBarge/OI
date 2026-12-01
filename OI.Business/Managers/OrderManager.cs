@@ -75,7 +75,7 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
         int orderNumber = await _orderRepo.GetNextOrderNumberAsync(cancellationToken);
         _logger.LogInformation("Assigned order number {OrderNumber}", orderNumber);
         const bool IS_PENDING = true;
-        IOrder order = await _orderRepo.CreateOrderAsync(request, orderNumber, IS_PENDING, cancellationToken);
+        IOrder order = await _orderRepo.CreateOrderAsync(request, orderNumber, IS_PENDING, _clientContext.DisplayName, cancellationToken);
         _logger.LogInformation("Created order {OrderNumber}", order.OrderNumber);
         return order;
     }
@@ -131,6 +131,15 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
 
     }
 
+    public async Task CompleteOrderAsync(Guid id, CancellationToken token = default)
+    {
+        if (id.IsEmpty())
+        {
+            throw new RequiredObjectException("The id of the order is required.");
+        }
+        await _orderRepo.CompleteOrderAsync(id,DateTime.UtcNow,_clientContext.DisplayName, token);
+    }
+
     /// <summary>
     /// Updates the order in the system
     /// </summary>
@@ -163,7 +172,7 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
         }
 #pragma warning restore CS8602 // Dereference of a possibly null reference.
 
-        await _orderRepo.UpdateOrder(request, cancellationToken);
+        await _orderRepo.UpdateOrder(request, _clientContext.DisplayName, cancellationToken);
     }
 
     /// <summary>

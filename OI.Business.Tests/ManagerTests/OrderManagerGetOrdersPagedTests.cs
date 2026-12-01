@@ -245,7 +245,7 @@ public class OrderManagerGetOrdersPagedTests
         await sut.GetOrdersPagedAsync(null!, 1, 10, CancellationToken.None);
 
         orderRepoMock.Verify(r => r.CreateOrderAsync(
-            It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Never);
+            It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()), Times.Never);
         orderRepoMock.Verify(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>()), Times.Never);
     }
 

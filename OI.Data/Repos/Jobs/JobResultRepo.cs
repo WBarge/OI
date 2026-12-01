@@ -3,6 +3,8 @@ using OI.Common.Extensions.Comparison;
 using OI.Data.Contexts;
 using OI.Data.Model.Jobs;
 using OI.Glue.Repos;
+using System.Reflection.Metadata;
+using System.Runtime.ConstrainedExecution;
 
 namespace OI.Data.Repos.Jobs;
 
@@ -21,10 +23,13 @@ internal class JobResultRepo(OiReportingDbContext reportingDbContext): BaseEfRep
     /// <param name="jobId">The unique identifier of the job.</param>
     /// <param name="jobName">The name of the job.</param>
     /// <param name="creatorName">The name of the user who created the job.</param>
+    /// <param name="isReport">A value indicating whether the result is a report.</param>
     /// <param name="token">A cancellation token to observe while waiting for the task to complete.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
-    public async Task CreateJobResultPlaceholderAsync(Guid jobId, string jobName, string creatorName, CancellationToken token)
+    public async Task CreateJobResultPlaceholderAsync(Guid jobId, string jobName, string creatorName, bool isReport, CancellationToken token)
     {
+        //all reports generate a document. Jobs result files are defined per job as to what they are.
+
         JobResult? preExisting = await FindByIdAsync(jobId, token);
         if (preExisting.IsNotEmpty())
         {
@@ -35,7 +40,9 @@ internal class JobResultRepo(OiReportingDbContext reportingDbContext): BaseEfRep
             Id = jobId,
             Name = jobName,
             Created = DateTime.UtcNow,
-            CreatedBy = creatorName
+            CreatedBy = creatorName,
+            IsReport = isReport,
+            IsJob = !isReport
         };
         await InsertAsync(result, token);
         await SaveAsync(token);
@@ -90,7 +97,7 @@ internal class JobResultRepo(OiReportingDbContext reportingDbContext): BaseEfRep
         JobResult? jobResult = await JobResult(reportId, token);//may want project to Glue.Models.JobResult here instead of getting full entity
         if (jobResult == null || jobResult.Result == null)
             throw new InvalidOperationException(
-                $"Job result with ID {reportId} not found or does not contain a result file.");
+                $"IsJob result with ID {reportId} not found or does not contain a result file.");
 
         return new Glue.Models.JobResult(jobResult.Name, jobResult.Result.FileContents);
     }

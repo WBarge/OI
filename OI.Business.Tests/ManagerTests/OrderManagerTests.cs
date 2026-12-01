@@ -48,7 +48,6 @@ public class OrderManagerTests
     {
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
-        Mock<IClientContext> clientContextMock = new();
 
         Action act = () => _ = new OrderManager(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance,null!);
         act.Should().Throw<ArgumentNullException>().WithParameterName("clientContext");
@@ -60,13 +59,15 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance,clientContextMock.Object);
         Mock<IOrder> expectedOrder = new();
         expectedOrder.Setup(o => o.OrderNumber).Returns(1000);
         Mock<ICreateOrder> requestMock = new();
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(expectedOrder.Object);
 
@@ -81,13 +82,15 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         orderMock.Setup(o => o.OrderNumber).Returns(1000);
         Mock<ICreateOrder> requestMock = new();
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -102,19 +105,21 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1042);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
 
         orderRepoMock.Verify(
-            r => r.CreateOrderAsync(requestMock.Object, 1042, It.IsAny<bool>(), It.IsAny<CancellationToken>()),
+            r => r.CreateOrderAsync(requestMock.Object, 1042, It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -124,13 +129,15 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
         requestMock.SetupProperty(r => r.OrderDate, null);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -147,6 +154,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         DateTime specificDate = new DateTime(2025, 3, 10, 0, 0, 0, DateTimeKind.Utc);
@@ -154,7 +163,7 @@ public class OrderManagerTests
         requestMock.SetupProperty(r => r.OrderDate, specificDate);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -169,20 +178,22 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         orderMock.Setup(o => o.OrderNumber).Returns(1000);
         Mock<ICreateOrder> requestMock = new();
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
 
         orderRepoMock.Verify(
-            r => r.CreateOrderAsync(requestMock.Object, It.IsAny<int>(), It.IsAny<bool>(),
+            r => r.CreateOrderAsync(requestMock.Object, It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -192,19 +203,21 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
 
         orderRepoMock.Verify(
-            r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), true, It.IsAny<CancellationToken>()),
+            r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), true, "unitTest", It.IsAny<CancellationToken>()),
             Times.Once);
     }
 
@@ -214,13 +227,17 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
         requestMock.SetupProperty(r => r.SubTotal, null);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -235,13 +252,15 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
         requestMock.SetupProperty(r => r.SubTotal, 49.99m);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -256,13 +275,15 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
         requestMock.SetupAllProperties();
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -279,6 +300,7 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
@@ -297,8 +319,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([item1.Object, item2.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -313,6 +334,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance,clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
@@ -327,8 +350,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([item1.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -343,6 +365,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
@@ -357,8 +381,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([item1.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -386,8 +409,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([item.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         Func<Task> act = async () => await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -420,8 +442,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([validItem.Object, invalidItem.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         Func<Task> act = async () => await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -450,8 +471,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([item.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         Func<Task> act = async () => await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -460,7 +480,7 @@ public class OrderManagerTests
         orderRepoMock.Verify(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>()), Times.Never,
             "validation must happen before an order number is consumed");
         orderRepoMock.Verify(
-            r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+            r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -470,6 +490,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance,clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrderItem> item = new();
@@ -485,7 +507,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([item.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -502,6 +524,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrderItem> item = new();
@@ -517,7 +541,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([item.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -532,6 +556,7 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrderItem> item = new();
@@ -547,7 +572,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([item.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -562,6 +587,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
@@ -572,8 +599,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns(new List<ICreateOrderItem>());
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -587,6 +613,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
@@ -597,8 +625,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns((IEnumerable<ICreateOrderItem>?)null);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -612,6 +639,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
@@ -622,8 +651,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns((IEnumerable<ICreateOrderItem>?)null);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -638,19 +666,21 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Mock<ICreateOrder> requestMock = new();
         using CancellationTokenSource cts = new();
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(cts.Token)).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), 1000, true, cts.Token))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), 1000, true, "unitTest", cts.Token))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, cts.Token);
 
         orderRepoMock.Verify(r => r.GetNextOrderNumberAsync(cts.Token), Times.Once);
-        orderRepoMock.Verify(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), 1000, true, cts.Token), Times.Once);
+        orderRepoMock.Verify(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), 1000, true, "unitTest", cts.Token), Times.Once);
     }
 
     [Test,
@@ -666,7 +696,7 @@ public class OrderManagerTests
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>()))
             .ThrowsAsync(new InvalidOperationException("counter unavailable"));
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -674,7 +704,7 @@ public class OrderManagerTests
 
         await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("counter unavailable");
         orderRepoMock.Verify(
-            r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+            r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -684,11 +714,13 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<ICreateOrder> requestMock = new();
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ThrowsAsync(new InvalidOperationException("save failed"));
 
@@ -704,6 +736,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -712,7 +746,7 @@ public class OrderManagerTests
         requestMock.SetupProperty(r => r.CustomerId, customerId);
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, cts.Token)).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -727,6 +761,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -751,8 +787,7 @@ public class OrderManagerTests
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -770,6 +805,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance,clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -794,8 +831,7 @@ public class OrderManagerTests
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -813,6 +849,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -841,8 +879,7 @@ public class OrderManagerTests
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -864,6 +901,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -891,8 +930,7 @@ public class OrderManagerTests
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -914,6 +952,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -937,8 +977,7 @@ public class OrderManagerTests
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -967,7 +1006,7 @@ public class OrderManagerTests
         await act.Should().ThrowAsync<RequiredObjectException>();
         orderRepoMock.Verify(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>()), Times.Never,
             "an order for an unknown customer must not burn an order number");
-        orderRepoMock.Verify(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Verify(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
             It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -986,7 +1025,7 @@ public class OrderManagerTests
         Func<Task> act = async () => await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
 
         await act.Should().ThrowAsync<RequiredObjectException>();
-        orderRepoMock.Verify(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Verify(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
             It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -1003,7 +1042,7 @@ public class OrderManagerTests
         Func<Task> act = async () => await sut.CreateOrderAsync(null, TestContext.CurrentContext.CancellationToken);
 
         await act.Should().ThrowAsync<RequiredObjectException>();
-        orderRepoMock.Verify(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Verify(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
             It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -1013,6 +1052,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -1026,7 +1067,7 @@ public class OrderManagerTests
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
@@ -1044,6 +1085,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance, clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -1063,9 +1106,8 @@ public class OrderManagerTests
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
-            .Callback<ICreateOrder, int, bool, CancellationToken>((createRequest, _, _, _) =>
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
+            .Callback<ICreateOrder, int, bool, string, CancellationToken>((createRequest, _, _, _, _) =>
             {
                 billingAddress1AtRepoCall = createRequest.BillingAddress1;
                 shippingCityAtRepoCall = createRequest.ShippingCity;
@@ -1098,7 +1140,7 @@ public class OrderManagerTests
         orderRepoMock.Verify(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>()), Times.Never,
             "a failed lookup must not burn an order number");
         orderRepoMock.Verify(
-            r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+            r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest",
                 It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -1108,6 +1150,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance,clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -1118,9 +1162,9 @@ public class OrderManagerTests
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<string>(),
                 It.IsAny<CancellationToken>()))
-            .Callback<ICreateOrder, int, bool, CancellationToken>((createRequest, _, _, _) =>
+            .Callback<ICreateOrder, int, bool, string, CancellationToken>((createRequest, _, _, _, _) =>
                 customerIdAtRepoCall = createRequest.CustomerId)
             .ReturnsAsync(orderMock.Object);
 
@@ -1157,7 +1201,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([item1.Object, item2.Object, item3.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         Func<Task> act = async () => await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -1194,7 +1238,7 @@ public class OrderManagerTests
         requestMock.Setup(r => r.OrderItems).Returns([item1.Object, item2.Object, item3.Object]);
         customerRepoMock.Setup(c=>c.GetCustomerByIdAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         Func<Task> act = async () => await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -1209,6 +1253,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance,clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -1219,16 +1265,15 @@ public class OrderManagerTests
         customerMock.Setup(c => c.DefaultShippingZipCode).Returns("75201");
         Mock<ICreateOrder> requestMock = new();
         requestMock.SetupProperty(r => r.CustomerId, customerId);
-        requestMock.SetupProperty(r => r.ShippingAddress1, (string?)null);
-        requestMock.SetupProperty(r => r.ShippingAddress2, (string?)null);
-        requestMock.SetupProperty(r => r.ShippingCity, (string?)null);
-        requestMock.SetupProperty(r => r.ShippingStateCode, (string?)null);
-        requestMock.SetupProperty(r => r.ShippingZipCode, (string?)null);
+        requestMock.SetupProperty(r => r.ShippingAddress1, null);
+        requestMock.SetupProperty(r => r.ShippingAddress2, null);
+        requestMock.SetupProperty(r => r.ShippingCity, null);
+        requestMock.SetupProperty(r => r.ShippingStateCode, null);
+        requestMock.SetupProperty(r => r.ShippingZipCode, null);
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -1246,6 +1291,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance,clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -1256,16 +1303,15 @@ public class OrderManagerTests
         customerMock.Setup(c => c.DefaultBillingZipCode).Returns("78701");
         Mock<ICreateOrder> requestMock = new();
         requestMock.SetupProperty(r => r.CustomerId, customerId);
-        requestMock.SetupProperty(r => r.BillingAddress1, (string?)null);
-        requestMock.SetupProperty(r => r.BillingAddress2, (string?)null);
-        requestMock.SetupProperty(r => r.BillingCity, (string?)null);
-        requestMock.SetupProperty(r => r.BillingStateCode, (string?)null);
-        requestMock.SetupProperty(r => r.BillingZipCode, (string?)null);
+        requestMock.SetupProperty(r => r.BillingAddress1, null);
+        requestMock.SetupProperty(r => r.BillingAddress2, null);
+        requestMock.SetupProperty(r => r.BillingCity, null);
+        requestMock.SetupProperty(r => r.BillingStateCode, null);
+        requestMock.SetupProperty(r => r.BillingZipCode, null);
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -1282,19 +1328,21 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance,clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
         Mock<ICreateOrder> requestMock = new();
         requestMock.SetupProperty(r => r.CustomerId, customerId);
-        requestMock.SetupProperty(r => r.BillingAddress1, (string?)null);
-        requestMock.SetupProperty(r => r.BillingCity, (string?)null);
-        requestMock.SetupProperty(r => r.ShippingAddress1, (string?)null);
-        requestMock.SetupProperty(r => r.ShippingCity, (string?)null);
+        requestMock.SetupProperty(r => r.BillingAddress1, null);
+        requestMock.SetupProperty(r => r.BillingCity, null);
+        requestMock.SetupProperty(r => r.ShippingAddress1, null);
+        requestMock.SetupProperty(r => r.ShippingCity, null);
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new Mock<ICustomer>().Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(requestMock.Object, 1000, true, It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(requestMock.Object, 1000, true, "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         IOrder result = await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
@@ -1312,6 +1360,8 @@ public class OrderManagerTests
         Mock<IOrderRepo> orderRepoMock = new();
         Mock<ICustomerRepo> customerRepoMock = new();
         Mock<IClientContext> clientContextMock = new();
+        clientContextMock.Setup(c => c.DisplayName).Returns("unitTest");
+
         OrderManager sut = new(orderRepoMock.Object, customerRepoMock.Object, NullLogger<OrderManager>.Instance,clientContextMock.Object);
         Mock<IOrder> orderMock = new();
         Guid customerId = Guid.NewGuid();
@@ -1320,13 +1370,12 @@ public class OrderManagerTests
         customerMock.Setup(c => c.DefaultBillingAddress1).Returns("123 Main St");
         Mock<ICreateOrder> requestMock = new();
         requestMock.SetupProperty(r => r.CustomerId, customerId);
-        requestMock.SetupProperty(r => r.BillingAddress1, (string?)null);
+        requestMock.SetupProperty(r => r.BillingAddress1, null);
         requestMock.SetupProperty(r => r.ShippingAddress1, "9 Ship Rd");
         customerRepoMock.Setup(r => r.GetCustomerByIdAsync(customerId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(customerMock.Object);
         orderRepoMock.Setup(r => r.GetNextOrderNumberAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1000);
-        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(),
-                It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.CreateOrderAsync(It.IsAny<ICreateOrder>(), It.IsAny<int>(), It.IsAny<bool>(), "unitTest", It.IsAny<CancellationToken>()))
             .ReturnsAsync(orderMock.Object);
 
         await sut.CreateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);

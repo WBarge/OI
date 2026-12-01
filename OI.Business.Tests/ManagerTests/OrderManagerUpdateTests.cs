@@ -34,7 +34,7 @@ public class OrderManagerUpdateTests
         Mock<IOrderRepo> orderRepoMock = new();
         orderRepoMock.Setup(r => r.GetOrderAsync(orderId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(existingOrder.Object);
-        orderRepoMock.Setup(r => r.UpdateOrder(It.IsAny<IUpdateOrder>(), It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.UpdateOrder(It.IsAny<IUpdateOrder>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .Returns(Task.CompletedTask);
         return orderRepoMock;
     }
@@ -48,7 +48,7 @@ public class OrderManagerUpdateTests
         Func<Task> act = async () => await sut.UpdateOrderAsync(null!, TestContext.CurrentContext.CancellationToken);
 
         await act.Should().ThrowAsync<RequiredObjectException>();
-        orderRepoMock.Verify(r => r.UpdateOrder(It.IsAny<IUpdateOrder>(), It.IsAny<CancellationToken>()), Times.Never);
+        orderRepoMock.Verify(r => r.UpdateOrder(It.IsAny<IUpdateOrder>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Test, Description("UpdateOrderAsync should throw a RequiredObjectException and not touch the repo when the order id is empty")]
@@ -62,7 +62,7 @@ public class OrderManagerUpdateTests
 
         await act.Should().ThrowAsync<RequiredObjectException>();
         orderRepoMock.Verify(r => r.GetOrderAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()), Times.Never);
-        orderRepoMock.Verify(r => r.UpdateOrder(It.IsAny<IUpdateOrder>(), It.IsAny<CancellationToken>()), Times.Never);
+        orderRepoMock.Verify(r => r.UpdateOrder(It.IsAny<IUpdateOrder>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Test, Description("UpdateOrderAsync should throw a RequiredObjectException and not update anything when the order does not exist")]
@@ -77,7 +77,7 @@ public class OrderManagerUpdateTests
         Func<Task> act = async () => await sut.UpdateOrderAsync(requestMock.Object, TestContext.CurrentContext.CancellationToken);
 
         await act.Should().ThrowAsync<RequiredObjectException>();
-        orderRepoMock.Verify(r => r.UpdateOrder(It.IsAny<IUpdateOrder>(), It.IsAny<CancellationToken>()), Times.Never);
+        orderRepoMock.Verify(r => r.UpdateOrder(It.IsAny<IUpdateOrder>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Test, Description("UpdateOrderAsync should look the existing order up by the request id with the cancellation token")]
@@ -104,7 +104,7 @@ public class OrderManagerUpdateTests
 
         await sut.UpdateOrderAsync(requestMock.Object, cts.Token);
 
-        orderRepoMock.Verify(r => r.UpdateOrder(requestMock.Object, cts.Token), Times.Once);
+        orderRepoMock.Verify(r => r.UpdateOrder(requestMock.Object, It.IsAny<string>(), cts.Token), Times.Once);
     }
 
     [Test, Description("UpdateOrderAsync should keep the order date of the existing order when the request has none")]
@@ -166,7 +166,7 @@ public class OrderManagerUpdateTests
     {
         Guid orderId = Guid.NewGuid();
         Mock<IOrderRepo> orderRepoMock = CreateRepoWithExistingOrder(orderId, new DateTime(2026, 3, 15, 0, 0, 0, DateTimeKind.Utc), 1001);
-        orderRepoMock.Setup(r => r.UpdateOrder(It.IsAny<IUpdateOrder>(), It.IsAny<CancellationToken>()))
+        orderRepoMock.Setup(r => r.UpdateOrder(It.IsAny<IUpdateOrder>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new InvalidOperationException("save failed"));
         OrderManager sut = CreateSut(orderRepoMock);
 

@@ -16,7 +16,7 @@ partial class OiServiceDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261130230824_AddedNonTaxableToOrderItem";
+    public override string LastMigrationId => "20261201161540_AddUserTrackingFields";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -162,6 +162,11 @@ partial class OiServiceDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("datetime2")
                     .HasColumnName("CanceledDate");
 
+                b.Property<string>("CompletedBy")
+                    .HasMaxLength(150)
+                    .HasColumnType("nvarchar(150)")
+                    .HasColumnName("CompletedBy");
+
                 b.Property<DateTime?>("CompletedDate")
                     .HasColumnType("datetime2")
                     .HasColumnName("CompletedDate");
@@ -170,6 +175,14 @@ partial class OiServiceDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("datetime2")
                     .HasColumnName("Created");
+
+                b.Property<string>("CreatedBy")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(150)
+                    .HasColumnType("nvarchar(150)")
+                    .HasDefaultValue("System")
+                    .HasColumnName("CreatedBy");
 
                 b.Property<Guid?>("CustomerId")
                     .HasColumnType("uniqueidentifier")
@@ -191,6 +204,11 @@ partial class OiServiceDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnUpdate()
                     .HasColumnType("datetime2")
                     .HasColumnName("Modified");
+
+                b.Property<string>("ModifiedBy")
+                    .HasMaxLength(150)
+                    .HasColumnType("nvarchar(150)")
+                    .HasColumnName("ModifiedBy");
 
                 b.Property<DateTime>("OrderDate")
                     .HasColumnType("datetime2")

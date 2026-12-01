@@ -515,6 +515,7 @@ public class OrderRepoSearchTests
             Total = total,
             IsPending = isPending,
             Created = DateTime.UtcNow,
+            CreatedBy = "UnitTest",
             OrderItems = []
         };
         for (int i = 0; i < itemCount; i++)
