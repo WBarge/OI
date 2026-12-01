@@ -47,4 +47,6 @@ internal class Order : IOrder
     public Guid? EstimateId { get; set; }
     public Guid? OrderId { get; set; }
     public Guid? InvoiceId { get; set; }
+
+    public OrderStatus Status { get; internal set; }
 }

@@ -25,6 +25,7 @@ import { PhoneFormatPipe } from '../../pipes/phone-format-pipe';
 import { Product } from '../../model/results/product';
 import { Order } from '../../model/results/order';
 import { DropDownValues } from '../../model/results/state';
+import {OrderStatus, orderStatusToString} from '../../model/results/orderStatus';
 
 
 import { FieldsetModule } from 'primeng/fieldset';
@@ -95,6 +96,7 @@ export class OrderInvoice implements OnInit {
 
   public orderId:string|null = null;
   public orderNumber: string = "";
+  public orderStatus:OrderStatus = OrderStatus.None;
   public orderDate:Date = new Date();
   public orderCompleted:Date = new Date();
   public customerId:string = "";
@@ -149,6 +151,10 @@ export class OrderInvoice implements OnInit {
     this.shipping = this.configuration()?.defaultShippingAmount || 0; // Use default shipping amount from configuration
     this.taxRate = this.configuration()?.taxRate || 0.07; // Use tax rate from configuration, default to 7%
 
+  }
+
+  formatOrderStatus(status: OrderStatus):string {
+    return orderStatusToString(status);
   }
 
   //TODO: Consider refactoring the consumers of this to use the readonly signal
@@ -420,6 +426,7 @@ export class OrderInvoice implements OnInit {
     this.total = order.total;
     this.estimateReportId = order.estimateReportId;
     this.orderReportId = order.orderReportId;
+    this.orderStatus = order.status;
     this.changeDetector.markForCheck();   // plain fields, so tell the view the report ids arrived
   }
 

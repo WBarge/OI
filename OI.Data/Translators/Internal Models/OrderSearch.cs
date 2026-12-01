@@ -12,4 +12,5 @@ public class OrderSearch :IOrderSearch
     public DateTime? CompletedDate { get; set; }
     public decimal Total { get; set; }
     public bool IsPending { get; set; }
+    public OrderStatus Status { get; internal set; }
 }

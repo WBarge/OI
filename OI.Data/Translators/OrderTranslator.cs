@@ -42,7 +42,8 @@ internal static class OrderTranslator
             IsPending = order.IsPending,
             EstimateId = order.EstimateId,
             OrderId = order.OrderId,
-            InvoiceId = order.InvoiceId
+            InvoiceId = order.InvoiceId,
+            Status = order.CalculateOrderStatus()
         };
     }
 
@@ -59,8 +60,9 @@ internal static class OrderTranslator
             OrderDate = c.OrderDate,
             CompletedDate = c.CompletedDate,
             Total = c.Total,
-            IsPending = c.IsPending
-        });
+            IsPending = c.IsPending,
+            Status = c.CalculateOrderStatus()
+            });
     }
 
 }

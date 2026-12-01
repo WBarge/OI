@@ -16,6 +16,7 @@ currentPageReportTemplate="{first}-{last} of {totalRecords}"
   <ng-template #header>
     <tr>
       <th>Order #</th>
+      <th>Status</th>
       <th>Customer
         <p-column-filter type="text" field="customerName" display="menu" />
       </th>
@@ -31,6 +32,7 @@ currentPageReportTemplate="{first}-{last} of {totalRecords}"
   <ng-template #body let-order>
     <tr [pSelectableRow]="order">
       <td>{{order.orderNumber}}</td>
+      <td>{{formatOrderStatus(order.status)}}</td>
       <td>{{order.customerName}}</td>
       <td>{{order.phoneNumber | phoneFormat}}</td>
       <td>{{order.orderDate | date:'MM/dd/yyyy'}}</td>

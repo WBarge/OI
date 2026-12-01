@@ -79,7 +79,7 @@ export class OrdersService {
             tempOrder.isPending = order.isPending;
             tempOrder.estimateReportId = order.estimateId;
             tempOrder.orderReportId = order.orderId;
-
+            tempOrder.status = order.status;
             return tempOrder;
           }),
         catchError(this.handleError<Order>('getOrderById'))
@@ -110,16 +110,17 @@ export class OrdersService {
           const returnValue = new OrderListResult();
           returnValue.totalRecordSize = results.totalRecordSize;
           returnValue.data = results.data.map((order:any) => {
-            const tempCustomer = new OrderSearch();
-            tempCustomer.idValue = order.id;
-            tempCustomer.customerName= order.customerName;
-            tempCustomer.phoneNumber= order.phoneNumber;
-            tempCustomer.orderNumber= order.orderNumber;
-            tempCustomer.orderDate= new Date(order.orderDate);
-            tempCustomer.completedDate= new Date(order.completedDate);
-            tempCustomer.total= order.total;
-            tempCustomer.isPending= order.isPending;
-            return tempCustomer;
+            const tempOrder = new OrderSearch();
+            tempOrder.idValue = order.id;
+            tempOrder.customerName= order.customerName;
+            tempOrder.phoneNumber= order.phoneNumber;
+            tempOrder.orderNumber= order.orderNumber;
+            tempOrder.orderDate= new Date(order.orderDate);
+            tempOrder.completedDate= new Date(order.completedDate);
+            tempOrder.total= order.total;
+            tempOrder.isPending= order.isPending;
+            tempOrder.status = order.status;
+            return tempOrder;
           });
           return returnValue;
         }),
@@ -137,7 +138,7 @@ export class OrdersService {
       );
   }
 
-  cancelOrder(orderId: string | null):Observable<any> {
+  public cancelOrder(orderId: string | null):Observable<any> {
     if (orderId !== null){
       var requestURl = this.orderServiceLocation+'/'+ orderId;
       return this.http.delete(requestURl).pipe(catchError(this.handleError<any>('cancelOrder')));
@@ -169,16 +170,17 @@ export class OrdersService {
           const returnValue = new OrderListResult();
           returnValue.totalRecordSize = results.totalRecordSize;
           returnValue.data = results.data.map((order:any) => {
-            const tempCustomer = new OrderSearch();
-            tempCustomer.idValue = order.id;
-            tempCustomer.customerName= order.customerName;
-            tempCustomer.phoneNumber= order.phoneNumber;
-            tempCustomer.orderNumber= order.orderNumber;
-            tempCustomer.orderDate= new Date(order.orderDate);
-            tempCustomer.completedDate= new Date(order.completedDate);
-            tempCustomer.total= order.total;
-            tempCustomer.isPending= order.isPending;
-            return tempCustomer;
+            const tempOrder = new OrderSearch();
+            tempOrder.idValue = order.id;
+            tempOrder.customerName= order.customerName;
+            tempOrder.phoneNumber= order.phoneNumber;
+            tempOrder.orderNumber= order.orderNumber;
+            tempOrder.orderDate= new Date(order.orderDate);
+            tempOrder.completedDate= new Date(order.completedDate);
+            tempOrder.total= order.total;
+            tempOrder.isPending= order.isPending;
+            tempOrder.status = order.status;
+            return tempOrder;
           });
           return returnValue;
         }),

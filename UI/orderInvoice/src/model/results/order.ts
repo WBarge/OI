@@ -1,3 +1,4 @@
+import { OrderStatus } from "./orderStatus";
 import { ProductOrdered } from "./product-ordered";
 
 export class Order {
@@ -32,5 +33,6 @@ export class Order {
   public isPending:boolean=true;
   public estimateReportId:string|null = null;
   public orderReportId:string|null = null;
+  public status:OrderStatus = OrderStatus.None;
 
 }

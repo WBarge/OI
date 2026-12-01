@@ -10,4 +10,5 @@ public interface IOrderSearch
     DateTime? CompletedDate { get; set; }
     decimal Total { get; set; }
     bool IsPending { get; set; }
+    OrderStatus Status { get; }
 }

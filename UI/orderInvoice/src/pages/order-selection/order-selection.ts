@@ -20,6 +20,7 @@ import { PhoneFormatPipe } from '../../pipes/phone-format-pipe'
 
 import { OrderSearch } from '../../model/results/order-search';
 import { OrderListResult } from '../../model/results/order-list-result';
+import {OrderStatus, orderStatusToString} from '../../model/results/orderStatus';
 
 
 @Component({
@@ -40,6 +41,7 @@ import { OrderListResult } from '../../model/results/order-list-result';
   templateUrl: './order-selection.html',
 })
 export class OrderSelection {
+
   private notify=inject(NotificationService);
   private router = inject(Router);
 
@@ -58,6 +60,9 @@ export class OrderSelection {
   constructor()  {
   }
 
+  formatOrderStatus(status: OrderStatus):string {
+    return orderStatusToString(status);
+  }
 
   loadOrders(){
     this.notify.info('System Message','Loading Orders',100);

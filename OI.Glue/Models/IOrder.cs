@@ -153,4 +153,6 @@ public interface IOrder
     /// The report ID of the invoice associated with the order. This ID links the order to its corresponding invoice document in the system.
     /// </summary>
     Guid? InvoiceId { get; set; }
+
+    OrderStatus Status { get; }
 }

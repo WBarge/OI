@@ -1,3 +1,5 @@
+import { OrderStatus } from "./orderStatus";
+
 export class OrderSearch {
     public idValue:string="";
     public customerName:string = "";
@@ -7,5 +9,5 @@ export class OrderSearch {
     public completedDate:Date = new Date();
     public total:number=0;
     public isPending:boolean=true;
-
+    public status:OrderStatus = OrderStatus.None;
 }
