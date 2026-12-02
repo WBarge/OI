@@ -1,4 +1,4 @@
-using OI.Glue.Models;
+using OI.Glue.Models.Jobs;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;

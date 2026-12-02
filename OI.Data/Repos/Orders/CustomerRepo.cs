@@ -2,9 +2,11 @@
 using OI.Common.Exceptions;
 using OI.Data.Contexts;
 using OI.Data.Helpers;
-using OI.Data.Translators;
 using OI.Data.Translators.Internal_Models;
-using OI.Glue.Models;
+using OI.Data.Translators.Internal_Models.Order;
+using OI.Data.Translators.Order;
+using OI.Glue.Models.Common;
+using OI.Glue.Models.Orders;
 using OI.Glue.Repos;
 using Customer = OI.Data.Model.Orders.Customer;
 

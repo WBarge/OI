@@ -4,7 +4,7 @@ using Moq;
 using OI.Data.Contexts;
 using OI.Data.Model.Jobs;
 using OI.Data.Repos.Jobs;
-using OI.Glue.Models;
+using OI.Glue.Models.Jobs;
 
 namespace OI.Data.Tests.RepoTests;
 

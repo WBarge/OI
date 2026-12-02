@@ -1,4 +1,5 @@
-﻿using OI.Glue.Models;
+﻿using OI.Glue.Models.Common;
+using OI.Glue.Models.Jobs;
 using OI.Glue.Notifications;
 using OI.Glue.Repos;
 using OI.Glue.Security;
@@ -18,6 +19,8 @@ public class ReportResultManager(ILogger<ReportResultManager> logger,IJobResultR
     private readonly IJobResultRepo _jobResultRepo = jobResultRepo ?? throw new ArgumentNullException(nameof(jobResultRepo));
     private readonly IClientContext _clientContext = clientContext ?? throw new ArgumentNullException(nameof(clientContext));
     private readonly INotificationPublisher _notificationPublisher = notificationPublisher ?? throw new ArgumentNullException(nameof(notificationPublisher));
+
+    internal const int DEFAULT_PAGE_SIZE = 100000;
 
     /// <summary>
     /// Retrieves the report data associated with the specified report ID.
@@ -40,15 +43,27 @@ public class ReportResultManager(ILogger<ReportResultManager> logger,IJobResultR
     /// </remarks>
     public async Task<byte[]?> GetReportAsync(Guid reportId, CancellationToken token = default)
     {
-        JobResult result = await _jobResultRepo.GetResultFileAsync(reportId, token);
-        if (result.Data == null || result.Data.Length == 0)
+        ResultFile resultFile = await _jobResultRepo.GetResultFileAsync(reportId, token);
+        if (resultFile.Data == null || resultFile.Data.Length == 0)
         {
-            await NotifyUserOfReportMissing(result.Name ?? "Report",reportId, token);
+            await NotifyUserOfReportMissing(resultFile.Name ?? "Report",reportId, token);
             return null;
         }
-        return result.Data;
+        return resultFile.Data;
     }
-    
+
+    public async Task<PagedResult<IReportSearch>> GetReportsPagedAsync(Dictionary<string, IFilterMetaData[]> filters, int? page, int? pageSize,
+        CancellationToken cancellationToken)
+    {
+        int pageNumber = page is null or < 1 ? 1 : page.Value;
+        int size = pageSize is null or < 1 ? DEFAULT_PAGE_SIZE : pageSize.Value;
+        _logger.LogInformation("Listing customers, page {Page} with page size {PageSize}", pageNumber, size);
+
+        IEnumerable<IReportSearch> data = await _jobResultRepo.FindPagedReportRecordsAsync(filters, pageNumber, size, cancellationToken);
+        long totalRecordSize = await _jobResultRepo.GetReportCountAsync(filters, cancellationToken);
+        return new PagedResult<IReportSearch>(data, totalRecordSize);
+    }
+
     /// <summary>
     /// Notifies the user that the requested report is missing or unavailable.
     /// </summary>

@@ -1,9 +1,7 @@
 ﻿using OI.Common.Extensions.Comparison;
-using OI.Common.Extensions.Formatting;
-using OI.Glue.Models;
+using OI.Glue.Models.Jobs;
 using OI.Reporting.Services;
 using QuestPDF.Fluent;
-using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 
 namespace OI.Reporting.Reports.ProductReports;

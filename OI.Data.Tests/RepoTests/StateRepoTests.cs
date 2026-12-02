@@ -2,7 +2,7 @@ using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using OI.Data.Contexts;
 using OI.Data.Repos.Orders;
-using OI.Glue.Models;
+using OI.Glue.Models.Orders;
 
 namespace OI.Data.Tests.RepoTests;
 

@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Newtonsoft.Json;
-using OI.Glue.Models;
+using OI.Glue.Models.Common;
+using OI.Glue.Models.Orders;
 using OI.Service.Models.Requests;
 
 namespace OI.Service.Tests.ModelTests;

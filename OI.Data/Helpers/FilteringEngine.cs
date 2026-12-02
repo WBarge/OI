@@ -1,19 +1,14 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
-using Newtonsoft.Json.Linq;
 using OI.Common.Extensions.Comparison;
-using OI.Glue.Models;
+using OI.Glue.Models.Common;
 using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
-using System.Reflection.Metadata;
 using System.Runtime.CompilerServices;
-using System.Runtime.Intrinsics.X86;
 using System.Text.RegularExpressions;
-using static System.Net.Mime.MediaTypeNames;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
-[assembly:InternalsVisibleTo("OI.Data.Tests")]
+[assembly: InternalsVisibleTo("OI.Data.Tests")]
 
 namespace OI.Data.Helpers;
 

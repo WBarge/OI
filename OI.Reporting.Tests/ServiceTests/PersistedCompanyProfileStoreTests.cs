@@ -1,6 +1,6 @@
 using FluentAssertions;
 using Moq;
-using OI.Glue.Models;
+using OI.Glue.Models.Jobs;
 using OI.Glue.Repos;
 using OI.Reporting.Models;
 using OI.Reporting.Services;

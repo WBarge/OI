@@ -2,7 +2,7 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OI.Auth.Utilities;
-using OI.Glue.Models;
+using OI.Glue.Models.Auth;
 
 namespace OI.Auth.Tests.UtilityTests;
 

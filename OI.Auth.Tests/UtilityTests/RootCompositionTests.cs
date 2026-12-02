@@ -1,11 +1,9 @@
 using FluentAssertions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using OI.Auth.Oidc;
 using OI.Auth.Security;
-using OI.Auth.Tests.TestSupport;
 using OI.Auth.Utilities;
 using OI.Glue.Managers;
 using OI.Glue.Repos;

@@ -1,7 +1,7 @@
 using FluentAssertions;
 using OI.Data.Model.Jobs;
-using OI.Data.Translators;
-using OI.Glue.Models;
+using OI.Data.Translators.Jobs;
+using OI.Glue.Models.Jobs;
 
 namespace OI.Data.Tests.TranslatorTests;
 

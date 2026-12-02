@@ -1,9 +1,10 @@
 using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using OI.Business.Managers;
+using OI.Business.Managers.Order;
 using OI.Common.Exceptions;
-using OI.Glue.Models;
+using OI.Glue.Models.Common;
+using OI.Glue.Models.Orders;
 using OI.Glue.Repos;
 
 namespace OI.Business.Tests.ManagerTests;

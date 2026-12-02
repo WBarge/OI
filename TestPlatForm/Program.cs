@@ -6,7 +6,6 @@ using OI.Data;
 using OI.Glue.Security;
 using OI.Reporting.Reports;
 using OI.Reporting.Reports.CustomerReports;
-using OI.Reporting.Reports.InvoiceReport;
 using OI.Reporting.Services;
 
 namespace TestPlatForm

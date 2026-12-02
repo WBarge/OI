@@ -5,7 +5,7 @@ using Moq;
 using OI.Auth.Controllers;
 using OI.Auth.Models.Requests;
 using OI.Glue.Managers;
-using OI.Glue.Models;
+using OI.Glue.Models.Auth;
 
 namespace OI.Auth.Tests.ControllerTests;
 

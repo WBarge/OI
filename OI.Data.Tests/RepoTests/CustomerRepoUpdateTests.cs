@@ -5,7 +5,7 @@ using OI.Common.Exceptions;
 using OI.Data.Contexts;
 using OI.Data.Model.Orders;
 using OI.Data.Repos.Orders;
-using OI.Glue.Models;
+using OI.Glue.Models.Orders;
 
 namespace OI.Data.Tests.RepoTests;
 

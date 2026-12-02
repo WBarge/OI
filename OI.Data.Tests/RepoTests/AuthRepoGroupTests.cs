@@ -2,7 +2,7 @@ using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using OI.Data.Contexts;
 using OI.Data.Repos.Auth;
-using OI.Glue.Models;
+using OI.Glue.Models.Auth;
 
 namespace OI.Data.Tests.RepoTests;
 

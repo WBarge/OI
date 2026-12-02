@@ -1,5 +1,5 @@
 using Newtonsoft.Json;
-using OI.Glue.Models;
+using OI.Glue.Models.Common;
 
 namespace OI.Service.Models.Requests;
 

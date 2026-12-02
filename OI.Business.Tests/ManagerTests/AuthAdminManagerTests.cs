@@ -1,8 +1,9 @@
 using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using OI.Business.Managers;
-using OI.Glue.Models;
+using OI.Business.Managers.Auth;
+using OI.Glue.Models.Auth;
+using OI.Glue.Models.Common;
 using OI.Glue.Repos;
 using OI.Glue.Security;
 using OI.Glue.Services;

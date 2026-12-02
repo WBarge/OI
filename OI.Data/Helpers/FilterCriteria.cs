@@ -1,4 +1,4 @@
-﻿using OI.Glue.Models;
+﻿using OI.Glue.Models.Common;
 
 namespace OI.Data.Helpers;
 

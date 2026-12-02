@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using OI.Data.Contexts;
 using OI.Data.Model.Jobs;
-using OI.Data.Translators;
-using OI.Glue.Models;
+using OI.Data.Translators.Jobs;
+using OI.Glue.Models.Jobs;
 using OI.Glue.Repos;
 
 namespace OI.Data.Repos.Jobs;

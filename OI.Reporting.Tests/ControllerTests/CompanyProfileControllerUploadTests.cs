@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using OI.Glue.Models;
+using OI.Glue.Models.Jobs;
 using OI.Reporting.Controllers;
 using OI.Reporting.Models;
 using OI.Reporting.Services;

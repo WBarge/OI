@@ -1,15 +1,16 @@
 using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
+using OI.Business.Managers.Auth;
 using OI.Glue.Managers;
-using OI.Glue.Models;
+using OI.Glue.Models.Auth;
 
 namespace OI.Business.Tests;
 
 [TestFixture, Description("Tests for BusinessDi.ConfigureAuthDi, the registration used by the OI.Auth application")]
 public class BusinessAuthDiTests
 {
-    [TestCase(typeof(IAuthManager), typeof(Managers.AuthManager))]
-    [TestCase(typeof(IAuthAdminManager), typeof(Managers.AuthAdminManager))]
+    [TestCase(typeof(IAuthManager), typeof(AuthManager))]
+    [TestCase(typeof(IAuthAdminManager), typeof(AuthAdminManager))]
     [Description("ConfigureAuthDi should register each auth manager as a scoped service with its implementation")]
     public void ConfigureAuthDi_RegistersManagerAsScoped(Type serviceType, Type implementationType)
     {

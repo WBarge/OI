@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OI.Glue.Managers;
-using OI.Glue.Models;
+using OI.Glue.Models.Common;
+using OI.Glue.Models.Orders;
 using OI.Service.Models.Requests;
 using OI.Service.Models.Transformers;
 

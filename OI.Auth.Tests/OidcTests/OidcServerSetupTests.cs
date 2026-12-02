@@ -7,7 +7,6 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using OI.Auth.Oidc;
-using OI.Auth.Security;
 using OI.Auth.Tests.TestSupport;
 using OI.Auth.Utilities;
 using OpenIddict.Server;

@@ -1,12 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using OI.Common.Exceptions;
 using OI.Common.Extensions.Comparison;
-using OI.Common.Extensions.Transformations;
 using OI.Data.Contexts;
 using OI.Data.Helpers;
 using OI.Data.Model.Orders;
-using OI.Data.Translators;
-using OI.Glue.Models;
+using OI.Data.Translators.Order;
+using OI.Glue.Models.Common;
+using OI.Glue.Models.Orders;
 using OI.Glue.Repos;
 
 namespace OI.Data.Repos.Orders;

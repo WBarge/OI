@@ -1,7 +1,7 @@
 ﻿using OI.Data.Contexts;
 using OI.Data.Model.Orders;
-using OI.Data.Translators;
-using OI.Glue.Models;
+using OI.Data.Translators.Order;
+using OI.Glue.Models.Orders;
 using OI.Glue.Repos;
 
 namespace OI.Data.Repos.Orders;

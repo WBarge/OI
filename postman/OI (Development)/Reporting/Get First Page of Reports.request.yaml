@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{reportingUrl}}/api/Report/"
+method: POST
+order: 1000

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using OI.Data.Contexts;
 using OI.Data.Helpers;
 using OI.Data.Model.Orders;
-using OI.Glue.Models;
+using OI.Glue.Models.Common;
 
 namespace OI.Data.Tests.HelperTests;
 

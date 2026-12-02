@@ -1,4 +1,4 @@
-using OI.Glue.Models;
+using OI.Glue.Models.Auth;
 
 namespace OI.Glue.Managers;
 

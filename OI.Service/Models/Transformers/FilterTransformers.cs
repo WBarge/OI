@@ -1,4 +1,4 @@
-using OI.Glue.Models;
+using OI.Glue.Models.Common;
 using OI.Service.Models.Requests;
 
 namespace OI.Service.Models.Transformers;

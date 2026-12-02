@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using OI.Common.Exceptions;
 using OI.Glue.Managers;
-using OI.Glue.Models;
+using OI.Glue.Models.Orders;
 using OI.Service.Controllers;
 using OI.Service.Models.Requests;
 

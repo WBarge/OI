@@ -1,10 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using OI.Common.Extensions.Comparison;
 using OI.Data.Contexts;
+using OI.Data.Helpers;
 using OI.Data.Model.Jobs;
 using OI.Glue.Repos;
-using System.Reflection.Metadata;
-using System.Runtime.ConstrainedExecution;
+using OI.Glue.Models.Common;
+using OI.Glue.Models.Jobs;
+using OI.Data.Translators.Jobs;
 
 namespace OI.Data.Repos.Jobs;
 
@@ -66,7 +68,7 @@ internal class JobResultRepo(OiReportingDbContext reportingDbContext): BaseEfRep
             .FirstOrDefaultAsync(r => r.Id == reportId, token);
         if (jobResult == null)
         {
-            throw new InvalidOperationException($"JobResult with Id {reportId} not found.");
+            throw new InvalidOperationException($"ResultFile with Id {reportId} not found.");
         }
         try
         {
@@ -92,14 +94,46 @@ internal class JobResultRepo(OiReportingDbContext reportingDbContext): BaseEfRep
         }
     }
 
-    public async Task<Glue.Models.JobResult> GetResultFileAsync(Guid reportId, CancellationToken token)
+    /// <summary>
+    /// Gets the result file for the specified report.
+    /// </summary>
+    /// <param name="reportId">The unique identifier of the report.</param>
+    /// <param name="token">A cancellation token that can be used to cancel the operation.</param>
+    /// <returns>The job result containing the result file name and contents.</returns>
+    /// <exception cref="InvalidOperationException">The report or its result file was not found.</exception>
+    public async Task<ResultFile> GetResultFileAsync(Guid reportId, CancellationToken token)
     {
-        JobResult? jobResult = await JobResult(reportId, token);//may want project to Glue.Models.JobResult here instead of getting full entity
-        if (jobResult == null || jobResult.Result == null)
-            throw new InvalidOperationException(
-                $"IsJob result with ID {reportId} not found or does not contain a result file.");
+        JobResult? jobResult = await JobResult(reportId, token);//may want project to Glue.Models.ResultFile here instead of getting full entity
+        if (jobResult?.Result == null)
+        {
+            throw new InvalidOperationException($"IsJob result with ID {reportId} not found or does not contain a result file.");
+        }
 
-        return new Glue.Models.JobResult(jobResult.Name, jobResult.Result.FileContents);
+        return new ResultFile(jobResult.Name, jobResult.Result.FileContents);
+    }
+
+    public async Task<IEnumerable<IReportSearch>> FindPagedReportRecordsAsync(Dictionary<string, IFilterMetaData[]> filters, int pageNumber, int pageSize, CancellationToken cancellationToken)
+    {
+        pageNumber = Math.Max(pageNumber, 1);
+        pageSize = Math.Max(pageSize, 1);
+        int skip = (int)Math.Min((long)pageSize * (pageNumber - 1), int.MaxValue);
+        IQueryable<JobResult> filtered = await DbContext.ReportResults.BuildFilterQueryAsync(filters!, cancellationToken);
+        filtered = filtered.Where(r=>r.IsReport);
+        List<IReportSearch> results = await filtered
+            .OrderByDescending(r => r.Created)
+            .ThenBy(r => r.CreatedBy)
+            .Skip(skip)
+            .Take(pageSize)
+            .Select(r => r.ToSearch())
+            .ToListAsync(cancellationToken);
+        return results;
+    }
+
+    public async Task<long> GetReportCountAsync(Dictionary<string, IFilterMetaData[]> filters, CancellationToken cancellationToken)
+    {
+        IQueryable<JobResult> filtered = await DbContext.ReportResults.BuildFilterQueryAsync(filters!, cancellationToken);
+        filtered = filtered.Where(r => r.IsReport);
+        return await filtered.LongCountAsync(cancellationToken);
     }
 
     private async Task<JobResult?> JobResult(Guid reportId, CancellationToken token)

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using OI.Common.Extensions.Comparison;
 using OI.Glue.Managers;
-using OI.Glue.Models;
+using OI.Glue.Models.Orders;
 using OI.Service.Models.Requests;
 
 namespace OI.Service.Controllers;

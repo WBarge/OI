@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata;
 using OI.Data.Contexts;
 using OI.Data.Model.Auth;
 using OI.Data.Repos.Auth;
-using OI.Glue.Models;
+using OI.Glue.Models.Auth;
 
 namespace OI.Data.Tests.RepoTests;
 

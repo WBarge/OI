@@ -1,7 +1,7 @@
 ﻿using FluentAssertions;
 using OI.Data.Model.Orders;
-using OI.Data.Translators;
-using OI.Glue.Models;
+using OI.Data.Translators.Order;
+using OI.Glue.Models.Orders;
 
 namespace OI.Data.Tests.TranslatorTests;
 
@@ -299,7 +299,7 @@ public class OrderTranslatorTests
     }
 
     [Test, Description("Translate should map a null CompletedDate to DateTime.MinValue")]
-    public void Translate_MapsNullCompletedDateToMinValue()
+    public void Translate_MapsNullCompletedDateToNull()
     {
         Order order = new()
         {
@@ -329,7 +329,7 @@ public class OrderTranslatorTests
 
         IOrder result = order.Translate()!;
 
-        result.CompletedDate.Should().Be(DateTime.MinValue, "an uncompleted order uses DateTime.MinValue as its sentinel");
+        result.CompletedDate.Should().BeNull("an uncompleted order uses null as its sentinel");
     }
 
     [Test, Description("Translate should map null billing address fields to empty strings")]

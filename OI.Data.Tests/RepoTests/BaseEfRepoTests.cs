@@ -5,7 +5,7 @@ using OI.Data.Contexts;
 using OI.Data.Helpers;
 using OI.Data.Model.Orders;
 using OI.Data.Repos;
-using OI.Glue.Models;
+using OI.Glue.Models.Common;
 
 namespace OI.Data.Tests.RepoTests;
 

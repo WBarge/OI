@@ -1,8 +1,8 @@
 using FluentAssertions;
 using Moq;
-using OI.Business.Managers;
-using OI.Glue.Models;
 using Microsoft.Extensions.Logging.Abstractions;
+using OI.Glue.Models.Auth;
+using OI.Business.Managers.Auth;
 
 namespace OI.Business.Tests.ManagerTests;
 

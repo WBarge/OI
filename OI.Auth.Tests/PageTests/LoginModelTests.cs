@@ -11,7 +11,7 @@ using OI.Auth.Oidc;
 using OI.Auth.Pages.Account;
 using OI.Auth.Tests.TestSupport;
 using OI.Glue.Managers;
-using OI.Glue.Models;
+using OI.Glue.Models.Auth;
 
 namespace OI.Auth.Tests.PageTests;
 

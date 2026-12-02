@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using OI.Business.Managers;
-using OI.Glue.Models;
+using OI.Business.Managers.Auth;
+using OI.Glue.Models.Auth;
 using OI.Glue.Repos;
 using OI.Glue.Services;
 

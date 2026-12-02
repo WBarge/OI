@@ -1,5 +1,5 @@
 ﻿using FluentAssertions;
-using OI.Glue.Models;
+using OI.Glue.Models.Orders;
 using OI.Service.Models.Requests;
 using System.Text.Json;
 

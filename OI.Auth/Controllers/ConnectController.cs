@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 using OI.Auth.Oidc;
 using OI.Auth.Security;
 using OI.Glue.Managers;
-using OI.Glue.Models;
+using OI.Glue.Models.Auth;
 using OpenIddict.Abstractions;
 using OpenIddict.Server.AspNetCore;
 using static OpenIddict.Abstractions.OpenIddictConstants;

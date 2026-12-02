@@ -1,5 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OI.Glue.Models.Common;
+using OI.Glue.Models.Jobs;
 using OI.Reporting.Managers;
+using OI.Reporting.Models;
 
 namespace OI.Reporting.Controllers
 {
@@ -18,6 +21,19 @@ namespace OI.Reporting.Controllers
             return fileResult is null
                 ? NotFound("Try again in a few minutes") //the manager should have notified the user but just in case send back a friendly message
                 : File(fileResult, "application/octet-stream");
+        }
+
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetReports(CancellationToken cancellationToken, [FromBody] ListRequest? request)
+        {
+            _logger.LogInformation("POST api/customers called");
+            request ??= new ListRequest();
+
+            Dictionary<string, IFilterMetaData[]> filters = FilterTransformers.TransformFilters(request);
+            PagedResult<IReportSearch> result = await _reportResultManager.GetReportsPagedAsync(filters, request.Page, request.PageSize, cancellationToken);
+
+            return Ok(new { data = result.Data, totalRecordSize = result.TotalRecordSize });
         }
     }
 }

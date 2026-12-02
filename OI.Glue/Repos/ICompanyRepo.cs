@@ -1,4 +1,4 @@
-﻿using OI.Glue.Models;
+﻿using OI.Glue.Models.Jobs;
 
 namespace OI.Glue.Repos;
 

@@ -1,8 +1,8 @@
 using FluentAssertions;
 using OI.Data.Model.Orders;
-using OI.Data.Translators;
-using OI.Glue.Models;
-using OrderSearch = OI.Data.Translators.Internal_Models.OrderSearch;
+using OI.Data.Translators.Order;
+using OI.Glue.Models.Orders;
+using OrderSearch = OI.Data.Translators.Internal_Models.Order.OrderSearch;
 
 namespace OI.Data.Tests.TranslatorTests;
 

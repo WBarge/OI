@@ -1,5 +1,6 @@
 using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
+using OI.Business.Managers.Order;
 using OI.Glue.Managers;
 
 namespace OI.Business.Tests;
@@ -7,9 +8,9 @@ namespace OI.Business.Tests;
 [TestFixture, Description("Tests for BusinessDi")]
 public class BusinessDiTests
 {
-    [TestCase(typeof(IStateManager), typeof(Managers.StateManager))]
-    [TestCase(typeof(IOrderManager), typeof(Managers.OrderManager))]
-    [TestCase(typeof(ICustomerManager), typeof(Managers.CustomerManager))]
+    [TestCase(typeof(IStateManager), typeof(StateManager))]
+    [TestCase(typeof(IOrderManager), typeof(OrderManager))]
+    [TestCase(typeof(ICustomerManager), typeof(CustomerManager))]
     [Description("ConfigureServiceDi should register each manager as a scoped service with its implementation")]
     public void ConfigureDi_RegistersManagerAsScoped(Type serviceType, Type implementationType)
     {

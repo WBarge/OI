@@ -1,7 +1,7 @@
 ﻿using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using OI.Data.Helpers;
-using OI.Glue.Models;
+using OI.Glue.Models.Common;
 
 namespace OI.Data.Repos;
 

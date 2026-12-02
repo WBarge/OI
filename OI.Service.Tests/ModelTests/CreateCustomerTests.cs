@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 using FluentAssertions;
-using OI.Glue.Models;
+using OI.Glue.Models.Orders;
 using OI.Service.Models.Requests;
 
 namespace OI.Service.Tests.ModelTests;

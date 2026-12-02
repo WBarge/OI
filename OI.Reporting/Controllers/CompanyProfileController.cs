@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Net.Http.Headers;
-using OI.Glue.Models;
+using OI.Glue.Models.Jobs;
 using OI.Reporting.Models;
 using OI.Reporting.Services;
 

@@ -3,7 +3,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using OI.Common.Exceptions;
-using OI.Glue.Models;
+using OI.Glue.Models.Common;
 
 namespace OI.Integration.Middleware;
 

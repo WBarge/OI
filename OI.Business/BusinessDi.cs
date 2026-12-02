@@ -1,8 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using OI.Business.Managers;
+using OI.Business.Managers.Auth;
+using OI.Business.Managers.Order;
 using OI.Glue.Managers;
-using OI.Glue.Models;
+using OI.Glue.Models.Auth;
 
 namespace OI.Business;
 
