@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Order;
 using OI.Glue.Models.Common;
 using OI.Glue.Models.Orders;
 using OI.Service.Controllers;

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Net.Http.Headers;
 using OI.Glue.Models.Jobs;
+using OI.Glue.Services;
 using OI.Reporting.Models;
 using OI.Reporting.Services;
 
@@ -15,7 +16,7 @@ namespace OI.Reporting.Controllers;
 /// </summary>
 [Route("api/[controller]")]
 [ApiController]
-public class CompanyProfileController(ICompanyProfileStore store, ILogger<CompanyProfileController> logger) : ControllerBase
+public class CompanyProfileController(ICompanyProfileService service, ILogger<CompanyProfileController> logger) : ControllerBase
 {
     /// <summary>The biggest logo accepted. A letterhead logo is small; this stops a mistake from filling memory.</summary>
     public const long MAX_LOGO_BYTES = 2 * 1024 * 1024;
@@ -23,7 +24,7 @@ public class CompanyProfileController(ICompanyProfileStore store, ILogger<Compan
     /// <summary>The biggest request accepted: the logo plus room for the text fields and the multipart framing.</summary>
     public const long MAX_REQUEST_BYTES = MAX_LOGO_BYTES + 256 * 1024;
 
-    private readonly ICompanyProfileStore _store = store ?? throw new ArgumentNullException(nameof(store));
+    private readonly ICompanyProfileService _service = service ?? throw new ArgumentNullException(nameof(service));
     private readonly ILogger<CompanyProfileController> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
     /// <summary>
@@ -70,7 +71,7 @@ public class CompanyProfileController(ICompanyProfileStore store, ILogger<Compan
             resourceName = string.Empty;   // a name without a file would describe nothing
         }
 
-        await _store.ReplaceAsync(new CompanyProfile
+        await _service.ReplaceAsync(new CompanyProfile
         {
             CompanyName = Clean(request.CompanyName),
             CompanyAddress = Clean(request.CompanyAddress),
@@ -105,7 +106,7 @@ public class CompanyProfileController(ICompanyProfileStore store, ILogger<Compan
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public IActionResult Logo()
     {
-        ICompanyProfile? profile = _store.Current;
+        ICompanyProfile? profile = _service.Current;
         byte[]? logo = profile?.LogoFile;
         string? contentType = LogoImage.ContentTypeOf(logo);
         if (logo is null || contentType is null)

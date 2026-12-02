@@ -1,7 +1,7 @@
 using FluentAssertions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Order;
 using OI.Glue.Repos;
 using OI.Service.Utilities;
 

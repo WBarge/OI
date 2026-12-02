@@ -2,9 +2,9 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
+using OI.Glue.Services;
 using OI.Reporting.Controllers;
 using OI.Reporting.Models;
-using OI.Reporting.Services;
 
 namespace OI.Reporting.Tests.ControllerTests;
 
@@ -39,13 +39,13 @@ public class CompanyProfileControllerTests
     {
         Action act = () => _ = new CompanyProfileController(null!, NullLogger<CompanyProfileController>.Instance);
 
-        act.Should().Throw<ArgumentNullException>().WithParameterName("store");
+        act.Should().Throw<ArgumentNullException>().WithParameterName("service");
     }
 
     [Test, Description("Constructor should throw when logger is null")]
     public void Constructor_ThrowsWhenLoggerIsNull()
     {
-        Mock<ICompanyProfileStore> storeMock = new Mock<ICompanyProfileStore>();
+        Mock<ICompanyProfileService> storeMock = new Mock<ICompanyProfileService>();
         Action act = () => _ = new CompanyProfileController(storeMock.Object, null!);
 
         act.Should().Throw<ArgumentNullException>().WithParameterName("logger");

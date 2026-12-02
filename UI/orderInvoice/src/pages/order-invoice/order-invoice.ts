@@ -250,7 +250,7 @@ export class OrderInvoice implements OnInit {
     {
       return false;
     }
-    return this.mode() === OrderMode.Edit && !this.canSubmit;
+    return true;
   }
 
   public get canDownloadInvoice():boolean{
@@ -274,7 +274,7 @@ export class OrderInvoice implements OnInit {
     }
   }
 
-  onQuantityChange(event:any,item:any){
+  public onQuantityChange(event:any,item:any){
     if (event != null && event != undefined){
       item.total = item.price * event;
     }
@@ -284,7 +284,7 @@ export class OrderInvoice implements OnInit {
     this.calculateTotals();
   }
 
-  delete(productToDelete:ProductOrdered){
+  public delete(productToDelete:ProductOrdered){
     if (this.isReadOnly) return;
     this.items = this.items.filter(p=>p.productId != productToDelete.productId);
     this.calculateTotals();
@@ -347,7 +347,7 @@ export class OrderInvoice implements OnInit {
     }
   }
 
-  calculateTotals() {
+  public calculateTotals() {
     console.log(this.items.map(item => ({
     nonTaxable: item.nonTaxable,
     total: item.total,
@@ -358,7 +358,7 @@ export class OrderInvoice implements OnInit {
     this.total = this.subtotal + this.shipping + this.tax;
   }
 
-  loadOrder(orderToLoad:Order|null){
+  public loadOrder(orderToLoad:Order|null){
 
     if (orderToLoad !== null && orderToLoad.idValue) {
         this.orderId = orderToLoad.idValue;
@@ -376,7 +376,7 @@ export class OrderInvoice implements OnInit {
     }
   }
 
-  produceOrder():Order | null{
+  public produceOrder():Order | null{
     if (!this.customerId)
     {
       this.notify.error("ERROR","A Customer must be selected!");
@@ -423,7 +423,7 @@ export class OrderInvoice implements OnInit {
     return order;
   }
 
-  updateOrder(event:any){
+  public updateOrder(event:any){
     const orderToCreate:Order|null = this.produceOrder();
     if (orderToCreate !== null)
     {
@@ -431,7 +431,7 @@ export class OrderInvoice implements OnInit {
     }
   }
 
-  createOrder(event:any){
+  public createOrder(event:any){
     const orderToCreate:Order|null = this.produceOrder();
     if (orderToCreate !== null)
     {
@@ -443,7 +443,7 @@ export class OrderInvoice implements OnInit {
     }
   }
 
-  populateOrderFields(order:Order) {
+  public populateOrderFields(order:Order) {
     this.orderId = order.idValue;
     this.orderNumber = order.orderNumber;
     this.orderDate = order.orderDate;
@@ -482,11 +482,11 @@ export class OrderInvoice implements OnInit {
     this.changeDetector.markForCheck();   // plain fields, so tell the view the report ids arrived
   }
 
-  done(event:any){
+  public done(event:any){
     this.router.navigate(["/home"]);
   }
 
-  createEstimateDocument(event:any){
+  public createEstimateDocument(event:any){
     if (!this.orderId){
       this.notify.error("ERROR","An order must be created before an estimate can be generated");
       return;
@@ -505,7 +505,7 @@ export class OrderInvoice implements OnInit {
     });
   }
 
-  createOrderDocument(event:any){
+  public createOrderDocument(event:any){
     if (!this.orderId){
       this.notify.error("ERROR","An order must be created before an order document can be generated");
       return;
@@ -524,7 +524,7 @@ export class OrderInvoice implements OnInit {
     });
   }
 
-  createInvoiceDocument(event:any){
+  public createInvoiceDocument(event:any){
     if (!this.orderId){
       this.notify.error("ERROR","An order must be created before an invoice can be generated");
       return;
@@ -547,7 +547,7 @@ export class OrderInvoice implements OnInit {
     });
   }
 
-  downloadEstimateDocument(event:any){
+  public downloadEstimateDocument(event:any){
     if (!this.estimateReportId){
       this.notify.error("ERROR","An estimate must be created before it can be downloaded");
       return;
@@ -559,7 +559,7 @@ export class OrderInvoice implements OnInit {
     });
   }
 
-   downloadOrderDocument(event:any){
+   public downloadOrderDocument(event:any){
     if (!this.orderReportId){
       this.notify.error("ERROR","An order document must be created before it can be downloaded");
       return;
@@ -571,25 +571,25 @@ export class OrderInvoice implements OnInit {
     });
   }
 
-  downloadInvoiceDocument(event:any){
+  public downloadInvoiceDocument(event:any){
     if (!this.invoiceReportId){
       this.notify.error("ERROR","An invoice must be created before it can be downloaded");
       return;
     }
     this.reportDownloadService.downloadReport(this.invoiceReportId,`${this.orderNumber}_Invoice.pdf`).subscribe((result:boolean)=>{
       if (result){
-        this.notify.success("Estimate Download","The estimate has been downloaded successfully");
+        this.notify.success("Invoice Download","The invoice has been downloaded successfully");
       }
     });
   }
 
-  cancelOrder(event:any){
+  public cancelOrder(event:any){
     this.orderService.cancelOrder(this.orderId).subscribe(()=>{
       this.done(event);
     });
   }
 
-  completeOrder(event:any){
+  public completeOrder(event:any){
     this.orderService.completeOrder(this.orderId).subscribe(()=>{
       this.loadOrder(null);
     });

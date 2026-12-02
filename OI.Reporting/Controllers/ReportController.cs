@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OI.Glue.Managers.Reporting;
 using OI.Glue.Models.Common;
 using OI.Glue.Models.Jobs;
-using OI.Reporting.Managers;
 using OI.Reporting.Models;
+using OI.Reporting.Transformers;
 
 namespace OI.Reporting.Controllers
 {

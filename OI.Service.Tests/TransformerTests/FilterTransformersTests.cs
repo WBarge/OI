@@ -1,7 +1,7 @@
 using FluentAssertions;
 using OI.Glue.Models.Common;
 using OI.Service.Models.Requests;
-using OI.Service.Models.Transformers;
+using OI.Service.Transformers;
 
 namespace OI.Service.Tests.TransformerTests;
 

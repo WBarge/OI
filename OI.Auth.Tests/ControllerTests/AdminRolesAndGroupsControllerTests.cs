@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Moq;
 using OI.Auth.Controllers;
 using OI.Auth.Models.Requests;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Auth;
 using OI.Glue.Models.Auth;
 
 namespace OI.Auth.Tests.ControllerTests;

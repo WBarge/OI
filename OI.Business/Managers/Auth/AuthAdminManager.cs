@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Auth;
 using OI.Glue.Models.Auth;
 using OI.Glue.Models.Common;
 using OI.Glue.Repos;

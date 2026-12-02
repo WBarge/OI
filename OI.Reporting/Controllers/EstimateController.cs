@@ -1,7 +1,7 @@
 ﻿using Hangfire;
 using Microsoft.AspNetCore.Mvc;
+using OI.Glue.Managers.Reporting;
 using OI.Glue.Security;
-using OI.Reporting.Managers;
 
 namespace OI.Reporting.Controllers
 {
@@ -22,7 +22,7 @@ namespace OI.Reporting.Controllers
             string userName = _clientContext.DisplayName;
             string userId = _clientContext.UserId.ToString();
             Guid reportId = Guid.NewGuid();
-            _backgroundJobClient.Enqueue<IReportManager>(rm => rm.CreateEstimateAsync(reportId, orderId, userName, userId, token));
+            _backgroundJobClient.Enqueue<IOrderReportManager>(rm => rm.CreateEstimateAsync(reportId, orderId, userName, userId, token));
             return Ok(reportId);
         }
     }

@@ -6,9 +6,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
+using OI.Glue.Services;
 using OI.Reporting.Controllers;
 using OI.Reporting.Models;
-using OI.Reporting.Services;
 
 namespace OI.Reporting.Tests.ControllerTests;
 
@@ -19,7 +19,7 @@ public class CompanyProfileControllerLogoTests
 
     private static CompanyProfileController Sut(byte[]? logo, bool noProfile = false)
     {
-        Mock<ICompanyProfileStore> store = new();
+        Mock<ICompanyProfileService> store = new();
         store.SetupGet(s => s.Current).Returns(noProfile ? null : new CompanyProfile { LogoFile = logo! });
         return new CompanyProfileController(store.Object, NullLogger<CompanyProfileController>.Instance)
         {

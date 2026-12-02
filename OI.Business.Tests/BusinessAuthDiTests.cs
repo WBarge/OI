@@ -1,7 +1,8 @@
 using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using OI.Business.Managers.Auth;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Auth;
+using OI.Glue.Managers.Order;
 using OI.Glue.Models.Auth;
 
 namespace OI.Business.Tests;

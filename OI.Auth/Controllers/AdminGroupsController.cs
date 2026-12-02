@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OI.Auth.Models.Requests;
 using OI.Auth.Utilities;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Auth;
 using OI.Glue.Models.Auth;
 using OI.Integration.Security;
 

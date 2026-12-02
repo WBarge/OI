@@ -1,11 +1,12 @@
 using FluentAssertions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using OI.Glue.Managers;
+using OI.Business.Service;
+using OI.Glue.Managers.Order;
 using OI.Glue.Notifications;
 using OI.Glue.Repos;
 using OI.Glue.Security;
-using OI.Reporting.Services;
+using OI.Glue.Services;
 using OI.Reporting.Utilities;
 
 namespace OI.Reporting.Tests.UtilityTests;
@@ -30,7 +31,7 @@ public class RootCompositionTests
         return services;
     }
 
-    [TestCase(typeof(ICompanyProfileStore))]
+    [TestCase(typeof(ICompanyProfileService))]
     [TestCase(typeof(ICompanyRepo))]
     [TestCase(typeof(INotificationPublisher))]
     [TestCase(typeof(IClientContext))]
@@ -49,9 +50,9 @@ public class RootCompositionTests
     [Test, Description("ConfigureDi should register the company profile store as scoped, backed by the database")]
     public void ConfigureDi_RegistersTheProfileStoreAsScoped()
     {
-        ServiceDescriptor descriptor = Compose().Single(d => d.ServiceType == typeof(ICompanyProfileStore));
+        ServiceDescriptor descriptor = Compose().Single(d => d.ServiceType == typeof(ICompanyProfileService));
 
-        descriptor.ImplementationType.Should().Be(typeof(PersistedCompanyProfileStore));
+        descriptor.ImplementationType.Should().Be(typeof(CompanyProfileService));
         descriptor.Lifetime.Should().Be(ServiceLifetime.Scoped, "it reads through a scoped DbContext");
     }
 

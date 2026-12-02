@@ -1,5 +1,5 @@
 using Microsoft.Extensions.Logging;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Order;
 using OI.Glue.Models.Orders;
 using OI.Glue.Repos;
 

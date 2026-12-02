@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Order;
 using OI.Glue.Models.Common;
 using OI.Glue.Models.Orders;
 using OI.Service.Models.Requests;
-using OI.Service.Models.Transformers;
+using OI.Service.Transformers;
 
 namespace OI.Service.Controllers
 {

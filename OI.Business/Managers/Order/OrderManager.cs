@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using OI.Common.Exceptions;
 using OI.Common.Extensions.Comparison;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Order;
 using OI.Glue.Models.Common;
 using OI.Glue.Models.Orders;
 using OI.Glue.Repos;

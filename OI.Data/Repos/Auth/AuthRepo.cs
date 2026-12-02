@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OI.Data.Contexts;
 using OI.Data.Model.Auth;
-using OI.Data.Translators.Internal_Models;
 using OI.Data.Translators.Internal_Models.Auth;
 using OI.Glue.Models.Auth;
 using OI.Glue.Models.Common;

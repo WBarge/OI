@@ -2,8 +2,13 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using OI.Business.Managers.Auth;
 using OI.Business.Managers.Order;
-using OI.Glue.Managers;
+using OI.Business.Managers.Reporting;
+using OI.Business.Service;
+using OI.Glue.Managers.Auth;
+using OI.Glue.Managers.Order;
+using OI.Glue.Managers.Reporting;
 using OI.Glue.Models.Auth;
+using OI.Glue.Services;
 
 namespace OI.Business;
 
@@ -32,6 +37,12 @@ public static class BusinessDi
     public static void ConfigureReportingDi(IServiceCollection services)
     {
         AddCommonDependencies(services);
+        services.AddScoped<ICompanyProfileService, CompanyProfileService>();
+        services.AddScoped<IReportFactory, ReportFactory>();
+        services.AddScoped<IReportOrchestrator, ReportOrchestrator>();
+        services.AddScoped<IOrderReportManager, OrderReportManager>();
+        services.AddScoped<IReportResultManager, ReportResultManager>();
+
     }
 
     /// <summary>

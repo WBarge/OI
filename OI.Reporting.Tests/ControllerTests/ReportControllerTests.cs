@@ -2,8 +2,8 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
+using OI.Glue.Managers.Reporting;
 using OI.Reporting.Controllers;
-using OI.Reporting.Managers;
 
 namespace OI.Reporting.Tests.ControllerTests;
 

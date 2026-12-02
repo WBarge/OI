@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Options;
 using OI.Auth.Oidc;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Auth;
 using OI.Glue.Models.Auth;
 
 namespace OI.Auth.Pages.Account;

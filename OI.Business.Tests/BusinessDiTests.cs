@@ -1,7 +1,7 @@
 using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using OI.Business.Managers.Order;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Order;
 
 namespace OI.Business.Tests;
 

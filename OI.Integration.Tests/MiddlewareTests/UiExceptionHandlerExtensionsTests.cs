@@ -7,7 +7,6 @@ using Microsoft.Extensions.Hosting;
 using Moq;
 using Newtonsoft.Json;
 using OI.Common.Exceptions;
-using OI.Glue.Models.Common;
 using OI.Integration.Middleware;
 
 namespace OI.Integration.Tests.MiddlewareTests;

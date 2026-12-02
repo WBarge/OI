@@ -5,9 +5,9 @@ using OI.Auth.Oidc;
 using OI.Auth.Utilities;
 using OI.Integration.Middleware;
 using OI.Data.DBSchemaHelper;
-using OI.Glue.Managers;
 using OI.Auth.Security;
 using OI.Integration.Security;
+using OI.Glue.Managers.Auth;
 
 namespace OI.Auth;
 

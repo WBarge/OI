@@ -1,5 +1,4 @@
 ﻿using OI.Data.Model.Jobs;
-using OI.Data.Translators.Internal_Models;
 using OI.Data.Translators.Internal_Models.Jobs;
 using OI.Glue.Models.Jobs;
 

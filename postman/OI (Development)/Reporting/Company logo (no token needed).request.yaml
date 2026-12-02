@@ -1,0 +1,8 @@
+$kind: http-request
+description: "The one anonymous endpoint: the image shown on the login page. 404
+  until the OI UI has synced the company profile once."
+url: "{{reportingUrl}}/api/CompanyProfile/logo"
+method: GET
+auth:
+  type: noauth
+order: 2000

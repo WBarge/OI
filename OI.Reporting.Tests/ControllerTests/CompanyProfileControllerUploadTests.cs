@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using OI.Glue.Models.Jobs;
+using OI.Glue.Services;
 using OI.Reporting.Controllers;
 using OI.Reporting.Models;
-using OI.Reporting.Services;
 
 namespace OI.Reporting.Tests.ControllerTests;
 
@@ -19,7 +19,7 @@ public class CompanyProfileControllerUploadTests
 {
     private static readonly byte[] LogoBytes = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x01, 0x02];
 
-    private Mock<ICompanyProfileStore> _store = null!;
+    private Mock<ICompanyProfileService> _store = null!;
     private CompanyProfileController _sut = null!;
     private ICompanyProfile? _stored;
 
@@ -27,7 +27,7 @@ public class CompanyProfileControllerUploadTests
     public void SetUp()
     {
         _stored = null;
-        _store = new Mock<ICompanyProfileStore>();
+        _store = new Mock<ICompanyProfileService>();
         _store.Setup(s => s.ReplaceAsync(It.IsAny<ICompanyProfile>(), It.IsAny<CancellationToken>()))
             .Callback<ICompanyProfile, CancellationToken>((p, _) => _stored = p)
             .Returns(Task.CompletedTask);

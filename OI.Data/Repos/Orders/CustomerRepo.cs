@@ -2,7 +2,6 @@
 using OI.Common.Exceptions;
 using OI.Data.Contexts;
 using OI.Data.Helpers;
-using OI.Data.Translators.Internal_Models;
 using OI.Data.Translators.Internal_Models.Order;
 using OI.Data.Translators.Order;
 using OI.Glue.Models.Common;

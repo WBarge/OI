@@ -1,5 +1,5 @@
 using Microsoft.Extensions.Logging;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Auth;
 using OI.Glue.Models.Auth;
 using OI.Glue.Repos;
 using OI.Glue.Services;

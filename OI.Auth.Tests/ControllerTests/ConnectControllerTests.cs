@@ -16,7 +16,7 @@ using OI.Auth.Controllers;
 using OI.Auth.Oidc;
 using OI.Auth.Security;
 using OI.Auth.Tests.TestSupport;
-using OI.Glue.Managers;
+using OI.Glue.Managers.Auth;
 using OI.Glue.Models.Auth;
 using OpenIddict.Abstractions;
 using OpenIddict.Server;
