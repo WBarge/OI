@@ -51,4 +51,6 @@
 		   defined in the engine class along with FilterMetaData object.  The engine is dependent on the interface but mulitple applications use it so moving the object and removing 
 		   the interface may be an option.
 
-		   
+12.03.26 - Tech Debt - The product manager is very simple.  While it has options with cost/price of each option it does not add that information into the product cost/price.  The manager 
+		   needs to be updated.  Once that update is done.  The OI will need to be updated so that options show on the order and allow characteristics to be choicen and shown as part of 
+		   the order.  This change will also effect reporting.  see status on the reports spreadsheet for effected reports.
