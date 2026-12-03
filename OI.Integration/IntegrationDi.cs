@@ -43,10 +43,10 @@ public static class IntegrationDi
         string baseUrl = configuration["ProductManager:BaseUrl"] ?? throw new InvalidOperationException("ProductManager:BaseUrl is not configured.");
 
         services.AddTransient<ServiceTokenHandler>();
-        services.AddHttpClient<IProductService, ProductManagerClient>(c => c.BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/"))
-            // Handlers run in the order they are added (first = outermost). When Polly is added later,
-            // add its handler BEFORE this one so each retry goes back through this handler and gets a fresh token.
-            .AddHttpMessageHandler<ServiceTokenHandler>();
+        IHttpClientBuilder clientBuilder = services.AddHttpClient<IProductService, ProductManagerClient>(c => c.BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/"));
+        //the order matters: resilience first, then the service token handler, so the token is refreshed if a retry is needed and the token expires during the retry delay
+        clientBuilder.AddStandardResilienceHandler();
+        clientBuilder .AddHttpMessageHandler<ServiceTokenHandler>();
         return services;
     }
 

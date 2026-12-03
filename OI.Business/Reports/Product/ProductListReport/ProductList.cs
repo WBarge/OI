@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using OI.Common.Extensions.Comparison;
+using OI.Common.Extensions.Formatting;
 using OI.Glue.Models.Jobs;
 using OI.Glue.Models.Products;
 using OI.Glue.Services;
@@ -16,23 +17,20 @@ internal class ProductList(ILogger<ProductList> logger, Guid reportId, ICompanyP
     private readonly IProductService _productService = productService ?? throw new ArgumentNullException(nameof(productService));
     public override string ReportName { get=>"Product List"; }
 
+    //report data model
     private ICompanyProfile? _companyProfile;
+    private IReadOnlyList<ProductSummary>? _productList;
 
+    //populate the data model for the report
     protected override async Task BuildDataModelAsync()
     {
         try
         {
-            //if any of the required data is missing, throw an exception to prevent report generation
             _logger.LogDebug("Building product list report data model.");
             _companyProfile = _companyProfileService.Current;
             _companyProfile.Required(nameof(_companyProfile));
-
-            IReadOnlyList<ProductSummary> test = await _productService.GetProductsAsync(CancellationToken);
-
-            //need the  product service implemented
-            throw new NotImplementedException();
-
-            //insert logic to get the product list
+            _productList = await _productService.GetProductsAsync(CancellationToken);
+            _productList.Required(nameof(_productList));
         }
         catch (Exception exception)
         {
@@ -75,21 +73,20 @@ internal class ProductList(ILogger<ProductList> logger, Guid reportId, ICompanyP
                                 {
                                     header.Cell().Padding(5).Text("Name");
                                     header.Cell().Padding(5).Text("DESCRIPTION");
-                                    header.Cell().Padding(5).Text("SKU").AlignCenter();
+                                    header.Cell().Padding(5).Text("SKU");
                                     header.Cell().Padding(5).Text("PRICE").AlignRight();
                                     header.Cell().Padding(5).Text("COST").AlignRight();
                                     header.Cell().Padding(5).Text("Profit").AlignCenter();
                                 });
-                                //TODO loop through the products and add them to the grid
-                                //foreach (IOrderItem item in _order!.OrderItems)
-                                //{
-                                //    table.Cell().Padding(5).Text(item.Name);
-                                //    table.Cell().Padding(5).Text(item.Description);
-                                //    table.Cell().Padding(5).Text(item.Sku);
-                                //    table.Cell().Padding(5).Text(item.Price.ToCurrency()).AlignRight();
-                                //    table.Cell().Padding(5).Text(item.Cost.ToCurrency()).AlignRight();
-                                //    table.Cell().Padding(5).Text(item.Estimated.ToCurrency()).AlignRight();
-                                //}
+                                foreach (ProductSummary item in _productList!)
+                                {
+                                    table.Cell().Padding(5).Text(item.Name);
+                                    table.Cell().Padding(5).Text(item.ShortDescription);
+                                    table.Cell().Padding(5).Text(item.Sku);
+                                    table.Cell().Padding(5).Text(item.Price.ToCurrency()).AlignRight();
+                                    table.Cell().Padding(5).Text(item.Cost.ToCurrency()).AlignRight();
+                                    table.Cell().Padding(5).Text(item.Estimated.ToCurrency()).AlignRight();
+                                }
                             });
                         });
                 });

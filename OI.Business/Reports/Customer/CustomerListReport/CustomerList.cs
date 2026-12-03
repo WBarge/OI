@@ -39,6 +39,7 @@ internal class CustomerList(ILogger<CustomerList> logger, Guid reportId, ICompan
             _companyProfile = _companyProfileService.Current;
             _companyProfile.Required(nameof(_companyProfile));
             _customers = await _customerManager.GetAllCustomers(CancellationToken);
+            _customers.Required(nameof(_customers));
         }
         catch (Exception exception)
         {
