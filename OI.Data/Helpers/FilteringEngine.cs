@@ -20,6 +20,10 @@ internal static class FilteringEngine
     public const string AND_LOGICAL_OPERATOR = "and";
     public const string OR_LOGICAL_OPERATOR = "or";
     public const string EQUALS_COMPARISON = "equals";
+    public const string DATE_IS = "dateIs";
+    public const string DATE_IS_NOT = "dateIsNot";
+    public const string DATE_BEFORE = "dateBefore";
+    public const string DATE_AFTER = "dateAfter";
     public const string NOT_EQUALS_COMPARISON = "notEquals";
     public const string STARTS_WITH_COMPARISON = "startsWith";
     public const string CONTAINS_COMPARISON = "contains";
@@ -40,32 +44,16 @@ internal static class FilteringEngine
         CancellationToken cancellationToken = default) where T : class
     {
         return dbSet.AsQueryable().BuildFilterQueryAsync(filterCriteria, cancellationToken);
-        //Task task = Task.Run(() =>
-        //{
-        //    IQueryable<T> query = dbSet.AsQueryable();
-
-
-        //    filterCriteria ??= new Dictionary<string, IFilterMetaData[]>();
-        //    LambdaExpression filterExpression = BuildLambdaExpression<T>(filterCriteria);
-
-
-        //    MethodInfo whereMethodRef = typeof(Queryable).GetMethods()
-        //        .First(m => m.Name == "Where" && m.IsGenericMethodDefinition && m.GetParameters().Length == 2);
-
-        //    MethodInfo whereMethod = whereMethodRef.MakeGenericMethod(typeof(T));
-
-        //    MethodCallExpression whereCallExpression = Expression.Call(
-        //        whereMethod,
-        //        query.Expression,
-        //        filterExpression);
-
-        //    finalQuery = query.Provider.CreateQuery<T>(whereCallExpression);
-        //    return Task.CompletedTask;
-        //}, cancellationToken);
-        //Task.WaitAll(task);
-        //return Task.FromResult(finalQuery);
     }
 
+    /// <summary>
+    /// Builds a filter query from the specified filter criteria.
+    /// </summary>
+    /// <typeparam name="T">The entity type.</typeparam>
+    /// <param name="query">The source query.</param>
+    /// <param name="filterCriteria">The filter criteria grouped by property name.</param>
+    /// <param name="cancellationToken">The token used to observe cancellation requests.</param>
+    /// <returns>A task that represents the asynchronous operation and contains the filtered query.</returns>
     public static Task<IQueryable<T>> BuildFilterQueryAsync<T>(this IQueryable<T> query,
         Dictionary<string, IFilterMetaData[]> filterCriteria = null!,
         CancellationToken cancellationToken = default) where T : class
@@ -221,151 +209,6 @@ internal static class FilteringEngine
         return returnValue;
     }
 
-    /// <summary>
-    /// Builds the value expression.
-    /// </summary>
-    /// <param name="compareValue">The compare value.</param>
-    /// <param name="workingExpression">The working expression.</param>
-    /// <returns>Expression.</returns>
-    //private static Expression BuildValueExpression(object compareValue, ref Expression workingExpression)
-    //{
-    //    Expression valueExpression;
-    //    if (workingExpression.Type == typeof(decimal))
-    //    {
-    //        valueExpression =
-    //            Expression.Constant(decimal.Parse(compareValue.ToString() ??
-    //                                              throw new InvalidOperationException())); // this will be the value
-    //    }
-    //    else if (workingExpression.Type == typeof(DateTime))
-    //    {
-    //        valueExpression =
-    //            Expression.Constant(DateTime.Parse(compareValue.ToString() ??
-    //                                               throw new InvalidOperationException())); // this will be the value
-    //    }
-    //    else if (workingExpression.Type == typeof(int))
-    //    {
-    //        valueExpression =
-    //            Expression.Constant(int.Parse(compareValue.ToString() ??
-    //                                          throw new InvalidOperationException())); // this will be the value
-    //    }
-    //    else if (workingExpression.Type == typeof(string))
-    //    {
-    //        valueExpression =
-    //            Expression.Constant(compareValue.ToString(),
-    //                typeof(string)); //Expression.Constant(0); // this will be the value
-    //    }
-    //    else if (workingExpression.Type == typeof(bool))
-    //    {
-    //        if (bool.TryParse((string?)compareValue, out bool value) == false)
-    //        {
-    //            value = false;
-    //        }
-
-    //        valueExpression = Expression.Constant(value);
-    //    }
-    //    else
-    //    {
-    //        valueExpression = Expression.Constant(compareValue); // this will be the value
-    //    }
-
-    //    return valueExpression;
-    //}
-
-    /// <summary>
-    /// Builds the comparison expression.
-    /// </summary>
-    /// <param name="comparisonOperation">The comparison operation.</param>
-    /// <param name="workingExpression">The working expression.</param>
-    /// <param name="valueExpression">The value expression.</param>
-    /// <returns>Expression.</returns>
-    /// <exception cref="Exception">Malformed comparison</exception>
-    /// <exception cref="ArgumentOutOfRangeException">comparisonOperation - null</exception>
-    //private static Expression BuildComparisonExpression(string comparisonOperation, Expression workingExpression,
-    //    Expression valueExpression)
-    //{
-    //    Expression returnValue;
-    //    Expression left;
-    //    MethodInfo method;
-    //    switch (comparisonOperation.Trim())
-    //    {
-    //        case "":
-    //            throw new Exception("Malformed comparison");
-    //        case EQUALS_COMPARISON:
-    //            returnValue = Expression.Equal(workingExpression, valueExpression);
-    //            break;
-    //        case NOT_EQUALS_COMPARISON:
-    //            returnValue = Expression.NotEqual(workingExpression, valueExpression);
-    //            break;
-    //        case STARTS_WITH_COMPARISON:
-    //            if (valueExpression.Type == typeof(string))
-    //            {
-    //                left = workingExpression;
-    //                method = typeof(string).GetMethods().First(m => m.Name == "StartsWith");
-    //                workingExpression = Expression.Call(left,
-    //                    method,
-    //                    valueExpression);
-    //                returnValue = workingExpression;
-    //            }
-    //            else
-    //            {
-    //                returnValue = Expression.Constant(true);
-    //            }
-
-    //            break;
-    //        case CONTAINS_COMPARISON:
-    //            if (valueExpression.Type == typeof(string))
-    //            {
-    //                left = workingExpression;
-    //                method = typeof(string).GetMethods().First(m => m.Name == "Contains");
-    //                workingExpression = Expression.Call(left,
-    //                    method,
-    //                    valueExpression);
-    //                returnValue = workingExpression;
-    //            }
-    //            else
-    //            {
-    //                returnValue = Expression.Constant(true);
-    //            }
-
-    //            break;
-    //        case NOT_CONTAINS_COMPARISON:
-    //            if (valueExpression.Type == typeof(string))
-    //            {
-    //                left = workingExpression;
-    //                method = typeof(string).GetMethods().First(m => m.Name == "Contains");
-    //                workingExpression = Expression.Call(left,
-    //                    method,
-    //                    valueExpression);
-    //                returnValue = Expression.Not(workingExpression);
-    //            }
-    //            else
-    //            {
-    //                returnValue = Expression.Constant(true);
-    //            }
-
-    //            break;
-    //        case ENDS_WITH_COMPARISON:
-    //            if (valueExpression.Type == typeof(string))
-    //            {
-    //                left = workingExpression;
-    //                method = typeof(string).GetMethods().First(m => m.Name == "EndsWith");
-    //                workingExpression = Expression.Call(left,
-    //                    method,
-    //                    valueExpression);
-    //                returnValue = workingExpression;
-    //            }
-    //            else
-    //            {
-    //                returnValue = Expression.Constant(true);
-    //            }
-
-    //            break;
-    //        default:
-    //            throw new ArgumentOutOfRangeException(nameof(comparisonOperation), comparisonOperation, null);
-    //    }
-
-    //    return returnValue;
-    //}
 
     private static Expression BuildValueExpression(object compareValue, ref Expression workingExpression)
     {
@@ -378,9 +221,20 @@ internal static class FilteringEngine
         }
         else if (IsDateTime(workingExpression.Type)) // DateTime and DateTime?
         {
-            if (compareValue is DateTime dateValue)
+            bool converted = false;
+            string[] splitValue = compareValue?.ToString()?.Split('/') ?? Array.Empty<string>();
+            DateTime convertedDateTime = default(DateTime);
+
+            if (splitValue is { Length: 3 })
             {
-                valueExpression = Expression.Constant(dateValue);
+                string valueToConvert = compareValue?.ToString() ?? string.Empty;
+                converted =DateTime.TryParse(valueToConvert, CultureInfo.InvariantCulture, out DateTime dateOnly);
+                convertedDateTime = dateOnly.Date;
+            }
+            
+            if (converted)
+            {
+                valueExpression = Expression.Constant(convertedDateTime);
             }
             else
             {
@@ -436,6 +290,10 @@ internal static class FilteringEngine
         MethodInfo method;
         bool isDate = IsDateTime(workingExpression.Type);
 
+        Expression left;
+        Expression right;
+        bool leftNullable;
+        bool rightNullable;
         switch (comparisonOperation.Trim())
         {
             case "":
@@ -451,7 +309,90 @@ internal static class FilteringEngine
                 NormalizeForEquality(ref workingExpression, ref valueExpression);
                 returnValue = Expression.Equal(workingExpression, valueExpression);
                 break;
+            case DATE_IS:
+                left = workingExpression;
+                right = valueExpression;
 
+                leftNullable = Nullable.GetUnderlyingType(left.Type) != null;
+                rightNullable = Nullable.GetUnderlyingType(right.Type) != null;
+
+                if (leftNullable) left = Expression.Property(left, "Value");
+                if (rightNullable) right = Expression.Property(right, "Value");
+
+                left = Expression.Property(left, nameof(DateTime.Date));
+                right = Expression.Property(right, nameof(DateTime.Date));
+
+                returnValue = Expression.Equal(left, right);
+
+                if (leftNullable)
+                {
+                    MemberExpression hasValue = Expression.Property(workingExpression, "HasValue");
+                    returnValue = Expression.AndAlso(hasValue, returnValue);
+                }
+                break;
+            case DATE_IS_NOT:
+                left = workingExpression;
+                right = valueExpression;
+
+                leftNullable = Nullable.GetUnderlyingType(left.Type) != null;
+                rightNullable = Nullable.GetUnderlyingType(right.Type) != null;
+
+                if (leftNullable) left = Expression.Property(left, "Value");
+                if (rightNullable) right = Expression.Property(right, "Value");
+
+                left = Expression.Property(left, nameof(DateTime.Date));
+                right = Expression.Property(right, nameof(DateTime.Date));
+
+                returnValue = Expression.NotEqual(left, right);
+
+                if (leftNullable)
+                {
+                    MemberExpression hasValue = Expression.Property(workingExpression, "HasValue");
+                    returnValue = Expression.AndAlso(hasValue, returnValue);
+                }
+                break;
+            case DATE_BEFORE:
+                left = workingExpression;
+                right = valueExpression;
+
+                leftNullable = Nullable.GetUnderlyingType(left.Type) != null;
+                rightNullable = Nullable.GetUnderlyingType(right.Type) != null;
+
+                if (leftNullable) left = Expression.Property(left, "Value");
+                if (rightNullable) right = Expression.Property(right, "Value");
+
+                left = Expression.Property(left, nameof(DateTime.Date));
+                right = Expression.Property(right, nameof(DateTime.Date));
+
+                returnValue = Expression.LessThan(left, right);
+
+                if (leftNullable)
+                {
+                    MemberExpression hasValue = Expression.Property(workingExpression, "HasValue");
+                    returnValue = Expression.AndAlso(hasValue, returnValue);
+                }
+                break;
+            case DATE_AFTER:
+                left = workingExpression;
+                right = valueExpression;
+
+                leftNullable = Nullable.GetUnderlyingType(left.Type) != null;
+                rightNullable = Nullable.GetUnderlyingType(right.Type) != null;
+
+                if (leftNullable) left = Expression.Property(left, "Value");
+                if (rightNullable) right = Expression.Property(right, "Value");
+
+                left = Expression.Property(left, nameof(DateTime.Date));
+                right = Expression.Property(right, nameof(DateTime.Date));
+
+                returnValue = Expression.GreaterThan(left, right);
+
+                if (leftNullable)
+                {
+                    MemberExpression hasValue = Expression.Property(workingExpression, "HasValue");
+                    returnValue = Expression.AndAlso(hasValue, returnValue);
+                }
+                break;
             case NOT_EQUALS_COMPARISON:
                 if (isDate && valueExpression is ConstantExpression { Value: PartialDate pdNe })
                 {

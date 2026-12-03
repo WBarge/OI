@@ -26,6 +26,11 @@ export class App {
     const items: MenuItem[] = [
       {label:'Home', routerLink:'/'},
       {label:'Customers', routerLink:'/customers'},
+      {label:'Reporting',
+        items: [
+          {label:'Report Results', routerLink:'/reportResults'}
+        ]
+      },
       {label:'About',routerLink:'/about'},
     ];
     if (this.auth.roles().includes('Admin')) {

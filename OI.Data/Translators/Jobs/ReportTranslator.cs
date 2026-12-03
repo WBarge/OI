@@ -10,12 +10,14 @@ internal static class ReportTranslator
 {
     internal static IReportSearch ToSearch (this JobResult jobResult)
     {
-        return new ReportSearch
+        ReportSearch returnValue  = new ReportSearch
         {
             Id = jobResult.Id,
             Name = jobResult.Name,
             CreatedBy = jobResult.CreatedBy,
-            Created = jobResult.Created
+            Created = jobResult.Created,
+            IsReport = jobResult.IsReport,
         };
+        return returnValue;
     }
 }

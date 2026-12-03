@@ -117,8 +117,10 @@ internal class JobResultRepo(OiReportingDbContext reportingDbContext): BaseEfRep
         pageNumber = Math.Max(pageNumber, 1);
         pageSize = Math.Max(pageSize, 1);
         int skip = (int)Math.Min((long)pageSize * (pageNumber - 1), int.MaxValue);
-        IQueryable<JobResult> filtered = await DbContext.ReportResults.BuildFilterQueryAsync(filters!, cancellationToken);
-        filtered = filtered.Where(r=>r.IsReport);
+        IQueryable<JobResult> filtered = await DbContext.ReportResults
+            .Include(j=>j.Result)
+            .BuildFilterQueryAsync(filters!, cancellationToken);
+        filtered = filtered.Where(r=>r.IsReport && r.ResultId != null);//only return reports that have a result file aka the report is not in the process of being generated.
         List<IReportSearch> results = await filtered
             .OrderByDescending(r => r.Created)
             .ThenBy(r => r.CreatedBy)

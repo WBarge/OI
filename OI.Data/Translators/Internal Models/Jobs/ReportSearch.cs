@@ -8,4 +8,5 @@ public class ReportSearch : IReportSearch
     public string Name { get; set; }
     public string CreatedBy { get; set; }
     public DateTime Created { get; set; }
+    public bool IsReport { get; set; }
 }

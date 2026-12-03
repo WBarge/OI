@@ -1,0 +1,41 @@
+<p-table id="reportTable" #orderTable
+[value]="reports"
+[paginator]="true"
+[alwaysShowPaginator]="true"
+[totalRecords]="totalItems"
+[lazy]="true"
+(onLazyLoad)="loadReportsLazy($event)"
+(onPage)="pageChange($event)"
+[rowsPerPageOptions]="[10, 25, 50]"
+[rows]="pageSize"
+[showCurrentPageReport]="true"
+currentPageReportTemplate="{first}-{last} of {totalRecords}"
+>
+  <ng-template #header>
+    <tr>
+      <th>Name
+        <p-column-filter type="text" field="name" display="menu" />
+      </th>
+      <th>User Created
+        <p-column-filter type="text" field="createdBy" display="menu" />
+      </th>
+      <th>Generated
+        <p-column-filter type="date" field="created" display="menu" />
+      </th>
+      <th>Download</th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-report>
+    <tr>
+      <td>{{report.name}}</td>
+      <td>{{report.createdBy}}</td>
+      <td>{{report.created | date:'MM/dd/yyyy'}}</td>
+      <td>
+        <div class="rightAlign">
+          <button type="button" pButton (click)="downloadReport(report)" iconOnly="true" ><svg data-p-icon="download"></svg></button>
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+<button type="button" pButton (click)="done($event)" label="Done">Done</button>

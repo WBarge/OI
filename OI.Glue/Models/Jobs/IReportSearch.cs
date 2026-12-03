@@ -6,4 +6,5 @@ public interface IReportSearch
     string Name { get; set; }
     string CreatedBy { get; set; }
     DateTime Created { get; set; }
+    bool IsReport { get; set; }
 }

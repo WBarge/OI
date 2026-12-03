@@ -23,7 +23,7 @@
 11.14.25 - Tech Debt - The ablity to cancel an order and get a list of canceled orders was added to the service.  We need to add the ablity to UN-CANCEL an order
            This will just be setting the canceldate and  cancelBy fields to null but we may want historical tracking in place so we can audit if needed. Maybe a temporal table??
 
-12.1.26 - Order flow:
+12.01.26 - Order flow:
 		   The order flow is as follows:
 		   1. The order is started in the system. order status is Quoted
 		   2. An estimate is generated. order status is updated to Estimated
@@ -31,5 +31,20 @@
 		   4. The order is Completed. order status is Completed.
 		   5. An invoice is generated.  order status is Invoiced.
 		   6. The order is canceled at any time in the above flow .  order status is Canceled.
+
+12.02.26 - Date Filtering usage -  there are to types of date filters on the UI.  The first one can be seen on the order selection page (/order selection) that is used to search for 
+		   orders.  The first filter is on the Order Date and allows the user to enter a string:
+		   2006	Year	Any date in 2006
+		   2006/, /2006, //2006	Year	Any date in 2006
+		   11/2006, 11-2006, 11 2006, 11//2006	Month + year	Any day in November 2006
+		   2006/11, 2006-11	Year + month	Any day in November 2006
+		   11/15, 11-15, 11.15, 11 15, 11/15/	Month + day	November 15 of any year
+		   11, 11/	Month only	Any day in November, any year
+		   15, /15	Day only	The 15th of any month and year
+		   /15/2006, 15/2006*	Day + year	The 15th of any month in 2006
+		   any two digit number will be seen as a month unless it is greater than 12
+		   The other filter is on the report results page   (/reportResults) that is used to see and download the reports that have been generted. This filter has a calendar that
+		   the user uses to pick a date.  Create multiple rules for a range.
+			
 
 		   
