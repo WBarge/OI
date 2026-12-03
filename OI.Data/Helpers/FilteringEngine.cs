@@ -30,7 +30,6 @@ internal static class FilteringEngine
     public const string NOT_CONTAINS_COMPARISON = "notContains";
     public const string ENDS_WITH_COMPARISON = "endsWith";
 
-
     /// <summary>
     /// Builds the filter query asynchronous.
     /// </summary>
@@ -208,7 +207,6 @@ internal static class FilteringEngine
         Expression returnValue = BuildComparisonExpression(comparisonOperation, workingExpression, valueExpression);
         return returnValue;
     }
-
 
     private static Expression BuildValueExpression(object compareValue, ref Expression workingExpression)
     {
@@ -500,7 +498,7 @@ internal static class FilteringEngine
     //11/15, 11-15, 11.15, 11 15, 11/15/	Month + day	November 15 of any year
     //11, 11/	Month only	Any day in November, any year
     //15, /15	Day only	The 15th of any month and year
-    ///15/2006, 15/2006*	Day + year	The 15th of any month in 2006
+    // /15/2006, 15/2006*	Day + year	The 15th of any month in 2006
     //2006//15	Year + day	The 15th of any month in 2006
     //
     //*Careful: 15/2006 is read as month 15 + year 2006 and throws. Use /15/2006 for day + year.
@@ -616,7 +614,6 @@ internal static class FilteringEngine
         return true;
     }
 
-// Used by BuildComparisonExpression (not by BuildValueExpression)
     private static Expression BuildPartialDateMatch(Expression left, PartialDate p)
     {
         if (p.Year is int y && p.Day is null)
@@ -643,7 +640,6 @@ internal static class FilteringEngine
 
     private static bool IsDateTime(Type t) => (Nullable.GetUnderlyingType(t) ?? t) == typeof(DateTime);
 
-    // Lifts nullable mismatches and parses string constants into DateTime for equals/notEquals
     private static void NormalizeForEquality(ref Expression left, ref Expression right)
     {
         if (left.Type == right.Type) return;
@@ -672,7 +668,6 @@ internal static class FilteringEngine
         }
     }
 
-    // Whole-unit range: left >= start AND left < end
     private static Expression BuildDateRange(Expression left, DateTime start, DateTime end) =>
         Expression.AndAlso(
             Expression.GreaterThanOrEqual(left, Expression.Constant(start, left.Type)),

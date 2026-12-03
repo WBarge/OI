@@ -45,6 +45,10 @@
 		   any two digit number will be seen as a month unless it is greater than 12
 		   The other filter is on the report results page   (/reportResults) that is used to see and download the reports that have been generted. This filter has a calendar that
 		   the user uses to pick a date.  Create multiple rules for a range.
-			
+
+12.02.26 - Tech Debt - there are two copies of class FilteringEngine one in each of the data projects. The one in the OI.Data.Helpers namespace has more functionality and should be
+		   the used going forward.  The debt here is to more a common project (maybe OI.Common or not).  As part of the refactor need to look at the IFilterMetaData and the constants 
+		   defined in the engine class along with FilterMetaData object.  The engine is dependent on the interface but mulitple applications use it so moving the object and removing 
+		   the interface may be an option.
 
 		   
