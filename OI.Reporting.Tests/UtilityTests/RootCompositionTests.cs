@@ -25,6 +25,7 @@ public class RootCompositionTests
             ["ConnectionString"] = FAKE_CONNECTION_STRING,
             ["Auth:Authority"] = "https://auth.test",
             ["Hub:BaseUrl"] = "https://hub.test",
+            ["ProductManager:BaseUrl"] = "https://hub.test",
         }).Build();
         ServiceCollection services = new();
         services.ConfigureDi(configuration);

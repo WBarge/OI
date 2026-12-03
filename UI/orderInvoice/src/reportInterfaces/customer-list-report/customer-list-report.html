@@ -1,0 +1,9 @@
+<p-fieldset legend="Customer List" class="reportInterface">
+  <div class="reportInterfaceButtons">
+    <button type="button" pButton label="Create" (click)="generateReport($event)">Create Report</button>
+    @if (canDownloadReport) {
+      <button type="button" pButton label="Download" (click)="downloadReport()">Download Report</button>
+    }
+
+  </div>
+</p-fieldset>

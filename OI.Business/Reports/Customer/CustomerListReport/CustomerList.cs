@@ -24,9 +24,12 @@ internal class CustomerList(ILogger<CustomerList> logger, Guid reportId, ICompan
 
     private readonly ICustomerManager _customerManager = customerManager ?? throw new ArgumentNullException(nameof(customerManager));
     public override string ReportName { get => "Customer List"; }
-
+    
+    //the report data model
     private ICompanyProfile? _companyProfile;
     private IEnumerable<ICustomer> _customers;
+
+    //populate the data model
     protected override async Task BuildDataModelAsync()
     {
         try
@@ -44,6 +47,7 @@ internal class CustomerList(ILogger<CustomerList> logger, Guid reportId, ICompan
         }
     }
 
+    //generate the report using the data model
     protected override Task<IDocument> BuildReportDocumentAsync()
     {
         try
@@ -86,18 +90,18 @@ internal class CustomerList(ILogger<CustomerList> logger, Guid reportId, ICompan
                                 });
                                 foreach (ICustomer item in _customers)
                                 {
-                                    table.Cell().Text(item.FirstName).FontSize(10);
-                                    table.Cell().Text(item.LastName).FontSize(10);
-                                    table.Cell().Container().AddAddress(item.DefaultBillingAddress1!,
+                                    table.Cell().PaddingVertical(5).Text(item.FirstName).FontSize(10);
+                                    table.Cell().PaddingVertical(5).Text(item.LastName).FontSize(10);
+                                    table.Cell().PaddingVertical(5).Container().AddAddress(item.DefaultBillingAddress1!,
                                             item.DefaultBillingAddress2!,
                                             item.DefaultBillingCity!,item.DefaultBillingStateCode!,
                                             item.DefaultBillingZipCode!,10);
-                                    table.Cell().Container().AddAddress(item.DefaultShippingAddress1!,
+                                    table.Cell().PaddingVertical(5).Container().AddAddress(item.DefaultShippingAddress1!,
                                         item.DefaultShippingAddress2!,
                                         item.DefaultShippingCity!,item.DefaultShippingStateCode!,
                                         item.DefaultShippingZipCode!,10);
-                                    table.Cell().Text(item.PhoneNumber).FontSize(10);
-                                    table.Cell().Text(item.Email).FontSize(10);//item.email when we have it
+                                    table.Cell().PaddingVertical(5).Text(item.PhoneNumber).FontSize(10);
+                                    table.Cell().PaddingVertical(5).Text(item.Email).FontSize(10);//item.email when we have it
                                 }
                             });
                         });

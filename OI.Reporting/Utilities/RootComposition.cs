@@ -29,8 +29,9 @@ public static class RootComposition
         // The middleware that fills it in is added in Program.cs with app.UseClientContext().
         services.AddClientContext();
 
-        
-        // The company details (name, address, logo...) the UI uploads when it starts; report generation reads them from here.
+        //sets up the product service so we can get data from the product manager api
+        services.AddProductManagerClient(configuration);
+
     }   
 
 }

@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <!-- App-level wiring for talking to the other OI applications. Like OI.Common:
        reference this from application projects only, never from Business/Data/Glue. -->

@@ -12,6 +12,8 @@ import { adminGuard, authGuard } from '../services/auth-guard';
 import { AuthCallback, SignedOut } from '@oi/ui-common';
 import { CanceledOrderSelection } from '../pages/canceled-order-selection/canceled-order-selection';
 import { ReportResults } from '../pages/report-results/report-results';
+import { CustomerListReport } from '../reportInterfaces/customer-list-report/customer-list-report';
+import { ProductListReport } from '../reportInterfaces/product-list-report/product-list-report';
 
 export const routes: Routes = [
   // OI.Auth sends the browser back to these two (the addresses registered for oi-ui in OI.Auth's "Clients" settings).
@@ -37,6 +39,8 @@ export const routes: Routes = [
       {path:'cancelOrderSelection',component: CanceledOrderSelection},
       {path:'customers',component: CustomerManager},
       {path:'reportResults',component: ReportResults},
+      {path:'customerListReport',component: CustomerListReport},
+      {path:'productListReport',component: ProductListReport},
       { path:'about',component: About},
       {
         // user, role and group management: administrators only (the server refuses everyone else as well)

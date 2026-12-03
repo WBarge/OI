@@ -16,7 +16,7 @@ namespace OI.Reporting.Controllers
         private readonly IClientContext _clientContext = clientContext ?? throw new ArgumentNullException(nameof(clientContext));
         
         [HttpPost]
-        public IActionResult CreateCustomerList([FromBody] Guid orderId, CancellationToken token)
+        public IActionResult CreateCustomerList(CancellationToken token)
         {
             _logger.LogInformation(" Queueing up the generating of an estimate ");
             string userName = _clientContext.DisplayName;

@@ -1,17 +1,18 @@
 ﻿using Microsoft.Extensions.Logging;
 using OI.Common.Extensions.Comparison;
 using OI.Glue.Models.Jobs;
+using OI.Glue.Models.Products;
 using OI.Glue.Services;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
 
 namespace OI.Business.Reports.Product.ProductListReport;
 
-public class ProductListReport(ILogger<ProductListReport> logger, Guid reportId, ICompanyProfileService companyProfileService, IProductService productService) : BaseReport(reportId, logger)
+internal class ProductList(ILogger<ProductList> logger, Guid reportId, ICompanyProfileService companyProfileService, IProductService productService) : BaseReport(reportId, logger)
 {
-    private readonly ILogger<ProductListReport> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    private readonly ILogger<ProductList> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     private readonly ICompanyProfileService _companyProfileService = companyProfileService ?? throw new ArgumentNullException(nameof(companyProfileService));
-
+    
     private readonly IProductService _productService = productService ?? throw new ArgumentNullException(nameof(productService));
     public override string ReportName { get=>"Product List"; }
 
@@ -25,7 +26,9 @@ public class ProductListReport(ILogger<ProductListReport> logger, Guid reportId,
             _logger.LogDebug("Building product list report data model.");
             _companyProfile = _companyProfileService.Current;
             _companyProfile.Required(nameof(_companyProfile));
-            
+
+            IReadOnlyList<ProductSummary> test = await _productService.GetProductsAsync(CancellationToken);
+
             //need the  product service implemented
             throw new NotImplementedException();
 

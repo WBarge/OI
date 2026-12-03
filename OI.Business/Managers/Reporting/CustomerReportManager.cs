@@ -26,7 +26,10 @@ internal class CustomerReportManager(ILogger<CustomerReportManager> logger, IRep
     /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task CreateCustomerList(Guid reportId, string userName, string userId, CancellationToken token = default)
     {
+        reportId.Required(nameof(reportId));
         userName.Required(nameof(userName));
+        userId.Required(nameof(userId));
+
 
         _logger.LogInformation(
             "Starting Customer List report generation , ReportId: {ReportId}, User: {UserName}", reportId, userName);

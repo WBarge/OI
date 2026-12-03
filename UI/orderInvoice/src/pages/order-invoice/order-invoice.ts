@@ -224,20 +224,6 @@ export class OrderInvoice implements OnInit {
     return status === 'ready';
   }
 
-  public get canDownloadInvoiceDocument():boolean{
-    const status = this.reportStatus.status(this.invoiceReportId);
-    if (this.invoiceReportId === null) {
-      return false;
-    }
-    if (status === 'pending' || status === 'failed') {
-      return false;
-    }
-    if (status === undefined && this.invoiceReportId !== null) {
-      return true;
-    }
-    return status === 'ready';
-  }
-
   public get IsCompleted():boolean{
     return this.orderCompletedDate !== null;
   }
@@ -261,7 +247,7 @@ export class OrderInvoice implements OnInit {
     if (status === 'pending' || status === 'failed') {
       return false;
     }
-    if (status === undefined && this.estimateReportId !== null) {
+    if (status === undefined && this.invoiceReportId !== null) {
       return true;
     }
     return status === 'ready';

@@ -61,6 +61,7 @@ namespace OI.Reporting
                 {
                     options.SwaggerEndpoint("/openapi/v1.json", "v1");
                 });
+                app.UseHangfireDashboard(@"/jobs");
                 //app.Lifetime.ApplicationStarted.Register(() =>
                 //{
                 //    //The project is configured to launch the Swagger UI in a browser when the application starts

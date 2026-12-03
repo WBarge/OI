@@ -89,6 +89,7 @@ OI.Auth serves the OpenID Connect endpoints (`/connect/authorize`, `/connect/tok
 | `Auth:Authority` | no | yes | Address of OI.Auth. Used to fetch the signing keys that validate tokens **and** to request this application's service token. | `https://localhost:7300` | Startup throws `Auth:Authority is not configured`. |
 | `Auth:Audience` | no | no | Default `oi`. Must equal `Jwt:Audience` in Auth. | `oi` | Every request is rejected (401). |
 | `Hub:BaseUrl` | no | yes | Address of OI.Hub, where notifications are published. | `https://localhost:7400` | Startup throws `Hub:BaseUrl is not configured`. |
+| `ProductManager:BaseUrl` | no | yes | Address of ProductManager, where product information is retrieved. | `https://localhost:7253` | Startup throws `ProductManager:BaseUrl is not configured`. |
 | `Integration:ClientId` | no | yes | This application's identity when it asks Auth for a service token. Must match a `ServiceClients:N:ClientId` in Auth. | `oi-reporting` | The endpoint that publishes returns 500. |
 | `Integration:ClientSecret` | **yes** | yes | The matching secret. | | **Misleading:** Auth rejects it, and the test endpoint answers 503 "hub could not be reached". Auth's log says "Service token rejected". |
 
@@ -446,6 +447,9 @@ Secret: `ConnectionString`. Per environment: `ConnectionString`, `Auth:Authority
   },
   "Hub": {
     "BaseUrl": "https://localhost:7400"
+  },
+  "ProductManager": {
+    "BaseUrl": "https://localhost:7253"
   },
   "Integration": {
     "ClientId": "oi-reporting",

@@ -28,6 +28,16 @@ export class App {
       {label:'Customers', routerLink:'/customers'},
       {label:'Reporting',
         items: [
+          {label:'Customer',
+            items: [
+              {label:'Customer List Report', routerLink:'/customerListReport'}
+            ]
+          },
+          {label:'Product',
+            items: [
+              {label:'Product List Report', routerLink:'/productListReport'}
+            ]
+          },
           {label:'Report Results', routerLink:'/reportResults'}
         ]
       },

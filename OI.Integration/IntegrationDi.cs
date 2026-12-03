@@ -2,7 +2,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using OI.Glue.Notifications;
+using OI.Glue.Services;
 using OI.Integration.Notifications;
+using OI.Integration.Products;
 
 namespace OI.Integration;
 
@@ -20,16 +22,48 @@ public static class IntegrationDi
     /// </summary>
     public static IServiceCollection AddNotificationPublisher(this IServiceCollection services, IConfiguration configuration)
     {
-        string authority = configuration["Auth:Authority"] ?? throw new InvalidOperationException("Auth:Authority is not configured.");
+        services.AddServiceTokens(configuration);
+
         string hub = configuration["Hub:BaseUrl"] ?? throw new InvalidOperationException("Hub:BaseUrl is not configured.");
+        services.AddHttpClient(HUB_CLIENT, c => c.BaseAddress = new Uri(hub.TrimEnd('/') + "/"));
+
+        services.AddSingleton<INotificationPublisher, HubNotificationPublisher>();
+        return services;
+    }
+
+    /// <summary>
+    /// Registers IProductService, which calls ProductManager.Service with this application's service token.
+    /// Needs the same Auth and Integration settings as <see cref="AddNotificationPublisher"/>, plus:
+    ///   ProductManager:BaseUrl    e.g. https://localhost:7253
+    /// </summary>
+    public static IServiceCollection AddProductManagerClient(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddServiceTokens(configuration);
+
+        string baseUrl = configuration["ProductManager:BaseUrl"] ?? throw new InvalidOperationException("ProductManager:BaseUrl is not configured.");
+
+        services.AddTransient<ServiceTokenHandler>();
+        services.AddHttpClient<IProductService, ProductManagerClient>(c => c.BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/"))
+            // Handlers run in the order they are added (first = outermost). When Polly is added later,
+            // add its handler BEFORE this one so each retry goes back through this handler and gets a fresh token.
+            .AddHttpMessageHandler<ServiceTokenHandler>();
+        return services;
+    }
+
+    /// <summary>
+    /// What every application that calls another OI application needs: the settings, a client for OI.Auth, and the
+    /// shared (singleton, so the token is cached for the whole application) provider of this application's service token.
+    /// Safe to call more than once; the later calls change nothing.
+    /// </summary>
+    private static IServiceCollection AddServiceTokens(this IServiceCollection services, IConfiguration configuration)
+    {
+        string authority = configuration["Auth:Authority"] ?? throw new InvalidOperationException("Auth:Authority is not configured.");
 
         services.Configure<IntegrationOptions>(configuration.GetSection("Integration"));
         services.AddHttpClient(AUTH_CLIENT, c => c.BaseAddress = new Uri(authority.TrimEnd('/') + "/"));
-        services.AddHttpClient(HUB_CLIENT, c => c.BaseAddress = new Uri(hub.TrimEnd('/') + "/"));
 
         services.TryAddSingleton(TimeProvider.System);
-        services.AddSingleton<ServiceTokenProvider>();
-        services.AddSingleton<INotificationPublisher, HubNotificationPublisher>();
+        services.TryAddSingleton<ServiceTokenProvider>();
         return services;
     }
 }
