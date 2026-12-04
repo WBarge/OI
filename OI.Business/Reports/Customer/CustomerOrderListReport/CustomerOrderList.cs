@@ -78,6 +78,7 @@ internal class CustomerOrderList(ILogger<CustomerOrderList> logger,Guid reportId
                                 {
                                     columns.RelativeColumn(3);//order number
                                     columns.RelativeColumn(3);//order date
+                                    columns.RelativeColumn(3);//Status
                                     columns.RelativeColumn(7);//name
                                     columns.RelativeColumn(7);//order total
                                 });
@@ -86,6 +87,7 @@ internal class CustomerOrderList(ILogger<CustomerOrderList> logger,Guid reportId
                                 {
                                     header.Cell().BorderBottom(1).Text("Order #").FontColor(Colors.Blue.Darken4).FontSize(12).AlignCenter();
                                     header.Cell().BorderBottom(1).Text("Order Date").FontColor(Colors.Blue.Darken4).FontSize(12);
+                                    header.Cell().BorderBottom(1).Text("Order Status").FontColor(Colors.Blue.Darken4).FontSize(12);
                                     header.Cell().BorderBottom(1).PaddingLeft(10).Text("Customer").FontColor(Colors.Blue.Darken4).FontSize(12);
                                     header.Cell().BorderBottom(1).PaddingRight(5).Text("Order Total").FontColor(Colors.Blue.Darken4).FontSize(12).AlignRight();
                                 });
@@ -99,6 +101,7 @@ internal class CustomerOrderList(ILogger<CustomerOrderList> logger,Guid reportId
                                     {
                                         table.Cell().PaddingVertical(5).Text(item.OrderNumber.ToString()).FontSize(10).AlignCenter();
                                         table.Cell().PaddingVertical(5).Text(item.OrderDate.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture)).FontSize(10);
+                                        table.Cell().PaddingVertical(5).Text(item.Status.ToString()).FontSize(10);
                                         table.Cell().PaddingVertical(5).PaddingLeft(10).Text(item.CustomerName).FontSize(10);
                                         table.Cell().PaddingVertical(5).PaddingRight(5).Text(item.Total.ToCurrency()).FontSize(10).AlignRight();
                                     }

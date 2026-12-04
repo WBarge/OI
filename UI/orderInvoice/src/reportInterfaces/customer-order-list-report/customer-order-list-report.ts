@@ -1,30 +1,56 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
 import { CustomerOrinatedReportGenerationService } from '../../services/customer-orinated-report-generation-service';
 import { ReportDownloadService } from '../../services/report-download-service';
 import { ReportStatusService } from '../../services/report-status-service';
 import { NotificationService } from '../../utils/notification-service';
 
+import { CustomerSelection } from '../../components/customer-selection/customer-selection';
+
 import { FieldsetModule } from 'primeng/fieldset';
 import { ButtonModule } from 'primeng/button';
+import { DatePickerModule } from 'primeng/datepicker';
+import { SelectModule } from 'primeng/select';
+import { DialogModule } from 'primeng/dialog';
+
 import { OrderStatus } from '../../model/results/orderStatus';
 
 
 @Component({
-  imports: [FieldsetModule,ButtonModule],
+  imports: [CustomerSelection,
+    FormsModule,
+    FieldsetModule,
+    ButtonModule,
+    DatePickerModule,
+    SelectModule,
+    DialogModule],
   selector: 'app-customer-order-list-report',
   styleUrl: './customer-order-list-report.css',
   templateUrl: './customer-order-list-report.html',
 })
 export class CustomerOrderListReport {
-    private reportGenerationService = inject(CustomerOrinatedReportGenerationService);
+  private reportGenerationService = inject(CustomerOrinatedReportGenerationService);
   private reportDownloadService = inject(ReportDownloadService);
   private reportStatus = inject(ReportStatusService);
   private changeDetector = inject(ChangeDetectorRef);
   private notify=inject(NotificationService);
   private reportId:string|null = null;
 
+  dates: Date[] | undefined;
+  selectedOrderStatus: OrderStatus = OrderStatus.None;
+  selectedCustomerName: string = '';
+  selectedCustomerId: string|null = null;
+  orderStatuses: { label: string; value: OrderStatus }[] = Object.entries(OrderStatus)
+  .filter(([, value]) => typeof value === 'number')
+  .map(([label, value]) => ({ label, value: value as OrderStatus }));
+  showCustomerDialog: boolean = false;
+
   public generateReport(event:any) {
-    this.reportGenerationService.generateCustomerOrderListReport(null, null, null, OrderStatus.None).subscribe((reportId:string)=>{
+    const startDate: Date|null = this.dates ? this.dates[0] : null;
+    const endDate: Date|null = this.dates ? this.dates[1] : null;
+    const selectedCustomerId: string|null = this.selectedCustomerId;
+    this.reportGenerationService.generateCustomerOrderListReport(startDate, endDate, selectedCustomerId, this.selectedOrderStatus).subscribe((reportId:string)=>{
       if (typeof reportId !== 'string' || !reportId) {
         return;   // the request failed and the error handler has already told the user
       }
@@ -56,4 +82,13 @@ export class CustomerOrderListReport {
     });
   }
 
+  public selectCustomer(event:any){
+    this.showCustomerDialog = true;
+  }
+
+  public processSelectedCustomer(event:any){
+    this.selectedCustomerName = event.firstName + " " + event.lastName;
+    this.selectedCustomerId = event.idValue;
+    this.showCustomerDialog = false;
+  }
 }

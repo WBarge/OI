@@ -1,4 +1,4 @@
-import { Component,inject,signal ,output,OnInit} from '@angular/core';
+import { Component,inject,signal ,output,OnInit, input} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { ConfigService } from '../../services/config-service';
@@ -29,12 +29,6 @@ import { Configuration } from '../../model/configuration';
 import { Address } from '../../model/address';
 import { Customer } from '../../model/results/customer';
 
-
-
-//currently does not support update functionality
-//may want to add it here or in a seperate page that the menu shows
-
-
 @Component({
   selector: 'app-customer-selection',
   imports: [FormsModule,
@@ -64,7 +58,7 @@ export class CustomerSelection implements OnInit{
   public configuration = signal<Configuration | null>(null);
   public showNewCustomerDialog:boolean = false;
 
-
+  hideNewCustomerButton = input<boolean>(false);
   selectedCustomer = output<CustomerSearch>();
 
   customers= signal<CustomerSearch[]>([]);
@@ -98,8 +92,10 @@ export class CustomerSelection implements OnInit{
       });
   }
 
-  refresh(){
-    this.notify.info('System Message','Loading Customers');
+  refresh(showLoadingNotification:boolean = true){
+    if (showLoadingNotification) {
+      this.notify.info('System Message','Loading Customers');
+    }
     this.loadCustomers();
   }
 

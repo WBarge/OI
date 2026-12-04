@@ -34,7 +34,7 @@ currentPageReportTemplate="{first}-{last} of {totalRecords}"
   <ng-template #body let-order>
     <tr [pSelectableRow]="order">
       <td>{{order.orderNumber}}</td>
-      <td>{{formatOrderStatus(order.status)}}</td>
+      <td>{{order.status}}</td>
       <td>{{order.customerName}}</td>
       <td>{{order.phoneNumber | phoneFormat}}</td>
       <td>{{order.orderDate | date:'MM/dd/yyyy'}}</td>

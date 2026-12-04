@@ -1,4 +1,6 @@
-<button type="button" pButton class="widthFull" (click)="newCustomerClicked()" >New Customer</button>
+@if (!hideNewCustomerButton()) {
+  <button type="button" pButton class="widthFull" (click)="newCustomerClicked()" >New Customer</button>
+}
 
 <p-table id="customerTable" #customerTable
 [value]="customers()"
