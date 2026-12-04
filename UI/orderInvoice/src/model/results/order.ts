@@ -34,7 +34,7 @@ export class Order {
   public estimateReportId:string|null = null;
   public orderReportId:string|null = null;
   public invoiceReportId:string|null = null;
-  public status:OrderStatus = OrderStatus.None;
+  public status:string = OrderStatus[OrderStatus.None];
   public notes:string|null = null;
 
 }

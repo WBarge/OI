@@ -101,7 +101,7 @@ export class OrderInvoice implements OnInit {
 
   public orderId:string|null = null;
   public orderNumber: string = "";
-  public orderStatus:OrderStatus = OrderStatus.None;
+  public orderStatus:string = OrderStatus[OrderStatus.None];
   public orderDate:Date = new Date();
   public orderCompletedDate:Date|null = null;
   public customerId:string = "";
@@ -484,7 +484,7 @@ export class OrderInvoice implements OnInit {
       this.estimateReportId = reportId;
       this.reportStatus.markPending(reportId);
       this.changeDetector.markForCheck();   // the id is a plain field, so tell the view it changed
-      this.orderStatus = OrderStatus.Estimated;
+      this.orderStatus = OrderStatus[OrderStatus.Estimated];
       const TOAST_LIFE_MS:number = 1000;
       this.notify.success("Estimate Creation","The estimate creation has been started successfully. You will be notified when the estimate is ready to download",TOAST_LIFE_MS);
       this.updateOrder(event);
@@ -503,7 +503,7 @@ export class OrderInvoice implements OnInit {
       this.orderReportId = reportId;
       this.reportStatus.markPending(reportId);
       this.changeDetector.markForCheck();   // the id is a plain field, so tell the view it changed
-      this.orderStatus = OrderStatus.Ordered;
+      this.orderStatus = OrderStatus[OrderStatus.Ordered];
       const TOAST_LIFE_MS:number = 2000;
       this.notify.success("Order Document Creation","The order document creation has been started successfully. You will be notified when the document is ready to download",TOAST_LIFE_MS);
       this.updateOrder(event);
@@ -526,7 +526,7 @@ export class OrderInvoice implements OnInit {
       this.invoiceReportId = reportId;
       this.reportStatus.markPending(reportId);
       this.changeDetector.markForCheck();   // the id is a plain field, so tell the view it changed
-      this.orderStatus = OrderStatus.Invoiced;
+      this.orderStatus = OrderStatus[OrderStatus.Invoiced];
       const TOAST_LIFE_MS:number = 2000;
       this.notify.success("Order Document Creation","The order document creation has been started successfully. You will be notified when the document is ready to download",TOAST_LIFE_MS);
       this.updateOrder(event);
