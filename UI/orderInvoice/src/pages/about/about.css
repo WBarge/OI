@@ -42,7 +42,10 @@
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
-
+.boldIt {
+  font-weight: bold;
+  color: Black;
+}
 .hero h1 {
   margin: 1.25rem 0 1rem;
   font-size: clamp(2rem, 5vw, 3.25rem);
