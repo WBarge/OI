@@ -1,4 +1,4 @@
-namespace OI.Reporting.Models;
+namespace OI.Reporting.Models.Requests;
 
 /// <summary>
 /// The multipart/form-data body the UI sends. Every text field is nullable on purpose: with nullable reference types on,

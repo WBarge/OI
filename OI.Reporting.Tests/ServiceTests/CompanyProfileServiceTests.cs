@@ -3,7 +3,7 @@ using Moq;
 using OI.Business.Service;
 using OI.Glue.Models.Jobs;
 using OI.Glue.Repos;
-using OI.Reporting.Models;
+using OI.Reporting.Models.DTOs;
 
 namespace OI.Reporting.Tests.ServiceTests;
 

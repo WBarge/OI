@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{reportingUrl}}/api/CustomerOrderList"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "startDate": "2026-01-01T00:00:00Z",
+      "endDate": "2026-12-31T23:59:59Z",
+      "customerId": null,
+      "orderStatus": "Quoted"
+    }
+order: 3000

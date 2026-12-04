@@ -9,6 +9,7 @@ using Moq;
 using OI.Glue.Services;
 using OI.Reporting.Controllers;
 using OI.Reporting.Models;
+using OI.Reporting.Models.DTOs;
 
 namespace OI.Reporting.Tests.ControllerTests;
 

@@ -1,5 +1,8 @@
-﻿namespace OI.Glue.Models.Orders;
+﻿using System.Text.Json.Serialization;
 
+namespace OI.Glue.Models.Orders;
+
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum OrderStatus
 {
     None = 0,

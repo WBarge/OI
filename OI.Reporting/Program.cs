@@ -1,10 +1,11 @@
 
-using System.Threading.RateLimiting;
 using Hangfire;
-using OI.Integration.Middleware;
 using OI.Data.DBSchemaHelper;
-using OI.Reporting.Utilities;
+using OI.Integration.Middleware;
 using OI.Integration.Security;
+using OI.Reporting.Utilities;
+using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 
 namespace OI.Reporting
 {
@@ -20,6 +21,7 @@ namespace OI.Reporting
             // Add services to the container.
 
             builder.Services.AddControllers();
+                
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 

@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 
-namespace OI.Reporting.Models;
+namespace OI.Reporting.Models.Requests;
 
 /// <summary>
 /// The body of a paged list request: which page to return, how big a page is, and optional filters.

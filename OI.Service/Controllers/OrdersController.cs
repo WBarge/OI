@@ -39,7 +39,7 @@ namespace OI.Service.Controllers
             {
                 _logger.LogInformation("POST api/orders called");
                 request ??= new ListRequest();
-                Dictionary<string, IFilterMetaData[]>? filters = FilterTransformers.TransformFilters(request);
+                Dictionary<string, IFilterMetaData[]> filters = FilterTransformers.TransformFilters(request);
                 PagedResult<IOrderSearch> result =
                     await _orderManager.GetOrdersPagedAsync(filters, request.Page, request.PageSize, cancellationToken);
                 return Ok(new { data = result.Data, totalRecordSize = result.TotalRecordSize });

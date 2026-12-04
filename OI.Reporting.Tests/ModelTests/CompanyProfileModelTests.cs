@@ -1,7 +1,8 @@
 using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using OI.Glue.Models.Jobs;
-using OI.Reporting.Models;
+using OI.Reporting.Models.DTOs;
+using OI.Reporting.Models.Requests;
 
 namespace OI.Reporting.Tests.ModelTests;
 

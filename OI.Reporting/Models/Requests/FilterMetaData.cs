@@ -1,7 +1,7 @@
 using Newtonsoft.Json;
 using OI.Glue.Models.Common;
 
-namespace OI.Reporting.Models;
+namespace OI.Reporting.Models.Requests;
 
 /// <summary>
 /// A single filter condition sent by the client (search value, how to match it, and how to combine it with the previous condition).

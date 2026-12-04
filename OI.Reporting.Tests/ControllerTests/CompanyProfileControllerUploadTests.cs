@@ -6,7 +6,7 @@ using Moq;
 using OI.Glue.Models.Jobs;
 using OI.Glue.Services;
 using OI.Reporting.Controllers;
-using OI.Reporting.Models;
+using OI.Reporting.Models.Requests;
 
 namespace OI.Reporting.Tests.ControllerTests;
 

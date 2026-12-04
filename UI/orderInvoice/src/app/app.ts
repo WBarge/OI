@@ -30,12 +30,17 @@ export class App {
         items: [
           {label:'Customer',
             items: [
-              {label:'Customer List Report', routerLink:'/customerListReport'}
+              {label:'Customer List', routerLink:'/customerListReport'}
+            ]
+          },
+          {label:'Order',
+            items: [
+              {label:'Orders by Customer List', routerLink:'/customerOrderListReport'}
             ]
           },
           {label:'Product',
             items: [
-              {label:'Product List Report', routerLink:'/productListReport'}
+              {label:'Product List', routerLink:'/productListReport'}
             ]
           },
           {label:'Report Results', routerLink:'/reportResults'}

@@ -1,8 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
 using OI.Business.Reports.Customer.CustomerListReport;
+using OI.Business.Reports.Customer.CustomerOrderListReport;
 using OI.Business.Service;
 using OI.Common.Extensions.Comparison;
 using OI.Glue.Managers.Reporting;
+using OI.Glue.Models.Orders;
 
 namespace OI.Business.Managers.Reporting;
 
@@ -16,14 +18,7 @@ internal class CustomerReportManager(ILogger<CustomerReportManager> logger, IRep
     private readonly ILogger<CustomerReportManager> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     private readonly IReportOrchestrator _orchestrator = orchestrator ?? throw new ArgumentNullException(nameof(orchestrator));
 
-    /// <summary>
-    /// Creates and saves a Customer List report.
-    /// </summary>
-    /// <param name="reportId">The identifier of the report to create.</param>
-    /// <param name="userName">The name of the user requesting the report.</param>
-    /// <param name="userId">The identifier of the user requesting the report.</param>
-    /// <param name="token">A cancellation token that can be used to cancel the operation.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
+    /// <inheritdoc cref="ICustomerReportManager.CreateCustomerList"/>
     public async Task CreateCustomerList(Guid reportId, string userName, string userId, CancellationToken token = default)
     {
         reportId.Required(nameof(reportId));
@@ -40,5 +35,33 @@ internal class CustomerReportManager(ILogger<CustomerReportManager> logger, IRep
 
     }
 
+    /// <inheritdoc cref="ICustomerReportManager.CreateCustomerOrderList"/>
+    public async Task CreateCustomerOrderList(Guid reportId, 
+                                              string userName, 
+                                              string userId,
+                                              DateTime? startDate,
+                                              DateTime? endDate,
+                                              Guid? customerId,
+                                              OrderStatus orderStatus = OrderStatus.None,
+                                              CancellationToken token = default)
+    {
+        reportId.Required(nameof(reportId));
+        userName.Required(nameof(userName));
+        userId.Required(nameof(userId));
+
+
+        _logger.LogInformation("Starting Customer Order List report generation , ReportId: {ReportId}, User: {UserName}", reportId, userName);
+        (string Name, object? Value)[] reportParameters =
+        [
+            ("StartDate", startDate),
+            ("EndDate", endDate),
+            ("CustomerId", customerId),
+            ("OrderStatus", orderStatus)
+        ];
+        await _orchestrator.CreateAndSaveReport<CustomerOrderList>(reportId, $"Orders by Customer List", userName, userId, token, reportParameters);
+
+        _logger.LogInformation("Successfully generated and saved Customer Order List report for ReportId: {ReportId}", reportId);
+
+    }
     
 }

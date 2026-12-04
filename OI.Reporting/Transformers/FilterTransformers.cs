@@ -1,5 +1,5 @@
 using OI.Glue.Models.Common;
-using OI.Reporting.Models;
+using OI.Reporting.Models.Requests;
 
 namespace OI.Reporting.Transformers;
 

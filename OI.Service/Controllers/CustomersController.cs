@@ -31,7 +31,7 @@ public class CustomersController(ICustomerManager customerManager, ILogger<Custo
         _logger.LogInformation("POST api/customers called");
         request ??= new ListRequest();
 
-        Dictionary<string, IFilterMetaData[]>? filters = FilterTransformers.TransformFilters(request);
+        Dictionary<string, IFilterMetaData[]> filters = FilterTransformers.TransformFilters(request);
         PagedResult<ICustomerSearch> result = await _customerManager.GetCustomersPagedAsync(filters, request.Page, request.PageSize, cancellationToken);
 
         return Ok(new { data = result.Data, totalRecordSize = result.TotalRecordSize });

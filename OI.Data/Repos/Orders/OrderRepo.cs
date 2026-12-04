@@ -1,24 +1,22 @@
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using OI.Common.Exceptions;
 using OI.Common.Extensions.Comparison;
 using OI.Data.Contexts;
 using OI.Data.Helpers;
 using OI.Data.Model.Orders;
+using OI.Data.Translators.Internal_Models.Order;
 using OI.Data.Translators.Order;
 using OI.Glue.Models.Common;
 using OI.Glue.Models.Orders;
 using OI.Glue.Repos;
+using Order = OI.Data.Model.Orders.Order;
 
 namespace OI.Data.Repos.Orders;
 
 internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiServiceDbContext,Order>(serviceDbContext), IOrderRepo
 {
-    /// <summary>
-    /// gets an order from the persistence store
-    /// </summary>
-    /// <param name="orderId"></param>
-    /// <param name="token"></param>
-    /// <returns></returns>
+    /// <inheritdoc cref="IOrderRepo.GetOrderAsync"/>
     public async Task<IOrder?> GetOrderAsync(Guid orderId, CancellationToken token = default)
     {
         Order? result = await DbContext.Orders
@@ -30,11 +28,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         return result.Translate();
     }
 
-    /// <summary>
-    /// gets the next available order number
-    /// </summary>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
+    /// <inheritdoc cref="IOrderRepo.GetNextOrderNumberAsync"/>
     public async Task<int> GetNextOrderNumberAsync(CancellationToken cancellationToken = default)
     {
         OrderCounter counter = await DbContext.OrderCounters.FirstAsync(cancellationToken);
@@ -46,6 +40,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         return orderNumber;
     }
 
+    /// <inheritdoc cref="IOrderRepo.CreateOrderAsync"/>
     public async Task<IOrder> CreateOrderAsync(ICreateOrder request, int orderNumber, bool isPending, string userCreating, CancellationToken cancellationToken = default)
     {
         Order order = new()
@@ -82,7 +77,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         {
             foreach (ICreateOrderItem createOrderItemRequest in request.OrderItems)
             {
-                OrderItem newItem = CreateOrderItem(createOrderItemRequest, order.Id);
+                Model.Orders.OrderItem newItem = CreateOrderItem(createOrderItemRequest, order.Id);
                 order.OrderItems.Add(newItem);
             }
         }
@@ -99,14 +94,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         return order.Translate()!;
     }
 
-    /// <summary>
-    /// gets a limited order view based on the criteria passed in
-    /// </summary>
-    /// <param name="filterCriteria"></param>
-    /// <param name="pageNumber"></param>
-    /// <param name="pageSize"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
+    /// <inheritdoc cref="IOrderRepo.FindPagedOrderRecordsAsync"/>
     public async Task<IEnumerable<IOrderSearch>> FindPagedOrderRecordsAsync(Dictionary<string, IFilterMetaData[]>? filterCriteria = null, int pageNumber = 1, int pageSize = 10, CancellationToken cancellationToken = default)
     {
         pageNumber = Math.Max(pageNumber, 1);
@@ -173,12 +161,8 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         }
 
     }
-    /// <summary>
-    /// gets the number of records in the system that meet the criteria passed in
-    /// </summary>
-    /// <param name="filterCriteria"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
+
+    /// <inheritdoc cref="IOrderRepo.GetOrdersCountAsync"/>
     public async Task<long> GetOrdersCountAsync(Dictionary<string, IFilterMetaData[]>? filterCriteria = null,CancellationToken cancellationToken = default)
     {
         IQueryable<Order> filtered = await DbContext.Orders.BuildFilterQueryAsync(filterCriteria!, cancellationToken);
@@ -186,14 +170,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         return await filtered.LongCountAsync(cancellationToken);
     }
 
-    /// <summary>
-    /// updates the order
-    /// </summary>
-    /// <param name="request"></param>
-    /// <param name="userUpdating"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    /// <exception cref="RequiredObjectException"></exception>
+    /// <inheritdoc cref="IOrderRepo.UpdateOrder"/>
     public async Task UpdateOrder(IUpdateOrder request, string userUpdating, CancellationToken cancellationToken = default)
     {
         Order? order = await DbContext.Orders
@@ -240,8 +217,8 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             order.OrderItems ??= [];
             foreach (ICreateOrderItem createOrderItemRequest in request.OrderItems)
             {
-                OrderItem convertedItem = CreateOrderItem(createOrderItemRequest, order.Id);
-                OrderItem? foundItem = order.OrderItems!.FirstOrDefault(o =>o.Id == createOrderItemRequest.Id);
+                Model.Orders.OrderItem convertedItem = CreateOrderItem(createOrderItemRequest, order.Id);
+                Model.Orders.OrderItem? foundItem = order.OrderItems!.FirstOrDefault(o =>o.Id == createOrderItemRequest.Id);
                 if (foundItem != null)
                 {
                     foundItem.Quantity = convertedItem.Quantity;
@@ -268,7 +245,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
                 return;
             }
 
-            foreach (OrderItem orderOrderItem in order.OrderItems!)
+            foreach (Model.Orders.OrderItem orderOrderItem in order.OrderItems!)
             {
                 bool missing = request.OrderItems!.FirstOrDefault(o => o.ProductId == orderOrderItem.ProductId) == null;
                 if (missing)
@@ -281,15 +258,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         }
     }
 
-    /// <summary>
-    /// This sets the order into a canceled state.
-    /// It is basically a soft delete
-    /// </summary>
-    /// <param name="id"></param>
-    /// <param name="clientContextDisplayName"></param>
-    /// <param name="token"></param>
-    /// <returns></returns>
-    /// <exception cref="RequiredObjectException"></exception>
+    /// <inheritdoc cref="IOrderRepo.SetCancelationDataForOrderAsync"/>
     public async Task SetCancelationDataForOrderAsync(Guid id, string clientContextDisplayName, CancellationToken token)
     {
         Order? order = await DbContext.Orders
@@ -307,14 +276,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         await SaveAsync(token);
     }
 
-    /// <summary>
-    /// gets a limited order view based on the criteria passed in of canceled orders
-    /// </summary>
-    /// <param name="filterCriteria"></param>
-    /// <param name="pageNumber"></param>
-    /// <param name="pageSize"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
+    /// <inheritdoc cref="IOrderRepo.FindPagedCanceledOrderRecordsAsync"/>
     public async Task<IEnumerable<IOrderSearch>> FindPagedCanceledOrderRecordsAsync(Dictionary<string, IFilterMetaData[]>? filterCriteria = null, int pageNumber = 1, int pageSize = 10, CancellationToken cancellationToken = default)
     {
         pageNumber = Math.Max(pageNumber, 1);
@@ -338,12 +300,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
 
     }
 
-    /// <summary>
-    /// gets the number of records in the system that meet the criteria passed in of canceled orders
-    /// </summary>
-    /// <param name="filterCriteria"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
+    /// <inheritdoc cref="IOrderRepo.GetCanceledOrdersCountAsync"/>
     public async Task<long> GetCanceledOrdersCountAsync(Dictionary<string, IFilterMetaData[]>? filterCriteria = null,CancellationToken cancellationToken = default)
     {
         IQueryable<Order> filtered = await DbContext.Orders.BuildFilterQueryAsync(filterCriteria!, cancellationToken);
@@ -351,15 +308,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         return await filtered.LongCountAsync(cancellationToken);
     }
 
-    /// <summary>
-    /// Marks an order as completed.
-    /// </summary>
-    /// <param name="id">The unique identifier of the order.</param>
-    /// <param name="completedDate">The date and time the order was completed.</param>
-    /// <param name="completedByUserName">The name of the user who completed the order.</param>
-    /// <param name="token">The token used to observe cancellation requests.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
-    /// <exception cref="RequiredObjectException">The order identified by <paramref name="id"/> does not exist.</exception>
+    /// <inheritdoc cref="IOrderRepo.CompleteOrderAsync"/>
     public async Task CompleteOrderAsync(Guid id, DateTime completedDate, string completedByUserName, CancellationToken token = default)
     {
         Order? order = await DbContext.Orders
@@ -377,15 +326,87 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         await SaveAsync(token);
     }
 
+    /// <inheritdoc cref="IOrderRepo.GetAllOrdersInShortVersion"/>
+    public async Task<IEnumerable<IOrderSearch>> GetAllOrdersInShortVersion(OrderStatus status = OrderStatus.None,
+        Guid? customerId = null,
+        DateTime? start = null,
+        DateTime? end = null,
+        CancellationToken token = default)
+    {
+        IQueryable<Order> query = DbContext.Orders
+            .Where(HasStatus(status));
+
+        if (customerId.HasValue)
+        {
+            query = query.Where(o => o.CustomerId == customerId.Value);
+        }
+        if (start.HasValue)
+        {
+            DateTime startDay = start.Value.Date;               // midnight at the start of that day
+            query = query.Where(o => o.Created > startDay);
+        }
+
+        if (end.HasValue)
+        {
+            DateTime dayAfterEnd = end.Value.Date.AddDays(1);   // midnight at the start of the next day
+            query = query.Where(o => o.Created < dayAfterEnd);
+        }
+
+        List<IOrderSearch> orders = await query
+            .OrderBy(o => o.Customer!.FirstName)
+            .ThenBy(o => o.Customer!.LastName)
+            .ThenBy(o => o.OrderNumber)
+            .Select(o => new OrderSearch
+            {
+                Id = o.Id,
+                OrderNumber = o.OrderNumber,
+                CustomerName = (o.Customer != null ? o.Customer.FirstName + " " : string.Empty)
+                               + (o.Customer != null ? o.Customer.LastName : string.Empty),
+                PhoneNumber = o.Customer != null ? o.Customer.PhoneNumber : string.Empty,
+                OrderDate = o.OrderDate,
+                CompletedDate = o.CompletedDate,
+                Total = o.Total,
+                IsPending = o.IsPending,
+                Status =
+                    o.CanceledDate != null  ? OrderStatus.Canceled  :
+                    o.EstimateId == null    ? OrderStatus.Quoted    :
+                    o.OrderId == null       ? OrderStatus.Estimated :
+                    o.CompletedDate == null ? OrderStatus.Ordered   :
+                    o.InvoiceId == null     ? OrderStatus.Completed :
+                    OrderStatus.Invoiced
+            })
+            .Cast<IOrderSearch>()
+            .ToListAsync(token);
+        return orders;
+    }
+
     /// <summary>
-    /// creates an order
+    /// Creates an expression that selects orders matching the specified status or all if the status is <see cref="OrderStatus.None"/>.
+    /// </summary>
+    /// <param name="s">The order status to match.</param>
+    /// <returns>An expression that matches orders in the specified status.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The status is not a defined <see cref="T:OI.Data.OrderStatus"/>.</exception>
+    private static Expression<Func<Order, bool>> HasStatus(OrderStatus s) => s switch
+    {
+        OrderStatus.None      => o => true,   // no filtering: every record matches
+        OrderStatus.Canceled  => o => o.CanceledDate != null,
+        OrderStatus.Quoted    => o => o.CanceledDate == null && o.EstimateId == null,
+        OrderStatus.Estimated => o => o.CanceledDate == null && o.EstimateId != null && o.OrderId == null,
+        OrderStatus.Ordered   => o => o.CanceledDate == null && o.EstimateId != null && o.OrderId != null && o.CompletedDate == null,
+        OrderStatus.Completed => o => o.CanceledDate == null && o.EstimateId != null && o.OrderId != null && o.CompletedDate != null && o.InvoiceId == null,
+        OrderStatus.Invoiced  => o => o.CanceledDate == null && o.EstimateId != null && o.OrderId != null && o.CompletedDate != null && o.InvoiceId != null,
+        _ => throw new ArgumentOutOfRangeException(nameof(s), s, "Unknown order status.")
+    };
+
+    /// <summary>
+    /// creates an order item
     /// </summary>
     /// <param name="request"></param>
     /// <param name="orderId"></param>
     /// <returns></returns>
-    private static OrderItem CreateOrderItem(ICreateOrderItem request, Guid orderId)
+    private static Model.Orders.OrderItem CreateOrderItem(ICreateOrderItem request, Guid orderId)
     {
-        return new OrderItem()
+        return new Model.Orders.OrderItem()
         {
             Id = Guid.NewGuid(),
             ProductId = request.ProductId,
@@ -400,4 +421,5 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             Created = DateTime.UtcNow
         };
     }
+
 }

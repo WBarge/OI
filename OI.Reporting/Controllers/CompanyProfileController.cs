@@ -6,6 +6,8 @@ using Microsoft.Net.Http.Headers;
 using OI.Glue.Models.Jobs;
 using OI.Glue.Services;
 using OI.Reporting.Models;
+using OI.Reporting.Models.DTOs;
+using OI.Reporting.Models.Requests;
 using OI.Reporting.Services;
 
 namespace OI.Reporting.Controllers;

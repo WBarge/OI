@@ -2,7 +2,7 @@
 using OI.Glue.Managers.Reporting;
 using OI.Glue.Models.Common;
 using OI.Glue.Models.Jobs;
-using OI.Reporting.Models;
+using OI.Reporting.Models.Requests;
 using OI.Reporting.Transformers;
 
 namespace OI.Reporting.Controllers

@@ -1,6 +1,6 @@
 using OI.Glue.Models.Jobs;
 
-namespace OI.Reporting.Models;
+namespace OI.Reporting.Models.DTOs;
 
 /// <summary>
 /// The company details that reports print (letterhead, invoice header). The UI sends them once when it starts,

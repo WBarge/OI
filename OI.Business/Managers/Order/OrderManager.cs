@@ -21,13 +21,7 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
 
     internal const int DEFAULT_PAGE_SIZE = 100000;
 
-    /// <summary>
-    /// Creates an order in the system
-    /// </summary>
-    /// <param name="request">The order to create.  IF this is null then an empty order will be created and returned. An unknown customerId will be cleared</param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    /// <exception cref="RequestException"></exception>
+    /// <inheritdoc cref="IOrderManager.CreateOrderAsync"/>
     public async Task<IOrder> CreateOrderAsync(ICreateOrder? request, CancellationToken cancellationToken = default)
     {
         request ??= new DefaultCreateOrder();
@@ -81,14 +75,7 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
         return order;
     }
 
-    /// <summary>
-    /// get a limited view of orders in the system based on the criteria passed in
-    /// </summary>
-    /// <param name="filters"></param>
-    /// <param name="page"></param>
-    /// <param name="pageSize"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
+    /// <inheritdoc cref="IOrderManager.GetOrdersPagedAsync"/>
     public async Task<PagedResult<IOrderSearch>> GetOrdersPagedAsync(Dictionary<string, IFilterMetaData[]> filters, int? page, int? pageSize, CancellationToken cancellationToken)
     {
         int pageNumber = page is null or < 1 ? 1 : page.Value;
@@ -110,14 +97,7 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
 
     }
 
-    /// <summary>
-    /// get a limited view of orders in the system based on the criteria passed in of canceled orders
-    /// </summary>
-    /// <param name="filters"></param>
-    /// <param name="page"></param>
-    /// <param name="pageSize"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
+    /// <inheritdoc cref="IOrderManager.GetCanceledOrdersPagedAsync"/>
     public async Task<PagedResult<IOrderSearch>> GetCanceledOrdersPagedAsync(Dictionary<string, IFilterMetaData[]> filters, int? page, int? pageSize, CancellationToken cancellationToken)
     {
         int pageNumber = page is null or < 1 ? 1 : page.Value;
@@ -132,13 +112,7 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
 
     }
 
-    /// <summary>
-    /// Completes the order identified by the specified ID.
-    /// </summary>
-    /// <param name="id">The unique identifier of the order.</param>
-    /// <param name="token">A token that can cancel the operation.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
-    /// <exception cref="RequiredObjectException">Thrown when id is empty.</exception>
+    /// <inheritdoc cref="IOrderManager.CompleteOrderAsync"/>
     public async Task CompleteOrderAsync(Guid id, CancellationToken token = default)
     {
         if (id.IsEmpty())
@@ -148,13 +122,7 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
         await _orderRepo.CompleteOrderAsync(id,DateTime.UtcNow,_clientContext.DisplayName, token);
     }
 
-    /// <summary>
-    /// Updates the order in the system
-    /// </summary>
-    /// <param name="request"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    /// <exception cref="RequiredObjectException"></exception>
+    /// <inheritdoc cref="IOrderManager.UpdateOrderAsync"/>
     public async Task UpdateOrderAsync(IUpdateOrder request, CancellationToken cancellationToken)
     {
         if (request.IsEmpty() || request.Id.IsEmpty())
@@ -183,28 +151,22 @@ internal class OrderManager(IOrderRepo orderRepo, ICustomerRepo customerRepo, IL
         await _orderRepo.UpdateOrder(request, _clientContext.DisplayName, cancellationToken);
     }
 
-    /// <summary>
-    /// get the order for the passed in id
-    /// </summary>
-    /// <param name="id"></param>
-    /// <param name="token"></param>
-    /// <returns>
-    ///     Will return null if the order is not found
-    /// </returns>
+    /// <inheritdoc cref="IOrderManager.GetOrderByIdAsync"/>
     public async Task<IOrder?> GetOrderByIdAsync(Guid id, CancellationToken token = default)
     {
         return await _orderRepo.GetOrderAsync(id, token);
     }
 
-    /// <summary>
-    /// This will mark the order as canceled
-    /// </summary>
-    /// <param name="id"></param>
-    /// <param name="token"></param>
-    /// <returns></returns>
+    /// <inheritdoc cref="IOrderManager.CancelOrderAsync"/>
     public async Task CancelOrderAsync(Guid id, CancellationToken token)
     {
         await _orderRepo.SetCancelationDataForOrderAsync(id, _clientContext.DisplayName, token);
+    }
+
+    /// <inheritdoc cref="IOrderManager.GetAllOrdersInShortVersion"/>
+    public async Task<IEnumerable<IOrderSearch>> GetAllOrdersInShortVersion(OrderStatus status = OrderStatus.None, Guid? customerId = null, DateTime? start = null, DateTime? end = null, CancellationToken token = default)
+    {
+        return await _orderRepo.GetAllOrdersInShortVersion(status, customerId, start, end, token);
     }
 
     /// <summary>
