@@ -29,9 +29,16 @@ namespace ProductManager.Service.Models.Request
         public string Sku { get; set; } = string.Empty;
 
         /// <summary>
+        /// Gets or sets the base price. the price before any options are added to the product
+        /// </summary>
+        public decimal BasePrice { get; set; } = decimal.Zero;
+
+        /// <summary>
         /// the price of the product the customer is expected to pay
         /// </summary>
         public decimal Price { get; set; } = decimal.Zero;
+
+        public decimal BaseCost { get; set; } = decimal.Zero;
 
         /// <summary>
         /// The cost of the product
@@ -115,6 +122,8 @@ namespace ProductManager.Service.Models.Request
         /// the id of the product the option is for
         /// </summary>
         public Guid ProductId { get; set; } = Guid.Empty;
+
+        public decimal Cost { get; set; }
 
         /// <summary>
         /// the price of the option

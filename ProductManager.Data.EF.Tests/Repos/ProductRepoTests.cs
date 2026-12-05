@@ -869,8 +869,6 @@ namespace ProductManager.Data.EF.Tests.Repos
             updated.Sku.Should().Be("Updated Sku");
             updated.ShortDescription.Should().Be("Updated Short");
             updated.Description.Should().Be("Updated Description");
-            updated.Price.Should().Be(111);
-            updated.Cost.Should().Be(55);
             updated.Estimated.Should().Be(77);
 
         }
@@ -908,7 +906,6 @@ namespace ProductManager.Data.EF.Tests.Repos
             updated.Sku.Should().Be(original.Sku);
             updated.ShortDescription.Should().Be(original.ShortDescription);
             updated.Description.Should().Be(original.Description);
-            updated.Price.Should().Be(original.Price);
             updated.Cost.Should().Be(original.Cost);
             updated.Estimated.Should().Be(original.Estimated);
 

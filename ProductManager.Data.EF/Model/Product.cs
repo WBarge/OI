@@ -111,14 +111,24 @@ internal class Product : IProduct
     public string? Description { get; set; }
 
     /// <summary>
+    /// Gets or sets the base price How much the product costs before any options are added.
+    /// </summary>
+    public decimal BasePrice { get; set; }
+
+    /// <summary>
     /// Gets or sets the price.
-    /// How much the product costs.
+    /// How much the product costs to the  consumer.
     /// </summary>
     /// <value>The price.</value>
     public decimal Price { get; set; }
 
     /// <summary>
-    /// The cost of the product
+    /// Gets or sets the base cost. the cost before options
+    /// </summary>
+    public decimal BaseCost { get; set; }
+
+    /// <summary>
+    /// The cost of the product with options
     /// </summary>
     public decimal Cost { get; set; }
 

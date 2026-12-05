@@ -24,7 +24,9 @@ namespace ProductManager.Service.Models.Transformers
                 Name = request.Name,
                 ShortDescription = request.ShortDescription,
                 Sku = request.Sku,
+                BasePrice = request.BasePrice,
                 Price = request.Price,
+                BaseCost = request.BaseCost,
                 Cost = request.Cost,
                 Estimated = request.Estimated,
                 Description = request.Description,
@@ -53,7 +55,9 @@ namespace ProductManager.Service.Models.Transformers
             public string Name { get; set; } = string.Empty;
             public string ShortDescription { get; set; } = string.Empty;
             public string Sku { get; set; } = string.Empty;
+            public decimal BasePrice { get; set; } = decimal.Zero;
             public decimal Price { get; set; } = decimal.Zero;
+            public decimal BaseCost { get; set; } = decimal.Zero;
             public decimal Cost { get; set; } = decimal.Zero;
             public decimal Estimated { get; set; } = decimal.Zero;
             public bool NonTaxable { get; set; }

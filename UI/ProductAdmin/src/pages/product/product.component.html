@@ -45,12 +45,36 @@
             />
           </span>
           <span  class="fieldOnSide">
+            <label for="basePrice">Base Price</label>
+            <p-inputnumber class="price-input"
+              inputId="basePrice"
+              placeholder="Base Price"
+              [ngModel]="_productObj?.basePrice"
+              (ngModelChange)="_productObj && (_productObj.basePrice = $event)"
+              mode="currency"
+              currency="USD"
+              locale="en-US"
+            />
+          </span>
+          <span  class="fieldOnSide">
             <label for="price">Price</label>
             <p-inputnumber class="price-input"
               inputId="price"
               placeholder="Price"
               [ngModel]="_productObj?.price"
               (ngModelChange)="_productObj && (_productObj.price = $event)"
+              mode="currency"
+              currency="USD"
+              locale="en-US"
+            />
+          </span>
+          <span  class="fieldOnSide">
+            <label for="baseCost">Base Cost</label>
+            <p-inputnumber class="price-input"
+              inputId="baseCost"
+              placeholder="Base Cost"
+              [ngModel]="_productObj?.baseCost"
+              (ngModelChange)="_productObj && (_productObj.baseCost = $event)"
               mode="currency"
               currency="USD"
               locale="en-US"

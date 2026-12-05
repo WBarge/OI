@@ -48,7 +48,11 @@ internal class ProductConfig :IEntityTypeConfiguration<Product>
         builder.Property(p => p.Description);
         builder.Property(p => p.Price)
             .HasPrecision(10, 2);
+        builder.Property(p => p.BasePrice)
+            .HasPrecision(10, 2);
         builder.Property(p => p.Cost)
+            .HasPrecision(10, 2);
+        builder.Property(p => p.BaseCost)
             .HasPrecision(10, 2);
         builder.Property(p => p.Estimated)
             .HasPrecision(10, 2);

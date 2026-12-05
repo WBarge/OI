@@ -31,9 +31,7 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
     /// <param name="pageSize"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public async Task<IEnumerable<IProduct>> FindPagedProductRecordsAsync(
-        Dictionary<string, IFilterMetaData[]> filterCriteria = null!,
-        int pageNumber = 1, int pageSize = 10, CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<IProduct>> FindPagedProductRecordsAsync(Dictionary<string, IFilterMetaData[]> filterCriteria = null!, int pageNumber = 1, int pageSize = 10, CancellationToken cancellationToken = default)
     {
         filterCriteria ??= new Dictionary<string, IFilterMetaData[]>();
         IFilterMetaData[] list = new IFilterMetaData[1];
@@ -44,8 +42,7 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
             LogicalOperator = FilteringEngine.AND_LOGICAL_OPERATOR
         };
         filterCriteria.Add("Deleted", list);
-        IEnumerable<IProduct> results =
-            await FindByConditionPagedAsync(filterCriteria, pageNumber, pageSize, cancellationToken);
+        IEnumerable<IProduct> results = await FindByConditionPagedAsync(filterCriteria, pageNumber, pageSize, cancellationToken);
         return results;
     }
 
@@ -87,6 +84,7 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
         p.Name = product.Name;
         p.Sku = product.Sku;
         p.ShortDescription = product.ShortDescription;
+        p.BasePrice = product.Price != product.BasePrice ? product.Price : product.BasePrice;
         p.Price = product.Price;
         p.Cost = product.Cost;
         p.Description = product.Description;
@@ -149,7 +147,7 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
 
             Product? existingProduct = await DbContext.Products
                 .Include(p=>p.Characteristics)
-                .Include(p=>p.Options)
+                .Include(x => x.Options.Where(o=>!o.Deleted))
                 .Include(p=>p.Reductions)
                 .FirstOrDefaultAsync(p => p.Id == product.Id, cancellationToken: cancellationToken);
             if (existingProduct == null)
@@ -157,7 +155,7 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
                 return;
             }
 
-            //odd but EF is saying I am modifing the enum if I loop thought the passed in collect when I add the dbcontext collection.
+            //odd but EF is saying I am modifying the enum if I loop thought the passed in collect when I add the db-context collection.
             List<IProductCharacteristic> submittedProductCharacteristics = product.Characteristics.ToList(); 
             foreach (IProductCharacteristic productCharacteristic in submittedProductCharacteristics)
             {
@@ -170,7 +168,7 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
                     DbContext.ProductCharacteristics.Add(newProductCharacteristic);
                 }
 
-                newProductCharacteristic.ProductId = existingProduct!.Id;
+                newProductCharacteristic.ProductId = existingProduct.Id;
                 newProductCharacteristic.Name = productCharacteristic.Name;
                 newProductCharacteristic.CharacteristicValue = productCharacteristic.CharacteristicValue;
             }
@@ -184,7 +182,7 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
                 }
             }
 
-            //odd but EF is saying I am modifing the enum if I loop thought the passed in collect when I add the dbcontext collection.
+            //odd but EF is saying I am modifying the enum if I loop thought the passed in collect when I add the db-context collection.
             List<IFullProductOption> submittedProductOptions = product.Options.ToList(); 
             foreach (IFullProductOption fullProductOption in submittedProductOptions)
             {
@@ -212,18 +210,15 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
 
             foreach (ProductOption existingProductOption in existingProduct.Options.Where(o=>!o.Deleted))
             {
-                var submittedOption = submittedProductOptions.FirstOrDefault(o => o.Id == existingProductOption.Id);
+                IFullProductOption? submittedOption = submittedProductOptions.FirstOrDefault(o => o.Id == existingProductOption.Id);
                 if (submittedOption == null)
                 {
                     existingProductOption.Deleted = true;
                 }
             }
 
-
-
-
             List<IProductSell> submittedProductSells = product.Sells.ToList();
-            foreach (var newSell in submittedProductSells)
+            foreach (IProductSell newSell in submittedProductSells)
             {
                 if (newSell.Start.IsEmpty() || newSell.End.IsEmpty())
                 {
@@ -247,20 +242,34 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
 
             foreach (ProductSell existingProductReduction in existingProduct.Reductions.Where(o=>!o.Deleted))
             {
-                var submittedSell = submittedProductSells.FirstOrDefault(s => s.Id == existingProductReduction.Id);
+                IProductSell? submittedSell = submittedProductSells.FirstOrDefault(s => s.Id == existingProductReduction.Id);
                 if (submittedSell == null)
                 {
                     existingProductReduction.Deleted = true;
                 }
             }
+            decimal basePrice = product.BasePrice <= 0 ? existingProduct.BasePrice : product.BasePrice;
+            decimal baseCost = product.BaseCost <= 0 ? existingProduct.BaseCost : product.BaseCost; 
+            decimal newPrice = basePrice;
+            decimal newCost = baseCost;
+            foreach (ProductOption existingProductOption in existingProduct.Options)
+            {
+                if (!existingProductOption.Deleted)
+                {
+                    newPrice += existingProductOption.Price;
+                    newCost += existingProductOption.Cost;
+                }
+            }
+
 
             existingProduct.Name = product.Name ?? existingProduct.Name;
             existingProduct.Sku = product.Sku ?? existingProduct.Sku;
             existingProduct.ShortDescription = product.ShortDescription ?? existingProduct.ShortDescription;
             existingProduct.Description = product.Description ?? existingProduct.Description;
-            existingProduct.Price = product.Price <= 0 ? existingProduct.Price : product.Price;
-            existingProduct.Cost = product.Cost <= 0 ? existingProduct.Cost : product.Cost;
-            existingProduct.Cost = product.Cost <= 0 ? existingProduct.Cost : product.Cost;
+            existingProduct.BasePrice = basePrice;
+            existingProduct.Price = newPrice;
+            existingProduct.BaseCost = baseCost;
+            existingProduct.Cost = newCost;
             existingProduct.Estimated = product.Estimated <= 0 ? existingProduct.Estimated : product.Estimated;
             existingProduct.NonTaxable = product.NonTaxable;
             await SaveAsync(cancellationToken);

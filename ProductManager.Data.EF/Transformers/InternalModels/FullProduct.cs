@@ -30,6 +30,7 @@ namespace ProductManager.Data.EF.Transformers.InternalModels
         /// <param name="name"></param>
         /// <param name="shortDescription"></param>
         /// <param name="sku"></param>
+        /// <param name="basePrice"></param>
         /// <param name="price"></param>
         /// <param name="description"></param>
         /// <param name="est"></param>
@@ -37,13 +38,16 @@ namespace ProductManager.Data.EF.Transformers.InternalModels
         /// <param name="characteristics"></param>
         /// <param name="options"></param>
         /// <param name="sells"></param>
+        /// <param name="baseCost"></param>
         /// <param name="cost"></param>
         public FullProduct(Guid id, 
             string name, 
             string shortDescription, 
             string sku, 
+            decimal basePrice,
             decimal price, 
             string? description,
+            decimal baseCost,
             decimal cost,
             decimal est,
             bool nonTaxable,
@@ -55,8 +59,10 @@ namespace ProductManager.Data.EF.Transformers.InternalModels
             Name = name;
             ShortDescription = shortDescription;
             Sku = sku;
+            BasePrice = basePrice;
             Price = price;
             Description = description;
+            BaseCost = baseCost;
             Cost = cost;
             Estimated = est;
             NonTaxable = nonTaxable;
@@ -93,12 +99,17 @@ namespace ProductManager.Data.EF.Transformers.InternalModels
         /// </summary>
         /// <value>The sku.</value>
         public string Sku { get; set; }
+
+        public decimal BasePrice { get; set; }
+
         /// <summary>
         /// Gets or sets the price.
         /// How much the product costs.
         /// </summary>
         /// <value>The price.</value>
         public decimal Price { get; set; }
+
+        public decimal BaseCost { get; set; }
 
         public decimal Cost { get; set; }
 

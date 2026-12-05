@@ -16,7 +16,7 @@ partial class ProductDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261130204349_AddNonTaxableField";
+    public override string LastMigrationId => "20261205182235_addedBaseCost";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -129,6 +129,14 @@ partial class ProductDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
+
+                b.Property<decimal>("BaseCost")
+                    .HasPrecision(10, 2)
+                    .HasColumnType("decimal(10,2)");
+
+                b.Property<decimal>("BasePrice")
+                    .HasPrecision(10, 2)
+                    .HasColumnType("decimal(10,2)");
 
                 b.Property<decimal>("Cost")
                     .HasPrecision(10, 2)

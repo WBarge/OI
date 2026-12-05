@@ -24,6 +24,7 @@ namespace ProductManager.Data.EF.Transformers
                 returnValue.OptionId = productOption.OptionId;
                 returnValue.ProductId = productOption.ProductId;
                 returnValue.Price = productOption.Price;
+                returnValue.Cost = productOption.Cost;
                 returnValue.Name = productOption.Option?.Name!;
             }
             return returnValue;

@@ -63,6 +63,7 @@ export class ProductService {
             tempProduct.name = product.name;
             tempProduct.shortDescription = product.shortDescription;
             tempProduct.sku = product.sku;
+            tempProduct.basePrice = product.basePrice;
             tempProduct.price = product.price;
             tempProduct.description = product.description;
             return tempProduct;
@@ -83,7 +84,9 @@ export class ProductService {
         tempProduct.name = product.name;
         tempProduct.shortDescription = product.shortDescription;
         tempProduct.sku = product.sku;
+        tempProduct.basePrice = product.basePrice;
         tempProduct.price = product.price;
+        tempProduct.baseCost = product.baseCost;
         tempProduct.cost = product.cost;
         tempProduct.estimated = product.estimated;
         tempProduct.description = product.description;
@@ -140,7 +143,9 @@ export class ProductService {
       name: productToUpdate.name,
       shortDescription:productToUpdate.shortDescription,
       sku:productToUpdate.sku,
+      basePrice:productToUpdate.basePrice,
       price:productToUpdate.price,
+      baseCost:productToUpdate.baseCost,
       cost:productToUpdate.cost,
       estimated: productToUpdate.estimated,
       description:productToUpdate.description,

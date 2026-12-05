@@ -293,12 +293,17 @@ namespace ProductManager.Business.Tests
             productOption.SetupAllProperties();
             productOptionRepo.Setup(m => m.CreateInstance()).Returns(productOption.Object);
 
-            ProductService sut = new(logger.Object, productRepo.Object, productOptionRepo.Object,
-                productCharacteristicRepo.Object, productSellRepo.Object);
-
             Guid productId = Guid.NewGuid();
             Guid optionId = Guid.NewGuid();
             const decimal PRICE_OVERRIDE = 12.50m;
+            Mock<IFullProduct> product = new();
+            product.SetupGet(p=>p.Id).Returns(productId);
+            productRepo.Setup(m => m.GetProductAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(product.Object);
+
+            ProductService sut = new(logger.Object, productRepo.Object, productOptionRepo.Object,
+                productCharacteristicRepo.Object, productSellRepo.Object);
+
 
             await TestContext.Out.WriteLineAsync("Executing test");
             bool result = await sut.AddProductOptionAsync(productId, optionId, PRICE_OVERRIDE,
@@ -322,10 +327,12 @@ namespace ProductManager.Business.Tests
             Mock<IProductOptionRepo> productOptionRepo = new();
             Mock<IProductCharacteristicRepo> productCharacteristicRepo = new();
             Mock<IProductSellRepo> productSellRepo = new();
-
+            Mock<IFullProduct> product = new();
             Mock<IProductOption> productOption = new();
             productOption.SetupAllProperties();
             productOptionRepo.Setup(m => m.CreateInstance()).Returns(productOption.Object);
+            productRepo.Setup(m => m.GetProductAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(product.Object);
 
             ProductService sut = new(logger.Object, productRepo.Object, productOptionRepo.Object,
                 productCharacteristicRepo.Object, productSellRepo.Object);
@@ -351,6 +358,8 @@ namespace ProductManager.Business.Tests
 
             Guid optionRecordId = Guid.NewGuid();
             productOptionRepo.Setup(m => m.DeleteAsync(optionRecordId, It.IsAny<CancellationToken>()));
+            productRepo.Setup(m => m.GetProductAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync((new Mock<IFullProduct>()).Object);
 
             ProductService sut = new(logger.Object, productRepo.Object, productOptionRepo.Object,
                 productCharacteristicRepo.Object, productSellRepo.Object);
@@ -562,15 +571,20 @@ namespace ProductManager.Business.Tests
             ProductSell sell3 = new ProductSell(new DateTime(2023, 1, 15), new DateTime(2023, 1, 20)); // Contained within sell1
             Mock<IFullProduct> product = new();
             product.SetupAllProperties();
-            ProductService sut = new(logger.Object, productRepo.Object, productOptionRepo.Object,
-                productCharacteristicRepo.Object, productSellRepo.Object);
-            // Act
+
             IFullProduct productObj = product.Object;
             List<IProductSell> tempList = new List<IProductSell>();
             tempList.Add(sell1);
             tempList.Add(sell2);
             tempList.Add(sell3);
             productObj.Sells = tempList;
+
+            productRepo.Setup(m => m.GetProductAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(productObj);
+
+            ProductService sut = new(logger.Object, productRepo.Object, productOptionRepo.Object,
+                productCharacteristicRepo.Object, productSellRepo.Object);
+            // Act
             await sut.UpdateProductAsync(productObj, TestContext.CurrentContext.CancellationToken);
             // Assert
             productRepo.Verify(m => m.UpdateProductAsync(It.IsAny<IFullProduct>(), It.IsAny<CancellationToken>()),
@@ -602,6 +616,10 @@ namespace ProductManager.Business.Tests
             tempList.Add(sell2);
             tempList.Add(sell3);
             productObj.Sells = tempList;
+
+            productRepo.Setup(m => m.GetProductAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(productObj);
+
             await sut.UpdateProductAsync(productObj, TestContext.CurrentContext.CancellationToken);
             // Assert
             productRepo.Verify(m => m.UpdateProductAsync(It.IsAny<IFullProduct>(), It.IsAny<CancellationToken>()),
@@ -626,6 +644,10 @@ namespace ProductManager.Business.Tests
             List<IProductSell> tempList = new List<IProductSell>();
             tempList.Add(sell);
             productObj.Sells = tempList;
+
+            productRepo.Setup(m => m.GetProductAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(productObj);
+
             ProductService sut = new(logger.Object, productRepo.Object, productOptionRepo.Object,
                 productCharacteristicRepo.Object, productSellRepo.Object);
             // Act

@@ -22,6 +22,8 @@ namespace ProductManager.Data.EF.Transformers.InternalModels
         /// </summary>
         public Guid ProductId { get; set; }
 
+        public decimal Cost { get; set; }
+
         /// <summary>
         /// Gets or sets the price.
         /// </summary>

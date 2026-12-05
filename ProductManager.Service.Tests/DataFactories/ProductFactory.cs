@@ -36,7 +36,9 @@ internal class ShortP(Guid id, string name, string shortDescription, string sku,
     public string Name { get; set; } = name;
     public string ShortDescription { get; set; } = shortDescription;
     public string Sku { get; set; } = sku;
+    public decimal BasePrice { get; set; }
     public decimal Price { get; set; } = price;
+    public decimal BaseCost { get; set; }
     public decimal Cost { get; set; }
     public decimal Estimated { get; set; }
     public bool NonTaxable { get; set; }

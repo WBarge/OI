@@ -36,6 +36,11 @@ public interface IShortProduct
     string Sku { get; set; }
 
     /// <summary>
+    /// Gets or sets the base price. The amount being charged for the product with no options added
+    /// </summary>
+    decimal BasePrice { get; set; }
+
+    /// <summary>
     /// Gets or sets the price.
     /// The amount being charged for the product .
     /// </summary>
@@ -43,7 +48,12 @@ public interface IShortProduct
     decimal Price { get; set; }
 
     /// <summary>
-    /// Gets or sets the cost.
+    /// Gets or sets the base cost of the product. the cost before options
+    /// </summary>
+    decimal BaseCost { get; set; }
+
+    /// <summary>
+    /// Gets or sets the cost with options included
     /// How much the product costs.
     /// </summary>
     decimal Cost { get; set; }

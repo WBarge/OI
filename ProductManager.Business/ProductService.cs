@@ -99,13 +99,13 @@ public class ProductService : IProductService
     /// <param name="price">The price.</param>
     /// <param name="cancellationToken">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
     /// <returns>A Task representing the asynchronous operation.</returns>
-    public async Task<Guid> CreateMinimumViableProductAsync(string sku, string name, string shortDescription, decimal price,
-        CancellationToken cancellationToken = default)
+    public async Task<Guid> CreateMinimumViableProductAsync(string sku, string name, string shortDescription, decimal price, CancellationToken cancellationToken = default)
     {
         IProduct p = _productRepo.CreateInstance();
         p.Name = name;
         p.ShortDescription = shortDescription;
         p.Sku = sku;
+        p.BasePrice = price;
         p.Price = price;
         p.Description = "Currently unavailable";
         return await _productRepo.AddMinimumProductAsync(p, cancellationToken);
@@ -163,6 +163,7 @@ public class ProductService : IProductService
         productOption.OptionId = optionId;
         productOption.Price = priceOverride > 0 ? priceOverride : decimal.Zero;
         await _productOptionRepo.AddProductOptionAsync(productOption, cancellationToken);
+        await CalculateAndUpdateProductPriceAndCost(productId, cancellationToken);
         return true;
     }
 
@@ -177,6 +178,7 @@ public class ProductService : IProductService
     public async Task DeleteProductOptionAsync(Guid id, CancellationToken cancellationToken = default)
     {
         await _productOptionRepo.DeleteAsync(id, cancellationToken);
+        await CalculateAndUpdateProductPriceAndCost(id, cancellationToken);
     }
 
     /// <summary>
@@ -336,6 +338,39 @@ public class ProductService : IProductService
                 product.Sells = originalList;
             }
         }
+
+        if (product.BasePrice == decimal.Zero ||  product.BasePrice > product.Price)
+        {
+            product.BasePrice = product.Price;
+        }
+
         await _productRepo.UpdateProductAsync(product,cancellationToken);
     }
+
+    /// <summary>
+    /// Calculates a product's price from its base price and selected options, then updates the product.
+    /// </summary>
+    /// <param name="productId">The unique identifier of the product to update.</param>
+    /// <param name="cancellationToken">A cancellation token that can be used to cancel the operation.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    private async Task CalculateAndUpdateProductPriceAndCost(Guid productId, CancellationToken cancellationToken)
+    {
+        IFullProduct product = (await _productRepo.GetProductAsync(productId, cancellationToken))!;//we know the product exists at this point
+        if (!product.Options.Any())
+        {
+            return;
+        }
+
+        decimal newPrice = product.BasePrice;
+        decimal newCost = product.BaseCost;
+        foreach (IFullProductOption fullProductOption in product.Options)
+        {
+            newPrice += fullProductOption.Price;
+            newCost += fullProductOption.Cost;
+        }
+        product.Price = newPrice;
+        product.Cost = newCost;
+        await _productRepo.UpdateProductAsync(product, cancellationToken);
+    }
+
 }   
