@@ -49,7 +49,7 @@ namespace ProductManager.Service.Controllers
         /// </summary>
         /// <param name="name"></param>
         /// <returns></returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpPost]
         public async Task<IActionResult> CreateCharacteristic([FromBody] string name)
         {
@@ -63,7 +63,7 @@ namespace ProductManager.Service.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeleteCharacteristic(Guid id)
         {

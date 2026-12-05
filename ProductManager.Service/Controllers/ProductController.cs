@@ -65,7 +65,7 @@ namespace ProductManager.Service.Controllers
         /// </summary>
         /// <param name="request">The request.</param>
         /// <returns>IActionResult.</returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpPost]
         [Route(nameof(QuickAdd))]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -88,7 +88,7 @@ namespace ProductManager.Service.Controllers
         /// </summary>
         /// <param name="id">The identifier.</param>
         /// <returns>IActionResult.</returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpDelete("{id}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async  Task<IActionResult> DeleteProduct(Guid id)
@@ -104,7 +104,7 @@ namespace ProductManager.Service.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

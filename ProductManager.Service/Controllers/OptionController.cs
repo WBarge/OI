@@ -65,7 +65,7 @@ namespace ProductManager.Service.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -97,7 +97,7 @@ namespace ProductManager.Service.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpPut()]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -129,7 +129,7 @@ namespace ProductManager.Service.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpDelete("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

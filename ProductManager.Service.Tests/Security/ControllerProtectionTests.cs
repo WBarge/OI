@@ -54,12 +54,12 @@ public class ControllerProtectionTests
     }
 
     [Test, Description("Every action that changes data (POST, PUT, DELETE, PATCH) except the read-only POSTs should require the Admin policy")]
-    public void EveryActionThatChangesData_RequiresTheAdminPolicy()
+    public void EveryActionThatChangesData_RequiresTheAdminOrManagerPolicy()
     {
         List<string> unprotected = Actions()
             .Where(a => a.Verbs.Any(v => ChangingVerbs.Contains(v)))
             .Where(a => !ReadOnlyPosts.Contains(Name(a.Controller, a.Action)))
-            .Where(a => !Authorizations(a.Controller, a.Action).Any(x => x.Policy == AdminPolicy.NAME) ||
+            .Where(a => Authorizations(a.Controller, a.Action).All(x => x.Policy != AdminOrManagerPolicy.NAME) ||
                         IsAnonymous(a.Controller, a.Action))
             .Select(a => Name(a.Controller, a.Action))
             .ToList();
@@ -83,7 +83,7 @@ public class ControllerProtectionTests
     {
         List<string> adminOnly = Actions()
             .Where(a => ReadOnlyPosts.Contains(Name(a.Controller, a.Action)))
-            .Where(a => Authorizations(a.Controller, a.Action).Any(x => x.Policy == AdminPolicy.NAME))
+            .Where(a => Authorizations(a.Controller, a.Action).Any(x => x.Policy == AdminOrManagerPolicy.NAME))
             .Select(a => Name(a.Controller, a.Action))
             .ToList();
 
@@ -95,7 +95,7 @@ public class ControllerProtectionTests
     {
         List<string> adminOnly = Actions()
             .Where(a => a.Verbs.Contains("GET"))
-            .Where(a => Authorizations(a.Controller, a.Action).Any(x => x.Policy == AdminPolicy.NAME))
+            .Where(a => Authorizations(a.Controller, a.Action).Any(x => x.Policy == AdminOrManagerPolicy.NAME))
             .Select(a => Name(a.Controller, a.Action))
             .ToList();
 

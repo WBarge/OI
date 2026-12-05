@@ -60,7 +60,7 @@ namespace ProductManager.Service.Controllers
         /// <response code="200">The sell period was successfully created, and the unique identifier is returned.</response>
         /// <response code="400">The request is invalid, such as when the dates are not valid or the product does not exist.</response>
         /// <response code="500">An internal server error occurred while processing the request.</response>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpPost]
         public async Task<IActionResult> Post( Guid productId,[FromBody]ProductSellsRequest request)
         {
@@ -80,7 +80,7 @@ namespace ProductManager.Service.Controllers
         /// This method removes a sell period from the system. If the specified identifier does not exist,
         /// the operation will have no effect.
         /// </remarks>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> Delete(Guid id)
         {

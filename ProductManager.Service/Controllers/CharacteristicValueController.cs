@@ -40,7 +40,7 @@ namespace ProductManager.Service.Controllers
         /// <param name="id"></param>
         /// <param name="value"></param>
         /// <returns></returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpPost]
         public async Task<IActionResult> Post(Guid id, [FromBody] string value)
         {
@@ -55,7 +55,7 @@ namespace ProductManager.Service.Controllers
         /// <param name="id"></param>
         /// <param name="valueId"></param>
         /// <returns></returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpDelete("{valueId:guid}")]
         public async Task<IActionResult> Delete(Guid id, Guid valueId)
         {

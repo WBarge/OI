@@ -17,7 +17,7 @@ export class AppComponent {
   protected readonly auth = inject(AuthService);
 
   /** The menu. Only administrators get one; anyone else is on the access-denied page, where there is nothing to open. */
-  public readonly items = computed<MenuItem[]>(() => this.auth.roles().includes('Admin')
+  public readonly items = computed<MenuItem[]>(() => ['Admin', 'Manager'].some(r => this.auth.roles().includes(r))
     ? [
         { label: 'Products', routerLink: ['/products'] },
         { label: 'Options', routerLink: ['/options'] },

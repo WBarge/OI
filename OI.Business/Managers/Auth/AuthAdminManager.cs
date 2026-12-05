@@ -19,7 +19,7 @@ internal class AuthAdminManager : IAuthAdminManager
     internal const string ADMIN_ROLE_NAME = "Admin";
     internal const string LAST_ADMINISTRATOR_MESSAGE = "There must always be at least one active administrator.";
     internal const int MAX_PASSWORD_LENGTH = 128;
-    internal static readonly string[] BuiltInRoles = [ADMIN_ROLE_NAME, "User"];
+    internal static readonly string[] BuiltInRoles = [ADMIN_ROLE_NAME, "User","Manager"];
 
     private static readonly TimeSpan PatternTimeout = TimeSpan.FromMilliseconds(250);
     private static readonly Regex EmailPattern = new(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.Compiled, PatternTimeout);

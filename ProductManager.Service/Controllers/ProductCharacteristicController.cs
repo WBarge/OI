@@ -67,7 +67,7 @@ namespace ProductManager.Service.Controllers
         /// <param name="productId"></param>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpPost]
         public async Task<IActionResult> Post(Guid productId,[FromBody] CharacteristicRequest request)
         {
@@ -83,7 +83,7 @@ namespace ProductManager.Service.Controllers
         /// <param name="productId"></param>
         /// <param name="id"></param>
         /// <returns></returns>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid productId, Guid id)
         {

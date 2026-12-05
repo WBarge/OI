@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { adminGuard, authGuard, AuthCallback, SignedOut } from '@oi/ui-common';
+import { adminOrManagerGuard, authGuard, AuthCallback, SignedOut } from '@oi/ui-common';
 import { AccessDeniedComponent } from '../pages/access-denied/access-denied.component';
 import { ProductListComponent } from '../pages/product-list/product-list.component';
 import { ProductComponent } from '../pages/product/product.component';
@@ -17,7 +17,7 @@ export const routes: Routes = [
   // everything else is for signed-in administrators only
   {
     path: '',
-    canActivate: [authGuard, adminGuard],
+    canActivate: [authGuard, adminOrManagerGuard],
     children: [
       { path:'',redirectTo:'/products',pathMatch:'full'},
       { path:'products',component: ProductListComponent},

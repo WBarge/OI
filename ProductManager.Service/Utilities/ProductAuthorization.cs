@@ -23,5 +23,7 @@ public static class ProductAuthorization
         options.FallbackPolicy = anyValidToken;
 
         AdminPolicy.Configure(options);
+        ManagerPolicy.Configure(options);
+        AdminOrManagerPolicy.Configure(options);
     }
 }

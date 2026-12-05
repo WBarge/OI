@@ -37,7 +37,7 @@ namespace ProductManager.Service.Controllers
         /// <param name="productId">The id of the product to add the option to</param>
         /// <param name="id">The id of the option to add</param>
         /// <param name="priceOverride">Optional: override the price of the option with this value</param>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpPost("{id:guid}")]
         public async Task<IActionResult> Post(Guid productId,Guid id,[FromBody] decimal priceOverride)
         {
@@ -60,7 +60,7 @@ namespace ProductManager.Service.Controllers
         /// </summary>
         /// <param name="id">the id of the productOption</param>
         /// <exception cref="NotImplementedException"></exception>
-        [Authorize(Policy = AdminPolicy.NAME)]
+        [Authorize(Policy = AdminOrManagerPolicy.NAME)]
         [HttpDelete("{id:guid}")]       
         public async Task<IActionResult> Delete(Guid id)
         {

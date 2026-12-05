@@ -32,3 +32,12 @@ export const roleGuard =
  * from landing on a page whose every call would be refused.
  */
 export const adminGuard = roleGuard('Admin');
+
+export const anyRoleGuard =
+  (...roles: string[]): CanActivateFn =>
+  () => {
+    const held = inject(AuthService).roles();
+    return roles.some((r) => held.includes(r)) || inject(Router).createUrlTree([inject(OI_UI_OPTIONS).forbiddenRoute]);
+  };
+
+  export const adminOrManagerGuard = anyRoleGuard('Admin', 'Manager');

@@ -43,6 +43,7 @@ public class AuthManagerEnsureAdministratorTests
 
         _authRepo.Verify(r => r.EnsureRoleAsync("Admin", It.IsAny<CancellationToken>()), Times.Once);
         _authRepo.Verify(r => r.EnsureRoleAsync("User", It.IsAny<CancellationToken>()), Times.Once);
+        _authRepo.Verify(r => r.EnsureRoleAsync("Manager", It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Test, Description("EnsureAdministratorAsync should create nothing more when the user already exists")]

@@ -48,18 +48,20 @@ export class App {
       },
       {label:'About',routerLink:'/about'},
     ];
-    if (this.auth.roles().includes('Admin')) {
+    if (['Admin', 'Manager'].some(r => this.auth.roles().includes(r) )) {
       // the ProductManager UI is a separate application: it opens in its own window and is already signed in
       items.push({label: 'Products', command: () => this.openProductManager()});
-      items.push({
-        label: 'Admin',
-        items: [
-          {label:'Hub Test',routerLink:'/admin/hubTest'},
-          {label:'Users', routerLink:'/admin/users'},
-          {label:'Roles', routerLink:'/admin/roles'},
-          {label:'Groups', routerLink:'/admin/groups'}
-        ]
-      });
+      if (this.auth.roles().includes('Admin')) {
+        items.push({
+          label: 'Admin',
+          items: [
+            {label:'Hub Test',routerLink:'/admin/hubTest'},
+            {label:'Users', routerLink:'/admin/users'},
+            {label:'Roles', routerLink:'/admin/roles'},
+            {label:'Groups', routerLink:'/admin/groups'}
+          ]
+        });
+      }
     }
     return items;
   });

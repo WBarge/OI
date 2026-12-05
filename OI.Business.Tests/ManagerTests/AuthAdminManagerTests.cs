@@ -32,7 +32,7 @@ public class AuthAdminManagerTests
 
         _actor.SetupGet(a => a.UserId).Returns(ACTOR_ID);
         _passwords.Setup(p => p.Hash(It.IsAny<string>())).Returns("hashed");
-        SetupRoles(new AdminRole("Admin", false, 2), new AdminRole("User", false, 0), new AdminRole("Manager", false, 0));
+        SetupRoles(new AdminRole("Admin", false, 2), new AdminRole("User", false, 0), new AdminRole("Manager", false, 0), new AdminRole("UnitTestRole", false, 0));
         SetupGroups(new AdminGroup("sales", null, 1), new AdminGroup("ops", null, 0));
         SetupCountOfEnabledAdmins(2);
 
@@ -700,7 +700,7 @@ public class AuthAdminManagerTests
 
         roles.Single(r => r.Name == "Admin").IsBuiltIn.Should().BeTrue();
         roles.Single(r => r.Name == "User").IsBuiltIn.Should().BeTrue();
-        roles.Single(r => r.Name == "Manager").IsBuiltIn.Should().BeFalse();
+        roles.Single(r => r.Name == "Manager").IsBuiltIn.Should().BeTrue();
     }
 
     [TestCase(""), TestCase("   "), TestCase("1role"), TestCase("a"), TestCase("bad!name"), TestCase("-leading")]
@@ -752,9 +752,12 @@ public class AuthAdminManagerTests
     [Test, Description("DeleteRoleAsync should refuse to delete a role that is still assigned, and say how many users have it")]
     public async Task DeleteRoleAsync_RefusesWhileUsersHaveTheRole()
     {
-        SetupRoles(new AdminRole("Admin", false, 1), new AdminRole("User", false, 0), new AdminRole("Manager", false, 3));
+        SetupRoles(new AdminRole("Admin", false, 1), 
+            new AdminRole("User", false, 0), 
+            new AdminRole("Manager", false, 3),
+            new AdminRole("UnitTestRole", false, 3));
 
-        AdminResult result = await _sut.DeleteRoleAsync("Manager", Ct);
+        AdminResult result = await _sut.DeleteRoleAsync("UnitTestRole", Ct);
 
         result.Status.Should().Be(AdminStatus.Conflict);
         result.Message.Should().Contain("3 user(s)");
@@ -763,10 +766,10 @@ public class AuthAdminManagerTests
     [Test, Description("DeleteRoleAsync should delete a role nobody has")]
     public async Task DeleteRoleAsync_DeletesAnUnusedRole()
     {
-        AdminResult result = await _sut.DeleteRoleAsync("manager", Ct);
+        AdminResult result = await _sut.DeleteRoleAsync("UnitTestRole", Ct);
 
         result.Succeeded.Should().BeTrue();
-        _authRepo.Verify(r => r.DeleteRoleAsync("Manager", It.IsAny<CancellationToken>()), Times.Once);
+        _authRepo.Verify(r => r.DeleteRoleAsync("UnitTestRole", It.IsAny<CancellationToken>()), Times.Once);
     }
 
     // ------------------------------------------------------------------ groups

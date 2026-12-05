@@ -96,7 +96,7 @@ internal class AuthManager : IAuthManager
             throw new ArgumentException($"The password must be at least {_policy.MinPasswordLength} characters.", nameof(password));
         }
 
-        foreach (string role in new[] { "Admin", "User" })
+        foreach (string role in new[] { "Admin", "User","Manager" })
         {
             await _authRepo.EnsureRoleAsync(role, cancellationToken);
         }
