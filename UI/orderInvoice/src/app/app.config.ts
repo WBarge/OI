@@ -4,9 +4,9 @@ import {provideHttpClient, withInterceptors} from '@angular/common/http';
 
 import { routes } from './app.routes';
 import { authInterceptor, HUB_NOTIFICATION_HANDLER, OI_CONFIG_DEFAULTS, provideOiUiCommon, startOiSession } from '@oi/ui-common';
-import { Configuration } from '../model/configuration';
-import { CompanyProfileSyncService } from '../services/company-profile-sync-service';
-import { ReportStatusService } from '../services/report-status-service';
+import { Configuration } from '../model/config/configuration';
+import { CompanyProfileSyncService } from '../services/config/company-profile-sync-service';
+import { ReportStatusService } from '../services/reporting/report-status-service';
 
 import { providePrimeNG } from 'primeng/config';
 import {definePreset} from '@primeuix/themes';

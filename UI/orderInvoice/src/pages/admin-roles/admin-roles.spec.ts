@@ -4,7 +4,7 @@ import { Confirmation, ConfirmationService } from 'primeng/api';
 import { vi } from 'vitest';
 import { AdminRoles } from './admin-roles';
 import { AdminRole } from '../../model/admin/admin-role';
-import { AdminRolesService } from '../../services/admin-roles-service';
+import { AdminRolesService } from '../../services/auth/admin-roles-service';
 import { NotificationService } from '../../utils/notification-service';
 
 type Internals = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any

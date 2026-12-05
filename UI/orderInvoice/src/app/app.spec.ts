@@ -6,9 +6,9 @@ import { MenuItem, MessageService } from 'primeng/api';
 import { vi } from 'vitest';
 import { App } from './app';
 import { routes } from './app.routes';
-import { AuthService } from '../services/auth-service';
-import { ConfigService } from '../services/config-service';
-import { HubConnectionService } from '../services/hub-connection-service';
+import { AuthService } from '../services/auth/auth-service';
+import { ConfigService } from '../services/config/config-service';
+import { HubConnectionService } from '../services/signalRHub/hub-connection-service';
 
 describe('App', () => {
   const signedIn = signal(true);

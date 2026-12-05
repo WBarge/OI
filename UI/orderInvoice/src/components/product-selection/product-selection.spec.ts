@@ -4,10 +4,10 @@ import { TableLazyLoadEvent, TablePageEvent, TableRowSelectEvent } from 'primeng
 import { NEVER, of } from 'rxjs';
 import { vi } from 'vitest';
 import { ProductSelection } from './product-selection';
-import { ProductService } from '../../services/product.service';
+import { ProductService } from '../../services/order/product.service';
 import { FilterTransformerService } from '../../services/transformers/filter-transformer.service';
-import { Product } from '../../model/results/product';
-import { ProductsListResult } from '../../model/results/productsListResult';
+import { Product } from '../../model/results/product/product';
+import { ProductsListResult } from '../../model/results/product/productsListResult';
 
 describe('ProductSelection', () => {
   let component: ProductSelection;

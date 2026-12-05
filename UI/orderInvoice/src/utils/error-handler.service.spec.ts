@@ -3,7 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { MessageService } from 'primeng/api';
 import { vi } from 'vitest';
 import { ErrorHandlerService } from './error-handler.service';
-import { SessionEndedError } from '../model/session-ended-error';
+import { SessionEndedError } from '../model/misc/session-ended-error';
 
 describe('ErrorHandlerService', () => {
   let service: ErrorHandlerService;

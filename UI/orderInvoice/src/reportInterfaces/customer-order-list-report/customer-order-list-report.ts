@@ -1,9 +1,9 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { CustomerOrinatedReportGenerationService } from '../../services/customer-orinated-report-generation-service';
-import { ReportDownloadService } from '../../services/report-download-service';
-import { ReportStatusService } from '../../services/report-status-service';
+import { CustomerOrinatedReportGenerationService } from '../../services/reporting/customer-orinated-report-generation-service';
+import { ReportDownloadService } from '../../services/reporting/report-download-service';
+import { ReportStatusService } from '../../services/reporting/report-status-service';
 import { NotificationService } from '../../utils/notification-service';
 
 import { CustomerSelection } from '../../components/customer-selection/customer-selection';
@@ -14,7 +14,7 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { SelectModule } from 'primeng/select';
 import { DialogModule } from 'primeng/dialog';
 
-import { OrderStatus } from '../../model/results/orderStatus';
+import { OrderStatus } from '../../model/results/order/orderStatus';
 
 
 @Component({

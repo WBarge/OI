@@ -4,10 +4,10 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { MessageService } from 'primeng/api';
 import { vi } from 'vitest';
 import { AddressPanel } from './address-panel';
-import { Address } from '../../model/address';
-import { DropDownValues } from '../../model/results/state';
-import { ConfigService } from '../../services/config-service';
-import { Configuration } from '../../model/configuration';
+import { Address } from '../../model/order/address';
+import { DropDownValues } from '../../model/misc/dropDownValues';
+import { ConfigService } from '../../services/config/config-service';
+import { Configuration } from '../../model/config/configuration';
 
 describe('AddressPanel', () => {
   let component: AddressPanel;

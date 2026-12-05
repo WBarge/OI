@@ -1,10 +1,10 @@
 import { Component, inject, Input, input, signal,ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { Address } from '../../model/address';
-import { DropDownValues } from '../../model/results/state';
+import { Address } from '../../model/order/address';
+import { DropDownValues } from '../../model/misc/dropDownValues';
 
-import { StateService } from '../../services/state-service';
+import { StateService } from '../../services/order/state-service';
 
 import { FieldsetModule } from 'primeng/fieldset';
 import { SelectModule } from 'primeng/select';

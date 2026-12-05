@@ -5,15 +5,15 @@ import { NEVER, of } from 'rxjs';
 import { vi } from 'vitest';
 import { CustomerSelection } from './customer-selection';
 import { AddressPanel } from '../address-panel/address-panel';
-import { StateService } from '../../services/state-service';
-import { ConfigService } from '../../services/config-service';
-import { CustomerService } from '../../services/customer-service';
+import { StateService } from '../../services/order/state-service';
+import { ConfigService } from '../../services/config/config-service';
+import { CustomerService } from '../../services/order/customer-service';
 import { FilterTransformerService } from '../../services/transformers/filter-transformer.service';
-import { Configuration } from '../../model/configuration';
-import { Customer } from '../../model/results/customer';
-import { CustomerListResult } from '../../model/results/customer-list-result';
-import { CustomerSearch } from '../../model/results/customer-search';
-import { Address } from '../../model/address';
+import { Configuration } from '../../model/config/configuration';
+import { Customer } from '../../model/results/customer/customer';
+import { CustomerListResult } from '../../model/results/customer/customer-list-result';
+import { CustomerSearch } from '../../model/results/customer/customer-search';
+import { Address } from '../../model/order/address';
 
 describe('CustomerSelection', () => {
   let component: CustomerSelection;

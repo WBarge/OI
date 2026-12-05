@@ -5,9 +5,9 @@ import { ButtonDirective } from 'primeng/button';
 import { MenubarModule} from 'primeng/menubar';
 import { ToastModule } from 'primeng/toast';
 
-import { AuthService } from '../services/auth-service';
-import { ConfigService } from '../services/config-service';
-import { HubConnectionService } from '../services/hub-connection-service';
+import { AuthService } from '../services/auth/auth-service';
+import { ConfigService } from '../services/config/config-service';
+import { HubConnectionService } from '../services/signalRHub/hub-connection-service';
 
 
 @Component({

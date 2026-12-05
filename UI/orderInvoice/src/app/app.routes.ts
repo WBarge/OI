@@ -8,7 +8,7 @@ import { AdminRoles } from '../pages/admin-roles/admin-roles';
 import { AdminGroups } from '../pages/admin-groups/admin-groups';
 import { OrderSelection } from '../pages/order-selection/order-selection';
 import { CustomerManager } from '../pages/customer-manager/customer-manager';
-import { adminGuard, authGuard } from '../services/auth-guard';
+import { adminGuard, authGuard } from '../services/auth/auth-guard';
 import { AuthCallback, SignedOut } from '@oi/ui-common';
 import { CanceledOrderSelection } from '../pages/canceled-order-selection/canceled-order-selection';
 import { ReportResults } from '../pages/report-results/report-results';

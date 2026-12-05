@@ -1,9 +1,9 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 
-import { CustomerOrinatedReportGenerationService } from '../../services/customer-orinated-report-generation-service';
-import { ReportStatusService } from '../../services/report-status-service';
+import { CustomerOrinatedReportGenerationService } from '../../services/reporting/customer-orinated-report-generation-service';
+import { ReportStatusService } from '../../services/reporting/report-status-service';
 import { NotificationService } from '../../utils/notification-service';
-import { ReportDownloadService } from '../../services/report-download-service';
+import { ReportDownloadService } from '../../services/reporting/report-download-service';
 
 import { FieldsetModule } from 'primeng/fieldset';
 import { ButtonModule } from 'primeng/button';

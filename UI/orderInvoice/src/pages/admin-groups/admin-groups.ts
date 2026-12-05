@@ -11,7 +11,7 @@ import { TableModule } from 'primeng/table';
 import { ToolbarModule } from 'primeng/toolbar';
 
 import { AdminGroup, AdminGroupMember } from '../../model/admin/admin-group';
-import { AdminGroupsService } from '../../services/admin-groups-service';
+import { AdminGroupsService } from '../../services/auth/admin-groups-service';
 import { NotificationService } from '../../utils/notification-service';
 
 /**

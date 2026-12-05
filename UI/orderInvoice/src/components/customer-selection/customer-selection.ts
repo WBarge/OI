@@ -1,9 +1,9 @@
 import { Component,inject,signal ,output,OnInit, input} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { ConfigService } from '../../services/config-service';
+import { ConfigService } from '../../services/config/config-service';
 import { NotificationService } from '../../utils/notification-service';
-import { CustomerService } from '../../services/customer-service';
+import { CustomerService } from '../../services/order/customer-service';
 import { FilterTransformerService } from '../../services/transformers/filter-transformer.service';
 
 import { PhoneFormatPipe } from '../../pipes/phone-format-pipe';
@@ -23,11 +23,11 @@ import { InputMaskModule } from 'primeng/inputmask';
 import { LabelModule } from 'primeng/label';
 import { CheckboxModule } from 'primeng/checkbox';
 
-import { CustomerSearch } from '../../model/results/customer-search';
-import { CustomerListResult } from '../../model/results/customer-list-result';
-import { Configuration } from '../../model/configuration';
-import { Address } from '../../model/address';
-import { Customer } from '../../model/results/customer';
+import { CustomerSearch } from '../../model/results/customer/customer-search';
+import { CustomerListResult } from '../../model/results/customer/customer-list-result';
+import { Configuration } from '../../model/config/configuration';
+import { Address } from '../../model/order/address';
+import { Customer } from '../../model/results/customer/customer';
 
 @Component({
   selector: 'app-customer-selection',

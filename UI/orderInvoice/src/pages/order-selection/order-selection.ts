@@ -14,13 +14,13 @@ import { InputNumberModule } from 'primeng/inputnumber';
 
 import { NotificationService } from '../../utils/notification-service';
 import { FilterTransformerService } from '../../services/transformers/filter-transformer.service';
-import { OrdersService } from '../../services/orders-service';
+import { OrdersService } from '../../services/order/orders-service';
 
 import { PhoneFormatPipe } from '../../pipes/phone-format-pipe'
 
-import { OrderSearch } from '../../model/results/order-search';
-import { OrderListResult } from '../../model/results/order-list-result';
-import {OrderStatus, orderStatusToString} from '../../model/results/orderStatus';
+import { OrderSearch } from '../../model/results/order/order-search';
+import { OrderListResult } from '../../model/results/order/order-list-result';
+import {OrderStatus, orderStatusToString} from '../../model/results/order/orderStatus';
 
 
 @Component({

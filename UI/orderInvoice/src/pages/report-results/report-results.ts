@@ -16,13 +16,13 @@ import { Download } from '@primeicons/angular/download';
 
 import { NotificationService } from '../../utils/notification-service';
 import { FilterTransformerService } from '../../services/transformers/filter-transformer.service';
-import { ReportsGenerated } from '../../services/reports-generated';
-import { ReportDownloadService } from '../../services/report-download-service';
+import { ReportsGenerated } from '../../services/reporting/reports-generated';
+import { ReportDownloadService } from '../../services/reporting/report-download-service';
 
 
-import { ReportListResult } from '../../model/results/reportListResult';
-import { ReportSearch } from '../../model/results/reportSearch';
-import {OrderStatus, orderStatusToString} from '../../model/results/orderStatus';
+import { ReportListResult } from '../../model/results/reporting/reportListResult';
+import { ReportSearch } from '../../model/results/reporting/reportSearch';
+import {OrderStatus, orderStatusToString} from '../../model/results/order/orderStatus';
 
 @Component({
   imports: [TableModule,

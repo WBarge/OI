@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 
 
 import { NotificationService } from '../../utils/notification-service';
-import { ProductService } from '../../services/product.service';
+import { ProductService } from '../../services/order/product.service';
 import { FilterTransformerService } from '../../services/transformers/filter-transformer.service';
 
 import { FilterMetadata } from 'primeng/api';
@@ -15,8 +15,8 @@ import { IftaLabelModule } from 'primeng/iftalabel';
 import { InputTextModule} from 'primeng/inputtext';
 import { InputNumberModule } from 'primeng/inputnumber';
 
-import { ProductsListResult } from '../../model/results/productsListResult';
-import { Product } from '../../model/results/product';
+import { ProductsListResult } from '../../model/results/product/productsListResult';
+import { Product } from '../../model/results/product/product';
 
 
 @Component({

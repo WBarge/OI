@@ -5,10 +5,10 @@ import { Confirmation, ConfirmationService } from 'primeng/api';
 import { vi } from 'vitest';
 import { AdminUsers, MIN_PASSWORD_LENGTH } from './admin-users';
 import { AdminUser } from '../../model/admin/admin-user';
-import { AdminGroupsService } from '../../services/admin-groups-service';
-import { AdminRolesService } from '../../services/admin-roles-service';
-import { AdminUsersService } from '../../services/admin-users-service';
-import { AuthService } from '../../services/auth-service';
+import { AdminGroupsService } from '../../services/auth/admin-groups-service';
+import { AdminRolesService } from '../../services/auth/admin-roles-service';
+import { AdminUsersService } from '../../services/auth/admin-users-service';
+import { AuthService } from '../../services/auth/auth-service';
 import { NotificationService } from '../../utils/notification-service';
 
 // the component's members are protected; the specs reach them by name

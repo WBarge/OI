@@ -13,10 +13,10 @@ import { TagModule } from 'primeng/tag';
 import { ToolbarModule } from 'primeng/toolbar';
 
 import { AdminUser } from '../../model/admin/admin-user';
-import { AdminGroupsService } from '../../services/admin-groups-service';
-import { AdminRolesService } from '../../services/admin-roles-service';
-import { AdminUsersService } from '../../services/admin-users-service';
-import { AuthService } from '../../services/auth-service';
+import { AdminGroupsService } from '../../services/auth/admin-groups-service';
+import { AdminRolesService } from '../../services/auth/admin-roles-service';
+import { AdminUsersService } from '../../services/auth/admin-users-service';
+import { AuthService } from '../../services/auth/auth-service';
 import { NotificationService } from '../../utils/notification-service';
 
 /** Mirrors the server's password rule (AuthPolicy.MinPasswordLength). The server is what enforces it. */

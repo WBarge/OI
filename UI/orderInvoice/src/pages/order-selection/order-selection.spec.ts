@@ -5,10 +5,10 @@ import { TableLazyLoadEvent, TablePageEvent, TableRowSelectEvent } from 'primeng
 import { NEVER, of } from 'rxjs';
 import { vi } from 'vitest';
 import { OrderSelection } from './order-selection';
-import { OrdersService } from '../../services/orders-service';
+import { OrdersService } from '../../services/order/orders-service';
 import { FilterTransformerService } from '../../services/transformers/filter-transformer.service';
-import { OrderListResult } from '../../model/results/order-list-result';
-import { OrderSearch } from '../../model/results/order-search';
+import { OrderListResult } from '../../model/results/order/order-list-result';
+import { OrderSearch } from '../../model/results/order/order-search';
 
 describe('OrderSelection', () => {
   let component: OrderSelection;

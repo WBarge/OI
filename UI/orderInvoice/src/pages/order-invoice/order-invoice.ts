@@ -3,29 +3,29 @@ import { Router,ActivatedRoute } from '@angular/router';
 import {CurrencyPipe} from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-import { ConfigService } from '../../services/config-service';
-import { OrdersService } from '../../services/orders-service';
-import { CustomerService } from '../../services/customer-service';
+import { ConfigService } from '../../services/config/config-service';
+import { OrdersService } from '../../services/order/orders-service';
+import { CustomerService } from '../../services/order/customer-service';
 import { NotificationService } from '../../utils/notification-service';
-import { TermsService } from '../../services/terms-service';
-import { ReportGenerationService } from '../../services/report-generation-service';
-import { ReportDownloadService } from '../../services/report-download-service';
-import { ReportStatusService } from '../../services/report-status-service';
+import { TermsService } from '../../services/order/terms-service';
+import { ReportGenerationService } from '../../services/reporting/report-generation-service';
+import { ReportDownloadService } from '../../services/reporting/report-download-service';
+import { ReportStatusService } from '../../services/reporting/report-status-service';
 
 import { AddressPanel } from '../../components/address-panel/address-panel';
 import { CustomerSelection } from '../../components/customer-selection/customer-selection';
 import { ProductSelection } from '../../components/product-selection/product-selection';
 
-import { Configuration } from '../../model/configuration';
-import { Address } from '../../model/address';
-import { CustomerSearch } from '../../model/results/customer-search';
-import { Customer } from '../../model/results/customer';
-import { ProductOrdered } from '../../model/results/product-ordered';
+import { Configuration } from '../../model/config/configuration';
+import { Address } from '../../model/order/address';
+import { CustomerSearch } from '../../model/results/customer/customer-search';
+import { Customer } from '../../model/results/customer/customer';
+import { ProductOrdered } from '../../model/results/order/product-ordered';
 import { PhoneFormatPipe } from '../../pipes/phone-format-pipe';
-import { Product } from '../../model/results/product';
-import { Order } from '../../model/results/order';
-import { DropDownValues } from '../../model/results/state';
-import {OrderStatus, orderStatusToString} from '../../model/results/orderStatus';
+import { Product } from '../../model/results/product/product';
+import { Order } from '../../model/results/order/order';
+import { DropDownValues } from '../../model/misc/dropDownValues';
+import {OrderStatus, orderStatusToString} from '../../model/results/order/orderStatus';
 
 
 import { FieldsetModule } from 'primeng/fieldset';
@@ -39,6 +39,8 @@ import { LabelModule } from 'primeng/label';
 import { DividerModule } from 'primeng/divider';
 import { TableModule } from 'primeng/table';
 import { Trash } from '@primeicons/angular/trash';
+import { ChevronDown } from '@primeicons/angular/chevron-down';
+import { ChevronRight } from '@primeicons/angular/chevron-right';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { SplitterModule } from 'primeng/splitter';
@@ -65,6 +67,8 @@ import { it } from 'vitest';
     DividerModule,
     TableModule,
     Trash,
+    ChevronDown,
+    ChevronRight,
     DialogModule,
     ButtonModule,
     SplitterModule,
@@ -252,6 +256,7 @@ export class OrderInvoice implements OnInit {
     }
     return status === 'ready';
   }
+
   public processTermsReusults(terms:string[]){
     if (terms.length > 0){
       const termObjects:DropDownValues[] = terms.map(term => ({ name: term, code: term }));

@@ -3,9 +3,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Subject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import { HubTest } from './hub-test';
-import { HubTestService } from '../../services/hub-test-service';
-import { SignalRService } from '../../services/signalr.service';
-import { HubTestResult } from '../../model/results/hub-test-result';
+import { HubTestService } from '../../services/signalRHub/hub-test-service';
+import { SignalRService } from '../../services/signalRHub/signalr.service';
+import { HubTestResult } from '../../model/results/hub/hub-test-result';
 
 describe('HubTest', () => {
   let fixture: ComponentFixture<HubTest>;

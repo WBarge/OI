@@ -10,7 +10,7 @@ import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 
 import { AdminRole } from '../../model/admin/admin-role';
-import { AdminRolesService } from '../../services/admin-roles-service';
+import { AdminRolesService } from '../../services/auth/admin-roles-service';
 import { NotificationService } from '../../utils/notification-service';
 
 /** List, add and delete roles. Roles are given to users on the Users page. Administrators only. */

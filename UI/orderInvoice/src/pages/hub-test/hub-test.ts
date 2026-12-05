@@ -4,8 +4,8 @@ import { finalize } from 'rxjs';
 import { ButtonDirective } from 'primeng/button';
 import { MessageModule } from 'primeng/message';
 
-import { HubTestService } from '../../services/hub-test-service';
-import { SignalRService } from '../../services/signalr.service';
+import { HubTestService } from '../../services/signalRHub/hub-test-service';
+import { SignalRService } from '../../services/signalRHub/signalr.service';
 
 /**
  * Temporary page that exercises the whole path: this page -> Reporting API -> hub -> back to this

@@ -79,12 +79,13 @@
     </span>
   </div>
 <p-divider />
-<p-table id="itemsTable" [value]="items" (dblclick)="onOrderItemsDoubleClick($event)">
+<p-table id="itemsTable" [value]="items" dataKey="idValue" (dblclick)="onOrderItemsDoubleClick($event)">
   <ng-template #header>
     <tr>
-      <th colspan="7" class="gridHeader" >Items Ordered</th>
+      <th colspan="8" class="gridHeader" >Items Ordered</th>
     </tr>
     <tr>
+      <th></th>
       <th>SKU</th>
       <th>Name</th>
       <th>Description</th>
@@ -94,8 +95,17 @@
       <th></th>
     </tr>
   </ng-template>
-  <ng-template #body let-item>
+  <ng-template #body let-item let-expanded="expanded">
     <tr>
+      <td>
+        <button pButton type="button" [pRowToggler]="item" [text]="true" [rounded]="true">
+          @if (expanded) {
+            <svg data-p-icon="chevron-down"></svg>
+          } @else {
+            <svg data-p-icon="chevron-right"></svg>
+          }
+        </button>
+      </td>
       <td>{{item.sku}}</td>
       <td>{{item.name}}</td>
       <td>{{item.description}}</td>
@@ -107,6 +117,29 @@
           <button pButton (click)="delete(item)" iconOnly="true" ><svg data-p-icon="trash"></svg></button>
         </div>
 
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template #expandedrow let-item>
+    <tr>
+      <td colspan="3">
+        <!-- nested table -->
+        <p-table [value]="item.options" dataKey="item.idValue">
+          <ng-template #header>
+            <tr>
+              <th>Id</th>
+              <th>Customer</th>
+              <th>Date</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-option>
+            <tr>
+              <td>{{option.idValue}}</td>
+              <td>{{option.name}}</td>
+              <td>{{option.someDate}}</td>
+            </tr>
+          </ng-template>
+        </p-table>
       </td>
     </tr>
   </ng-template>
