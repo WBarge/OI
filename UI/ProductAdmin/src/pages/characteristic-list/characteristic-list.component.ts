@@ -20,8 +20,6 @@ import { IftaLabelModule } from 'primeng/iftalabel';
 import { Characteristic } from '../../models/results/characteristic';
 import { CharacteristicValue } from '../../models/results/characteristic-value';
 
-
-
 @Component({
   imports: [TableModule,
       InputTextModule,
@@ -46,7 +44,6 @@ export class CharacteristicListComponent implements OnInit {
 
   private msgService=inject(MessageService);
   private dataService=inject(CharacteristicService);
-  private router=inject(Router);
 
   public characteristics:Characteristic[] = [];
   public selectedCharacteristic!:Characteristic;
@@ -83,6 +80,7 @@ export class CharacteristicListComponent implements OnInit {
     this.dataService.addCharacteristic(characteristicToAdd.name)
     .subscribe((newId:string) => {
       characteristicToAdd.idValue = newId;
+      characteristicToAdd.values  = [];
       this.characteristics.push(characteristicToAdd);
       this.newCharacteristic = new Characteristic();
     });

@@ -25,7 +25,7 @@
 
 .product-splitter {
   width: 100%;
-  height: calc(100% - 1rem);
+  height: calc(100% + 1rem);
   margin-bottom: 1rem;
 }
 

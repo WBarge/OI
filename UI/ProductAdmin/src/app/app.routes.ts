@@ -6,7 +6,6 @@ import { ProductComponent } from '../pages/product/product.component';
 import { OptionListComponent } from '../pages/option-list/option-list.component';
 import { OptionComponent } from '../pages/option/option.component';
 import { CharacteristicListComponent } from '../pages/characteristic-list/characteristic-list.component';
-import { CharacteristicComponent } from '../pages/characteristic/characteristic.component';
 
 export const routes: Routes = [
   // the pages anyone may reach: the two OI.Auth sends the browser back to (after signing in, after signing out;
@@ -25,7 +24,6 @@ export const routes: Routes = [
       { path:'options',component: OptionListComponent},
       {path:'option/:optionId',component: OptionComponent},
       {path:'characteristics',component: CharacteristicListComponent},
-      {path:'characteristic/:charId',component:CharacteristicComponent}
     ]
   }
 ];
