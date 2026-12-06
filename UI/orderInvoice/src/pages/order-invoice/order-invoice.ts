@@ -98,8 +98,14 @@ export class OrderInvoice implements OnInit {
   private changeDetector = inject(ChangeDetectorRef);
 
   public configuration = signal<Configuration | null>(null);
+
+  //a set of toggles for the options assoicated with a product - the string will be present when toggled on
+  //the string will be absent when toggled off
+  //the string represents an unquie id for each option
+  //a Set<string> is used so we can control multiple items - ie mulitple options for a product
+  //see help functions (toggle) later in class
   public optionRows = signal<Set<string>>(new Set());
-  public charRows = signal<Set<string>>(new Set());
+  public charRows = signal<Set<string>>(new Set());//same but for the characteristics assoicated with a product
 
   public oiMode: string = "Order";
   public showCustomerDialog:boolean = false;
@@ -358,9 +364,11 @@ export class OrderInvoice implements OnInit {
         });
   }
 
+  //convenent wrappers to simplify using the toggles
   public toggleOptions(key: string) { this.toggle(this.optionRows, key); }
   public toggleChars(key: string) { this.toggle(this.charRows, key); }
 
+  //the toggle logic for any toggle
   private toggle(state: WritableSignal<Set<string>>, key: string) {
     state.update(s => {
       const next = new Set(s);
@@ -447,10 +455,10 @@ export class OrderInvoice implements OnInit {
   }
 
   public updateOrder(event:any){
-    const orderToCreate:Order|null = this.produceOrder();
-    if (orderToCreate !== null)
+    const orderToUpdate:Order|null = this.produceOrder();
+    if (orderToUpdate !== null)
     {
-      this.orderService.updateOrder(orderToCreate).subscribe();
+      this.orderService.updateOrder(orderToUpdate).subscribe();
     }
   }
 

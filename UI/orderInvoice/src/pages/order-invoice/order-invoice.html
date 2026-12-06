@@ -79,18 +79,19 @@
     </span>
   </div>
 <p-divider />
-<p-table id="itemsTable" [value]="items" dataKey="idValue" (dblclick)="onOrderItemsDoubleClick($event)">
+<p-table id="itemsTable" [value]="items" dataKey="idValue"  (dblclick)="onOrderItemsDoubleClick($event)">
   <ng-template #header>
     <tr>
       <th colspan="10" class="gridHeader" >Items Ordered</th>
     </tr>
     <tr>
-      <th></th>
+      <th style="width: 3rem"></th>
+      <th style="width: 3rem"></th>
       <th>SKU</th>
       <th>Name</th>
       <th>Description</th>
       <th>Price</th>
-      <th>Quantity</th>
+      <th >Quantity</th>
       <th>Total</th>
       <th></th>
     </tr>
@@ -99,8 +100,8 @@
     <tr>
       <td>
         @if (item.options?.length) {
-          <button pButton type="button" [text]="true" [rounded]="true" (click)="toggleOptions(item.idValue)">
-            Paid Options
+          <button pButton type="button" size="small" [text]="true" [rounded]="true" (click)="toggleOptions(item.idValue)">
+            Paid <br/> Options
             @if (optionRows().has(item.idValue)) {
               <svg data-p-icon="chevron-down"></svg>
             } @else {
@@ -111,8 +112,8 @@
       </td>
       <td>
         @if (item.characteristics?.length) {
-          <button pButton type="button" [text]="true" [rounded]="true" (click)="toggleChars(item.idValue)">
-            Free Options
+          <button pButton type="button" size="small" [text]="true" [rounded]="true" (click)="toggleChars(item.idValue)">
+            Free <br/> Options
             @if (charRows().has(item.idValue)) {
               <svg data-p-icon="chevron-down"></svg>
             } @else {
@@ -124,7 +125,7 @@
       <td>{{item.name}}</td>
       <td>{{item.description}}</td>
       <td>{{item.price | currency}}</td>
-      <td><p-inputnumber id="quantity"  [(ngModel)]="item.quantity" (ngModelChange)="onQuantityChange($event,item)"  [readonly]="isReadOnly"/></td>
+      <td><p-inputnumber id="quantity" [(ngModel)]="item.quantity" (ngModelChange)="onQuantityChange($event,item)" size="small" [inputStyle]="{ width: '3rem', 'text-align': 'right' }" [readonly]="isReadOnly"/></td>
       <td>{{item.total | currency}}</td>
       <td>
         <div class="rightAlign">
@@ -152,7 +153,6 @@
         </td>
       </tr>
     }
-
     @if (charRows().has(item.idValue)) {
       <tr>
         <td colspan="6">
