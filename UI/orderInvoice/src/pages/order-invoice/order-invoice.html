@@ -82,7 +82,7 @@
 <p-table id="itemsTable" [value]="items" dataKey="idValue" (dblclick)="onOrderItemsDoubleClick($event)">
   <ng-template #header>
     <tr>
-      <th colspan="8" class="gridHeader" >Items Ordered</th>
+      <th colspan="10" class="gridHeader" >Items Ordered</th>
     </tr>
     <tr>
       <th></th>
@@ -95,17 +95,31 @@
       <th></th>
     </tr>
   </ng-template>
-  <ng-template #body let-item let-expanded="expanded">
+  <ng-template #body let-item >
     <tr>
       <td>
-        <button pButton type="button" [pRowToggler]="item" [text]="true" [rounded]="true">
-          @if (expanded) {
-            <svg data-p-icon="chevron-down"></svg>
-          } @else {
-            <svg data-p-icon="chevron-right"></svg>
-          }
-        </button>
+        @if (item.options?.length) {
+          <button pButton type="button" [text]="true" [rounded]="true" (click)="toggleOptions(item.idValue)">
+            Paid Options
+            @if (optionRows().has(item.idValue)) {
+              <svg data-p-icon="chevron-down"></svg>
+            } @else {
+              <svg data-p-icon="chevron-right"></svg>
+            }
+          </button>
+        }
       </td>
+      <td>
+        @if (item.characteristics?.length) {
+          <button pButton type="button" [text]="true" [rounded]="true" (click)="toggleChars(item.idValue)">
+            Free Options
+            @if (charRows().has(item.idValue)) {
+              <svg data-p-icon="chevron-down"></svg>
+            } @else {
+              <svg data-p-icon="chevron-right"></svg>
+            }
+          </button>
+        }
       <td>{{item.sku}}</td>
       <td>{{item.name}}</td>
       <td>{{item.description}}</td>
@@ -116,32 +130,53 @@
         <div class="rightAlign">
           <button pButton (click)="delete(item)" iconOnly="true" ><svg data-p-icon="trash"></svg></button>
         </div>
+      </td>
+    </tr>
+     @if (optionRows().has(item.idValue)) {
+      <tr>
+        <td colspan="4">
+          <p-table [value]="item.options">
+            <ng-template #header>
+              <tr>
+                <th>Option</th>
+                <th>Included In Price</th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-option>
+              <tr>
+                <td>{{option.name}}</td>
+                <td>{{option.price | currency}}</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </td>
+      </tr>
+    }
 
-      </td>
-    </tr>
-  </ng-template>
-  <ng-template #expandedrow let-item>
-    <tr>
-      <td colspan="3">
-        <!-- nested table -->
-        <p-table [value]="item.options" dataKey="item.idValue">
-          <ng-template #header>
+    @if (charRows().has(item.idValue)) {
+      <tr>
+        <td colspan="6">
+          <p-table [value]="item.characteristics">
+             <ng-template #header>
             <tr>
-              <th>Id</th>
-              <th>Customer</th>
-              <th>Date</th>
+              <th></th>
+              <th></th>
+              <th>Describer</th>
+              <th>Option</th>
             </tr>
           </ng-template>
-          <ng-template #body let-option>
+          <ng-template #body let-charact>
             <tr>
-              <td>{{option.idValue}}</td>
-              <td>{{option.name}}</td>
-              <td>{{option.someDate}}</td>
+              <td></td>
+              <td></td>
+              <td>{{charact.name}}</td>
+              <td>{{charact.characteristicValue}}</td>
             </tr>
           </ng-template>
-        </p-table>
-      </td>
-    </tr>
+          </p-table>
+        </td>
+      </tr>
+    }
   </ng-template>
 </p-table>
 <p-splitter class="customerArea" [panelSizes]="[72, 28]">

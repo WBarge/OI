@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal, ChangeDetectorRef } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectorRef, WritableSignal } from '@angular/core';
 import { Router,ActivatedRoute } from '@angular/router';
 import {CurrencyPipe} from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { ConfigService } from '../../services/config/config-service';
 import { OrdersService } from '../../services/order/orders-service';
 import { CustomerService } from '../../services/order/customer-service';
+import { ProductService } from '../../services/order/product.service'
 import { NotificationService } from '../../utils/notification-service';
 import { TermsService } from '../../services/order/terms-service';
 import { ReportGenerationService } from '../../services/reporting/report-generation-service';
@@ -26,6 +27,7 @@ import { Product } from '../../model/results/product/product';
 import { Order } from '../../model/results/order/order';
 import { DropDownValues } from '../../model/misc/dropDownValues';
 import {OrderStatus, orderStatusToString} from '../../model/results/order/orderStatus';
+import { OrderMode } from '../../model/order/OrderMode';
 
 
 import { FieldsetModule } from 'primeng/fieldset';
@@ -46,7 +48,7 @@ import { ButtonModule } from 'primeng/button';
 import { SplitterModule } from 'primeng/splitter';
 import { TextareaModule } from 'primeng/textarea';
 import { IftaLabelModule  } from 'primeng/iftalabel';
-import { it } from 'vitest';
+
 
 
 
@@ -84,6 +86,7 @@ export class OrderInvoice implements OnInit {
 
   private configService = inject(ConfigService);
   private customerService = inject(CustomerService);
+  private productService = inject(ProductService);
   private termsService = inject(TermsService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -95,6 +98,9 @@ export class OrderInvoice implements OnInit {
   private changeDetector = inject(ChangeDetectorRef);
 
   public configuration = signal<Configuration | null>(null);
+  public optionRows = signal<Set<string>>(new Set());
+  public charRows = signal<Set<string>>(new Set());
+
   public oiMode: string = "Order";
   public showCustomerDialog:boolean = false;
   public showProductDialog:boolean = false;
@@ -323,20 +329,46 @@ export class OrderInvoice implements OnInit {
       return;
     }
     else{
-      const tempItem:ProductOrdered = new ProductOrdered();
-      tempItem.idValue = "";
-      tempItem.productId = data.idValue;
-      tempItem.name= data.name;
-      tempItem.description= data.shortDescription;
-      tempItem.nonTaxable = data.nonTaxable;
-      tempItem.sku= data.sku;
-      tempItem.price= data.price;
-      tempItem.quantity= 1;
-      tempItem.total= (data.price * 1);
-      this.items.push(tempItem);
-      this.calculateTotals();
+      this.productService.getProductById(data.idValue).subscribe((result:Product)=>{
+        const tempItem:ProductOrdered = new ProductOrdered();
+        tempItem.idValue = this.newGuid();
+        tempItem.newItem = true;
+        tempItem.productId = result.idValue;
+        tempItem.name= result.name;
+        tempItem.description= result.shortDescription;
+        tempItem.nonTaxable = result.nonTaxable;
+        tempItem.sku= result.sku;
+        tempItem.price= result.price;
+        tempItem.quantity= 1;
+        tempItem.total= (result.price * 1);
+        tempItem.options = result.options;
+        tempItem.characteristics = result.characteristics;
+        this.items.push(tempItem);
+        this.calculateTotals();
+      });
     }
   }
+
+  private newGuid(): string {
+    return typeof crypto?.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = (Math.random() * 16) | 0;
+          return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+        });
+  }
+
+  public toggleOptions(key: string) { this.toggle(this.optionRows, key); }
+  public toggleChars(key: string) { this.toggle(this.charRows, key); }
+
+  private toggle(state: WritableSignal<Set<string>>, key: string) {
+    state.update(s => {
+      const next = new Set(s);
+      next.has(key) ? next.delete(key) : next.add(key);
+      return next;
+  });
+}
+
 
   public calculateTotals() {
     console.log(this.items.map(item => ({
@@ -588,8 +620,4 @@ export class OrderInvoice implements OnInit {
 
 }
 
-enum OrderMode {
-  New = 'NEW',
-  Edit = 'EDIT',
-  View = 'VIEW'
-}
+

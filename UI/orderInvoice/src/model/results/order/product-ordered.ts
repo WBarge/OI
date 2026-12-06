@@ -1,7 +1,9 @@
 import {ProductOption} from '../product/ProductOption'
+import { ProductCharacteristic } from "../product/product-characteristic";
 
 export class ProductOrdered {
   idValue!: string;
+  newItem!:boolean;
   productId!:string;
   name!: string;
   description!: string;
@@ -10,5 +12,7 @@ export class ProductOrdered {
   price!: number;
   quantity!: number;
   total!: number;
-  options!:ProductOption[]
+  options!:ProductOption[];
+  characteristics!:ProductCharacteristic[];
+
 }
