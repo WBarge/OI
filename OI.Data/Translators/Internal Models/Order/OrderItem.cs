@@ -11,5 +11,7 @@ internal class OrderItem : IOrderItem
     public decimal Price { get; set; }
     public int Quantity { get; set; }
     public decimal Total { get; set; }
+    public IEnumerable<IOrderItemOption> Options { get; set; }
+    public IEnumerable<IOrderItemCharacteristic> Characteristics { get; set; }
     public Guid ProductId { get; set; }
 }

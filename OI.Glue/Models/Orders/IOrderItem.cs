@@ -1,4 +1,6 @@
-﻿namespace OI.Glue.Models.Orders;
+﻿using System.Dynamic;
+
+namespace OI.Glue.Models.Orders;
 
 public interface IOrderItem
 {
@@ -51,4 +53,7 @@ public interface IOrderItem
     /// The total for this order item. Price * Quantity
     /// </summary>
     decimal Total { get; set; }
+
+    IEnumerable<IOrderItemOption> Options { get; set; }
+    IEnumerable<IOrderItemCharacteristic> Characteristics { get; set; }
 }

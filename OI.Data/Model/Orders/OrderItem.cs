@@ -135,4 +135,14 @@ internal class OrderItem
     /// </summary>
     /// <value>The modified.</value>
     public DateTime? Modified { get; set; }
+
+    /// <summary>
+    /// Gets or sets the options associated with the order item.
+    /// </summary>
+    public ICollection<OrderItemOption>? Options { get; set; } = new List<OrderItemOption>();
+
+    /// <summary>
+    /// Gets or sets the characteristics associated with the order item.
+    /// </summary>
+    public ICollection<OrderItemCharacteristic>? Characteristics { get; set; } = new List<OrderItemCharacteristic>();
 }

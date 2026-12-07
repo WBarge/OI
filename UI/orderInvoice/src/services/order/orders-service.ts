@@ -12,6 +12,8 @@ import { ListRequest } from '../../model/requests/list-request';
 import { OrderSearch } from '../../model/results/order/order-search';
 import { Order } from '../../model/results/order/order';
 import { ProductOrdered } from '../../model/results/order/product-ordered';
+import { ProductOption } from '../../model/results/product/ProductOption';
+import { ProductCharacteristic } from '../../model/results/product/product-characteristic';
 
 
 @Service()
@@ -71,16 +73,25 @@ export class OrdersService {
               tempItem.quantity = item.quantity;
               tempItem.total = item.total;
               tempItem.productId = item.productId;
-              // tempItem.options = [{
-              //   idValue:1,
-              //   name:"test1",
-              //   someDate:new Date()
-              // },
-              // {
-              //   idValue:2,
-              //   name:"test2",
-              //   someDate:new Date()
-              // }];
+              tempItem.options = item.options.map((option:any)=>{
+                const tempOption = new ProductOption();
+                tempOption.idValue = option.id;
+                tempOption.productOptionId = option.productOptionId;
+                tempOption.name = option.name;
+                tempOption.price = option.price;
+                tempOption.productId = option.productId;
+                tempOption.productOptionId = option.productOptionId;
+                return tempOption;
+              });
+              tempItem.characteristics = item.characteristics.map((charact:any)=>{
+                const tempChar = new ProductCharacteristic();
+                tempChar.idValue = charact.id;
+                tempChar.productCharacteristicId = charact.productCharacteristicId;
+                tempChar.productId = charact.productId;
+                tempChar.name = charact.name;
+                tempChar.characteristicValue = charact.value;
+                return tempChar;
+              });
               return tempItem;
             });
             tempOrder.subTotal = order.subTotal;
@@ -237,6 +248,25 @@ export class OrdersService {
       orderItem.price = item.price;
       orderItem.quantity = item.quantity;
       orderItem.total = item.total;
+      orderItem.options = item.options.map((option:any)=>{
+        const tempOption = new ProductOption();
+        tempOption.idValue = option.id;
+        tempOption.productOptionId = option.productOptionId;
+        tempOption.name = option.name;
+        tempOption.price = option.price;
+        tempOption.productId = option.productId;
+        tempOption.productOptionId = option.productOptionId;
+        return tempOption;
+      });
+      orderItem.characteristics = item.characteristics.map((charact:any)=>{
+        const tempChar = new ProductCharacteristic();
+        tempChar.idValue = charact.id;
+        tempChar.productCharacteristicId = charact.productCharacteristicId;
+        tempChar.productId = charact.productId;
+        tempChar.name = charact.name;
+        tempChar.characteristicValue = charact.Value;
+        return tempChar;
+      });
       return orderItem;
     });
     order.subTotal = created.subTotal;
@@ -298,7 +328,24 @@ export class OrdersService {
         sku: item.sku,
         price: item.price,
         quantity: item.quantity,
-        total: item.total
+        total: item.total,
+        options: item.options.map((option:ProductOption)=>({
+          id: item.newItem === false ? option.idValue :null,
+          productOptionId: item.newItem ? option.idValue:option.productOptionId,
+          orderItemId: item.idValue || null,
+          optionId: option.optionId,
+          productId:option.productId,
+          name:option.name,
+          price:option.price
+        })),
+        Characteristics: item.characteristics.map((char:ProductCharacteristic)=>({
+          id: item.newItem === false ? char.idValue :null,
+          productCharacteristicId: item.newItem ? char.idValue:char.productCharacteristicId,
+          orderItemId: item.idValue || null,
+          productId:char.productId,
+          name:char.name,
+          value:char.characteristicValue
+        }))
       })),
       estimateReportId: order.estimateReportId,
       orderReportId: order.orderReportId,

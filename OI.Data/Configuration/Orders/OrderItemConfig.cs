@@ -15,10 +15,12 @@ internal class OrderItemConfig : IEntityTypeConfiguration<OrderItem>,IServiceCon
         builder.HasKey(oi => oi.Id);
         builder.Property(oi => oi.Id)
             .HasColumnName("Id");
+
         // Configure foreign key relationship
         builder.HasOne(oi => oi.Order)
             .WithMany(o => o.OrderItems)
             .HasForeignKey(oi => oi.OrderId);
+
         builder.Property(oi => oi.OrderId)
             .HasColumnName("OrderId");
         builder.Property(oi => oi.ProductId)

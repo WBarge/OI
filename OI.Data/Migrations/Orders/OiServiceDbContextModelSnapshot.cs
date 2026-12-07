@@ -16,7 +16,7 @@ partial class OiServiceDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201203835_AddNotesToOrder";
+    public override string LastMigrationId => "20261207194248_AddOrderItemDetails";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -391,6 +391,78 @@ partial class OiServiceDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("OrderItems");
             });
 
+        modelBuilder.Entity("OI.Data.Model.Orders.OrderItemCharacteristic", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("Name");
+
+                b.Property<Guid>("OrderItemId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("ProductCharacteristicId")
+                    .HasColumnType("uniqueidentifier")
+                    .HasColumnName("ProductCharacteristicId");
+
+                b.Property<Guid>("ProductId")
+                    .HasColumnType("uniqueidentifier")
+                    .HasColumnName("ProductId");
+
+                b.Property<string>("Value")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)")
+                    .HasColumnName("Value");
+
+                b.HasKey("Id");
+
+                b.HasIndex("OrderItemId");
+
+                b.ToTable("OrderItemCharacteristic");
+            });
+
+        modelBuilder.Entity("OI.Data.Model.Orders.OrderItemOption", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("nvarchar(128)")
+                    .HasColumnName("Name");
+
+                b.Property<Guid>("OptionId")
+                    .HasColumnType("uniqueidentifier")
+                    .HasColumnName("OptionId");
+
+                b.Property<Guid>("OrderItemId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<decimal>("Price")
+                    .HasColumnType("decimal(18,2)")
+                    .HasColumnName("Price");
+
+                b.Property<Guid>("ProductId")
+                    .HasColumnType("uniqueidentifier")
+                    .HasColumnName("ProductId");
+
+                b.Property<Guid>("ProductOptionId")
+                    .HasColumnType("uniqueidentifier")
+                    .HasColumnName("ProductOptionId");
+
+                b.HasKey("Id");
+
+                b.HasIndex("OrderItemId");
+
+                b.ToTable("OrderItemOptions");
+            });
+
         modelBuilder.Entity("OI.Data.Model.Orders.State", b =>
             {
                 b.Property<Guid>("Id")
@@ -737,9 +809,38 @@ partial class OiServiceDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Order");
             });
 
+        modelBuilder.Entity("OI.Data.Model.Orders.OrderItemCharacteristic", b =>
+            {
+                b.HasOne("OI.Data.Model.Orders.OrderItem", "Item")
+                    .WithMany("Characteristics")
+                    .HasForeignKey("OrderItemId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Item");
+            });
+
+        modelBuilder.Entity("OI.Data.Model.Orders.OrderItemOption", b =>
+            {
+                b.HasOne("OI.Data.Model.Orders.OrderItem", "Item")
+                    .WithMany("Options")
+                    .HasForeignKey("OrderItemId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Item");
+            });
+
         modelBuilder.Entity("OI.Data.Model.Orders.Order", b =>
             {
                 b.Navigation("OrderItems");
+            });
+
+        modelBuilder.Entity("OI.Data.Model.Orders.OrderItem", b =>
+            {
+                b.Navigation("Characteristics");
+
+                b.Navigation("Options");
             });
 #pragma warning restore 612, 618
     }

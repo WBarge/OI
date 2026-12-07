@@ -38,6 +38,9 @@ namespace ProductManager.Service.Models.Request
         /// </summary>
         public decimal Price { get; set; } = decimal.Zero;
 
+        /// <summary>
+        /// the cost of the product without any options
+        /// </summary>
         public decimal BaseCost { get; set; } = decimal.Zero;
 
         /// <summary>
@@ -123,6 +126,9 @@ namespace ProductManager.Service.Models.Request
         /// </summary>
         public Guid ProductId { get; set; } = Guid.Empty;
 
+        /// <summary>
+        /// The monetary cost of the option.
+        /// </summary>
         public decimal Cost { get; set; }
 
         /// <summary>

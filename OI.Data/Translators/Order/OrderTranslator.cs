@@ -11,7 +11,7 @@ internal static class OrderTranslator
         {
             return null;
         }
-        return new Internal_Models.Order.Order
+        Internal_Models.Order.Order temp = new()
         {
             Id = order.Id,
             OrderNumber = order.OrderNumber,
@@ -46,6 +46,8 @@ internal static class OrderTranslator
             Notes = order.Notes,
             Status = order.CalculateOrderStatus()
         };
+
+        return temp;
     }
 
     public static IQueryable<OrderSearch> ToSearchResult(this IQueryable<Model.Orders.Order> orders)

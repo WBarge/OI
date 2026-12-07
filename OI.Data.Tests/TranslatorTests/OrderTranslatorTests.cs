@@ -561,7 +561,7 @@ public class OrderTranslatorTests
             Shipping = 0m,
             Tax = 0m,
             Total = 0m,
-            OrderItems = null,
+            OrderItems = new List<OrderItem>(),
             Created = DateTime.UtcNow
         };
 

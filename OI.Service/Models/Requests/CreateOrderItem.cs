@@ -12,6 +12,7 @@ public class CreateOrderItem : ICreateOrderItem
 
     /// <summary>Gets or sets the product identifier.</summary>
     public Guid ProductId { get; set; }
+
     /// <summary>Gets or sets the name of the order item.</summary>
     public string Name { get; set; } = string.Empty;
     /// <summary>Gets or sets the description of the order item.</summary>
@@ -31,4 +32,51 @@ public class CreateOrderItem : ICreateOrderItem
     /// Gets or sets a value indicating whether the item is exempt from taxation.
     /// </summary>
     public bool NonTaxable { get; set; }
+
+    /// <summary>
+    /// Gets or sets the options associated with the order item.
+    /// </summary>
+    public IEnumerable<OrderItemOption>? Options { get; set; }
+
+    IEnumerable<IOrderItemOption>? ICreateOrderItem.Options
+    {
+        get => Options;
+        set => Options = value?.Select(ToCreateOrderItemOption).ToList();
+    }
+
+    private OrderItemOption ToCreateOrderItemOption(IOrderItemOption option)
+    {
+        return option as OrderItemOption ?? new OrderItemOption
+        {
+            OrderItemId = option.OrderItemId,
+            ProductOptionId = option.ProductOptionId,
+            OptionId = option.OptionId,
+            ProductId = option.ProductId,
+            Name = option.Name,
+            Price = option.Price
+        };
+    }
+
+    /// <summary>
+    /// Gets or sets the characteristics associated with the order item.
+    /// </summary>
+    public IEnumerable<OrderItemCharacteristic>? Characteristics { get; set; }
+
+    IEnumerable<IOrderItemCharacteristic>? ICreateOrderItem.Characteristics
+    {
+        get => Characteristics;
+        set => Characteristics = value?.Select(ToOrderItemCharacteristic).ToList();
+    }
+
+    private static OrderItemCharacteristic ToOrderItemCharacteristic(IOrderItemCharacteristic characteristic)
+    {
+        return characteristic as OrderItemCharacteristic ?? new OrderItemCharacteristic
+        {
+            OrderItemId = characteristic.OrderItemId,
+            ProductCharacteristicId = characteristic.ProductCharacteristicId,
+            ProductId = characteristic.ProductId,
+            Name = characteristic.Name,
+            Value = characteristic.Value
+        };
+    }
 }

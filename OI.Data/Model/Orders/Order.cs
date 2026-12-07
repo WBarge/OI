@@ -119,7 +119,7 @@ internal class Order
     /// <summary>
     /// Gets or sets the order items. The collection of items included in the order.
     /// </summary>
-    public ICollection<OrderItem>? OrderItems { get; set; }
+    public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
 
     /// <summary>
     /// Gets or sets the subtotal amount. The total cost of the order items before shipping and taxes.

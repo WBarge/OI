@@ -5,6 +5,7 @@ public interface ICreateOrderItem
     Guid? Id { get; set; }
     /// <summary>Gets or sets the product identifier.</summary>
     Guid ProductId { get; set; }
+
     /// <summary>Gets or sets the name of the order item.</summary>
     string Name { get; set; }
     /// <summary>Gets or sets the description of the order item.</summary>
@@ -19,6 +20,15 @@ public interface ICreateOrderItem
     /// Gets or sets the total price of the order item (Price * Quantity). This value is calculated and overridden if it does not match the calculated value.
     /// </summary>
     decimal? Total { get; set; }
-
+    /// <summary>
+    /// Gets or sets a value indicating whether the item is not subject to tax.
+    /// </summary>
     bool NonTaxable { get; set; }
+    /// <summary>
+    /// Gets or sets the options associated with the order item.
+    /// </summary>
+    IEnumerable<IOrderItemOption>? Options { get; set; }
+
+    IEnumerable<IOrderItemCharacteristic>? Characteristics { get; set; }
+
 }

@@ -11,6 +11,9 @@ using OI.Glue.Models.Common;
 using OI.Glue.Models.Orders;
 using OI.Glue.Repos;
 using Order = OI.Data.Model.Orders.Order;
+using OrderItem = OI.Data.Model.Orders.OrderItem;
+using OrderItemCharacteristic = OI.Data.Model.Orders.OrderItemCharacteristic;
+using OrderItemOption = OI.Data.Model.Orders.OrderItemOption;
 
 namespace OI.Data.Repos.Orders;
 
@@ -23,6 +26,10 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             .Where(o => o.Id == orderId)
             .Include(o => o.Customer)
             .Include(o => o.OrderItems)
+            .ThenInclude(oi=>oi.Options)
+            .Include(o=>o.OrderItems)
+            .ThenInclude(oi=>oi.Characteristics)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(token);
 
         return result.Translate();
@@ -177,6 +184,10 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             .Where(o => o.Id == request.Id)
             .Include(o => o.Customer)
             .Include(o => o.OrderItems)
+            .ThenInclude(oi=>oi.Options)
+            .Include(o=>o.OrderItems)
+            .ThenInclude(oi=>oi.Characteristics)
+            .AsSplitQuery()//so the result set do not grow huge
             .FirstOrDefaultAsync(cancellationToken);
 
         if (order == null)
@@ -211,14 +222,10 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
         order.Notes = request.Notes;
         if (request.OrderItems != null && request.OrderItems.Any())
         {
-            //List<OrderItem> orderItems = await this.DbContext.OrderItems
-            //    .Where(oi => oi.OrderId == order.Id)
-            //    .ToListAsync<OrderItem>(cancellationToken);
-            order.OrderItems ??= [];
             foreach (ICreateOrderItem createOrderItemRequest in request.OrderItems)
             {
-                Model.Orders.OrderItem convertedItem = CreateOrderItem(createOrderItemRequest, order.Id);
-                Model.Orders.OrderItem? foundItem = order.OrderItems!.FirstOrDefault(o =>o.Id == createOrderItemRequest.Id);
+                OrderItem convertedItem = CreateOrderItem(createOrderItemRequest, order.Id);
+                OrderItem? foundItem = order.OrderItems!.FirstOrDefault(o =>o.Id == createOrderItemRequest.Id);
                 if (foundItem != null)
                 {
                     foundItem.Quantity = convertedItem.Quantity;
@@ -245,15 +252,19 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
                 return;
             }
 
-            foreach (Model.Orders.OrderItem orderOrderItem in order.OrderItems!)
+            List<OrderItem> itemsToRemove = [];
+            foreach (OrderItem orderOrderItem in order.OrderItems!)
             {
                 bool missing = request.OrderItems!.FirstOrDefault(o => o.ProductId == orderOrderItem.ProductId) == null;
                 if (missing)
                 {
-                    order.OrderItems.Remove(orderOrderItem);
+                    itemsToRemove.Add(orderOrderItem);
                 }
             }
-
+            foreach (OrderItem item in itemsToRemove)
+            {
+                order.OrderItems.Remove(item);
+            }
             await SaveAsync(cancellationToken);
         }
     }
@@ -406,7 +417,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
     /// <returns></returns>
     private static Model.Orders.OrderItem CreateOrderItem(ICreateOrderItem request, Guid orderId)
     {
-        return new Model.Orders.OrderItem()
+        Model.Orders.OrderItem temp = new Model.Orders.OrderItem()
         {
             Id = Guid.NewGuid(),
             ProductId = request.ProductId,
@@ -420,6 +431,46 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             NonTaxable = request.NonTaxable,
             Created = DateTime.UtcNow
         };
+
+        temp.Options = CreateOptions(request.Options, temp.Id);
+        temp.Characteristics = CreateCharacteristic(request.Characteristics,temp.Id); 
+        return temp;
     }
 
+    private static ICollection<Model.Orders.OrderItemCharacteristic> CreateCharacteristic(IEnumerable<IOrderItemCharacteristic>? requestCharacteristics,Guid orderItemId)
+    {
+        List<Model.Orders.OrderItemCharacteristic> returnValue = [];
+        if (requestCharacteristics != null && requestCharacteristics.Any())
+        {
+            returnValue.AddRange(requestCharacteristics.Select(itemOption => new OrderItemCharacteristic()
+            {
+                Id = Guid.NewGuid(),
+                OrderItemId = orderItemId,
+                ProductCharacteristicId = itemOption.ProductCharacteristicId,
+                ProductId = itemOption.ProductId,
+                Name = itemOption.Name,
+                Value = itemOption.Value
+            }));
+        }
+        return returnValue;
+    }
+
+    private static ICollection<Model.Orders.OrderItemOption> CreateOptions(IEnumerable<IOrderItemOption>? requestOptions,Guid orderItemId)
+    {
+        List<Model.Orders.OrderItemOption> returnValue = [];
+        if (requestOptions != null && requestOptions.Any())
+        {
+            returnValue.AddRange(requestOptions.Select(itemOption => new OrderItemOption()
+            {
+                Id = Guid.NewGuid(),
+                OrderItemId = orderItemId,
+                ProductOptionId = itemOption.ProductOptionId,
+                OptionId = itemOption.OptionId,
+                ProductId = itemOption.ProductId,
+                Name = itemOption.Name,
+                Price = itemOption.Price
+            }));
+        }
+        return returnValue;
+    }
 }
