@@ -75,7 +75,7 @@ export class ProductService {
   }
 
   getProductById(productId:string):Observable<Product>{
-    var requestURl = this.productServiceLocation+'/'+productId;
+    var requestURl = this.productServiceLocation+'/'+productId+'?raw=true';
     return this.http.get<Product>(requestURl)
     .pipe(
       map((product:any) => {

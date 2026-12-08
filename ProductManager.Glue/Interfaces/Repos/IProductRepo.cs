@@ -59,9 +59,10 @@ public interface IProductRepo
     /// Gets the product asynchronous.
     /// </summary>
     /// <param name="id">The identifier.</param>
+    /// <param name="raw"></param>
     /// <param name="cancellationToken">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
     /// <returns>IProduct.</returns>
-    Task<IFullProduct?> GetProductAsync(Guid id, CancellationToken cancellationToken);
+    Task<IFullProduct?> GetProductAsync(Guid id, bool raw, CancellationToken cancellationToken);
 
     Task UpdateProductAsync(IFullProduct product, CancellationToken cancellationToken = default);
 }

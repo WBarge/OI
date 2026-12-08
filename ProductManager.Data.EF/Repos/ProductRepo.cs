@@ -115,20 +115,30 @@ internal class ProductRepo : BaseEfRepo<Product>, IProductRepo
     /// Gets the product with all details
     /// </summary>
     /// <param name="id"></param>
+    /// <param name="raw"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    public async Task<IFullProduct?> GetProductAsync(Guid id, CancellationToken cancellationToken)
+    public async Task<IFullProduct?> GetProductAsync(Guid id, bool raw=false, CancellationToken cancellationToken = default)
     {
         IFullProduct? returnValue = null;
         Product? p = await DbContext.Products
             .Include(x => x.Characteristics.Where(c=>!c.Deleted))
             .Include(x => x.Options.Where(o=>!o.Deleted))
             .ThenInclude(x => x.Option)
+            .Include(p=>p.Reductions)
             .Include(x => x.Reductions.Where(r=>!r.Deleted))
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
         if (p.IsNotEmpty())
         {
             returnValue = ProductTransformer.Transform(p);
+            if (!raw)
+            {
+                ProductSell? saleRecord = p!.Reductions?.FirstOrDefault(r => r.Start <= DateTime.Now && r.End >= DateTime.Now);
+                if (saleRecord != null)
+                {
+                    returnValue!.Price = saleRecord.Price;
+                }
+            }
         }
 
         return returnValue;

@@ -19,7 +19,7 @@ public interface IProductService
     Task<long> GetProductCountAsync(CancellationToken  cancellationToken = default);
     Task<Guid> CreateMinimumViableProductAsync(string sku, string name, string shortDescription, decimal price,CancellationToken cancellationToken = default);
     Task DeleteProductAsync(Guid id,CancellationToken cancellationToken = default);
-    Task<IFullProduct?> GetProductAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<IFullProduct?> GetProductAsync(Guid id, bool raw, CancellationToken cancellationToken = default);
     Task<bool> AddProductOptionAsync(Guid productId, Guid optionId, decimal priceOverride, CancellationToken cancellationToken = default);
     Task DeleteProductOptionAsync(Guid id, CancellationToken cancellationToken = default);
     Task<IEnumerable<IProductCharacteristic>> ListProductCharacteristicsAsync(Guid productId, CancellationToken cancellationToken = default);

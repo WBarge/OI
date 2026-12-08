@@ -217,7 +217,7 @@ export class OrdersService {
     order.idValue = created.id;
     order.orderNumber = String(created.orderNumber);
     order.orderDate = new Date(created.orderDate);
-    order.completedDate = new Date(created.completedDate);
+    order.completedDate = created.completedDate !==null ? new Date(created.completedDate) :null;
     order.poNumber = created.poNumber ?? "";
     order.terms = created.terms ?? "";
     order.via = created.via ?? "";
@@ -264,7 +264,7 @@ export class OrdersService {
         tempChar.productCharacteristicId = charact.productCharacteristicId;
         tempChar.productId = charact.productId;
         tempChar.name = charact.name;
-        tempChar.characteristicValue = charact.Value;
+        tempChar.characteristicValue = charact.value;
         return tempChar;
       });
       return orderItem;

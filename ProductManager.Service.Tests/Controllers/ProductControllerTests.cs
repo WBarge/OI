@@ -80,7 +80,7 @@ namespace ProductManager.Service.Tests.Controllers
                 null!,
                 null!
                 );
-            productService.Setup(s => s.GetProductAsync(It.IsAny<Guid>(),It.IsAny<CancellationToken>())).ReturnsAsync(product);
+            productService.Setup(s => s.GetProductAsync(It.IsAny<Guid>(),It.IsAny<bool>(), cancellationToken: It.IsAny<CancellationToken>())).ReturnsAsync(product);
 
             ProductController sut = new ProductController(logger.Object, productService.Object)
             {
@@ -112,7 +112,7 @@ namespace ProductManager.Service.Tests.Controllers
             Mock<IProductService> productService = new();
 
             Guid productId = Guid.NewGuid();
-            productService.Setup(s => s.GetProductAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            productService.Setup(s => s.GetProductAsync(It.IsAny<Guid>(),It.IsAny<bool>(), cancellationToken: It.IsAny<CancellationToken>()))
                 .ReturnsAsync((IFullProduct?)null);
 
             ProductController sut = new ProductController(logger.Object, productService.Object)

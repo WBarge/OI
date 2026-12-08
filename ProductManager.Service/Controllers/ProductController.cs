@@ -44,15 +44,16 @@ namespace ProductManager.Service.Controllers
         /// Gets the product with full details.
         /// </summary>
         /// <param name="id">The identifier.</param>
+        /// <param name="raw">get the raw product data or account for any sales</param>
         /// <returns>The product</returns>
         [HttpGet("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> Get(Guid id)
+        public async Task<IActionResult> Get(Guid id,[FromQuery]bool raw=false)
         {
             _logger.LogDebug("Get Product received request");
             CancellationToken token = HttpContext?.RequestAborted ?? CancellationToken.None;
-            IFullProduct? product = await _productService.GetProductAsync(id, token);
+            IFullProduct? product = await _productService.GetProductAsync(id,raw, token);
             if (product == null)
             {
                 return NotFound();

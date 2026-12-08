@@ -126,11 +126,12 @@ public class ProductService : IProductService
     /// Get product as an asynchronous operation.
     /// </summary>
     /// <param name="id">The identifier.</param>
+    /// <param name="raw"></param>
     /// <param name="cancellationToken">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
     /// <returns>A Task&lt;IFullProduct&gt; representing the asynchronous operation.</returns>
-    public async Task<IFullProduct?> GetProductAsync(Guid id,CancellationToken cancellationToken = default)
+    public async Task<IFullProduct?> GetProductAsync(Guid id, bool raw, CancellationToken cancellationToken = default)
     {
-       return await _productRepo.GetProductAsync(id, cancellationToken);
+       return await _productRepo.GetProductAsync(id,raw, cancellationToken);
     }
 
     /// <summary>
@@ -355,7 +356,7 @@ public class ProductService : IProductService
     /// <returns>A task that represents the asynchronous operation.</returns>
     private async Task CalculateAndUpdateProductPriceAndCost(Guid productId, CancellationToken cancellationToken)
     {
-        IFullProduct product = (await _productRepo.GetProductAsync(productId, cancellationToken))!;//we know the product exists at this point
+        IFullProduct product = (await _productRepo.GetProductAsync(productId,true, cancellationToken))!;//we know the product exists at this point
         if (!product.Options.Any())
         {
             return;

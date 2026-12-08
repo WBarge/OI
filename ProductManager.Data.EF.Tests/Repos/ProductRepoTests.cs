@@ -786,7 +786,7 @@ namespace ProductManager.Data.EF.Tests.Repos
                     ProductRepo sut = new(context);
                     // Act
                     await TestContext.Out.WriteLineAsync("Executing test");
-                    IFullProduct? result = await sut.GetProductAsync(existingProduct!.Id, CancellationToken.None);
+                    IFullProduct? result = await sut.GetProductAsync(existingProduct!.Id,false, TestContext.CurrentContext.CancellationToken);
                     // Assert
                     await TestContext.Out.WriteLineAsync("Examining results");
                     result.Should().NotBeNull("The method should return a full product.");
@@ -814,7 +814,7 @@ namespace ProductManager.Data.EF.Tests.Repos
 
         private async Task<IFullProduct> GetFullProductAsync(ProductRepo sut, Guid id)
         {
-            IFullProduct? full = await sut.GetProductAsync(id, CancellationToken.None);
+            IFullProduct? full = await sut.GetProductAsync(id,false, TestContext.CurrentContext.CancellationToken);
             full.Should().NotBeNull("the product must exist to be used as the update payload");
             return full!;
         }
