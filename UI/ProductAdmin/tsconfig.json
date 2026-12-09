@@ -3,9 +3,8 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
-      "@oi/ui-common": ["../oi-ui-common/dist/oi-ui-common"]
+      "@oi/ui-common": ["../oi-ui-common/dist/oi-ui-common/"]
     },
-    "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,
     "strict": true,
     "noImplicitOverride": true,

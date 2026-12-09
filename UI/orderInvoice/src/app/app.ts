@@ -42,9 +42,17 @@ export class App {
           {label:'Product',
             items: [
               {label:'Product List', routerLink:'/productListReport'},
-              {label:'Product Profitability',routerLink:'/productProfitabilityReport'}
+              {label:'Product Profitability',routerLink:'/productProfitabilityReport'},
+              {label:'Product Price Inconsistency',routerLink:'/productPriceInconsistencyReport'}
             ]
           },
+          {label:'User',
+            items: [
+              {label:'Sales By User', routerLink:'/salesByUserReport'},
+              {label:'User Order Break Down', routerLink:'/userOrderBreakDownReport'}
+            ]
+          },
+
           {label:'Report Results', routerLink:'/reportResults'}
         ]
       },

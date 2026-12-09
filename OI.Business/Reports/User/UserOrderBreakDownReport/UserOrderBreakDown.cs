@@ -10,7 +10,7 @@ using QuestPDF.Infrastructure;
 
 namespace OI.Business.Reports.User.UserOrderBreakDownReport;
 
-public class UserOrderBreakDown(ILogger<UserOrderBreakDown> logger,Guid reportId,ICompanyProfileService companyProfileService,IOrderManager orderManager):BaseReport(reportId,logger)
+internal class UserOrderBreakDown(ILogger<UserOrderBreakDown> logger,Guid reportId,ICompanyProfileService companyProfileService,IOrderManager orderManager):BaseReport(reportId,logger)
 {
     private readonly ILogger<UserOrderBreakDown> _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 

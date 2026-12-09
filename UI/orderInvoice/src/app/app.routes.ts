@@ -17,6 +17,9 @@ import { ProductListReport } from '../reportInterfaces/product-list-report/produ
 import { CustomerOrderListReport } from '../reportInterfaces/customer-order-list-report/customer-order-list-report';
 import { CustomerProfitabilityReport } from '../reportInterfaces/customer-profitability-report/customer-profitability-report';
 import { ProductProfitabilityReport } from '../reportInterfaces/product-profitability-report/product-profitability-report';
+import { ProductPriceInconsistencyReport } from '../reportInterfaces/product-price-inconsistency-report/product-price-inconsistency-report';
+import { SalesByUserReport } from '../reportInterfaces/sales-by-user-report/sales-by-user-report';
+import { UserOrderBreakDownReport } from '../reportInterfaces/user-order-break-down-report/user-order-break-down-report';
 
 export const routes: Routes = [
   // OI.Auth sends the browser back to these two (the addresses registered for oi-ui in OI.Auth's "Clients" settings).
@@ -47,6 +50,9 @@ export const routes: Routes = [
       {path:'customerOrderListReport',component: CustomerOrderListReport},
       {path:'customerProfitabilityReport',component: CustomerProfitabilityReport},
       {path:'productProfitabilityReport',component:ProductProfitabilityReport},
+      {path:'productPriceInconsistencyReport',component:ProductPriceInconsistencyReport},
+      {path:'salesByUserReport',component:SalesByUserReport},
+      {path:'userOrderBreakDownReport',component:UserOrderBreakDownReport},
       { path:'about',component: About},
       {
         // user, role and group management: administrators only (the server refuses everyone else as well)

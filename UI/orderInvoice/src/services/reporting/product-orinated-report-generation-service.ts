@@ -30,21 +30,33 @@ export class ProductOrinatedReportGenerationService {
       );
   }
 
-    public generateProductProfitabilityReport(startDate: Date|null, endDate: Date|null,orderStatus: OrderStatus|null):Observable<string>{
-      var reportUrl = this.configService.config.reportingApiUrl + 'ProductProfitability';
-      var requestBody = {
-        startDate: startDate ? startDate.toISOString() : null,
-        endDate: endDate ? endDate.toISOString() : null,
-        orderStatus: orderStatus
-      };
+  public generateProductProfitabilityReport(startDate: Date|null, endDate: Date|null,orderStatus: OrderStatus|null):Observable<string>{
+    var reportUrl = this.configService.config.reportingApiUrl + 'ProductProfitability';
+    var requestBody = {
+      startDate: startDate ? startDate.toISOString() : null,
+      endDate: endDate ? endDate.toISOString() : null,
+      orderStatus: orderStatus
+    };
 
-      return this.http.post(reportUrl, requestBody, { headers: { 'Content-Type': 'application/json' } })
-        .pipe(
-          map((results:any) => {
-            return results as string;
-          }),
-          catchError(this.handleError<string>('generateCustomerOrderListReport'))
-        );
-    }
+    return this.http.post(reportUrl, requestBody, { headers: { 'Content-Type': 'application/json' } })
+      .pipe(
+        map((results:any) => {
+          return results as string;
+        }),
+        catchError(this.handleError<string>('generateCustomerOrderListReport'))
+      );
+  }
+
+  public generateProductPriceInconsistencyReport():Observable<string>{
+    var reportUrl = this.configService.config.reportingApiUrl + 'ProductPriceInconsistency';
+
+    return this.http.post(reportUrl, null, { headers: { 'Content-Type': 'application/json' } })
+      .pipe(
+        map((results:any) => {
+          return results as string;
+        }),
+        catchError(this.handleError<string>('generateCustomerOrderListReport'))
+      );
+}//
 
 }
