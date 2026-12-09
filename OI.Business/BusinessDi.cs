@@ -44,6 +44,7 @@ public static class BusinessDi
         services.AddScoped<ICustomerReportManager, CustomerReportManager>();
         services.AddScoped<IProductReportManager, ProductReportManager>();
         services.AddScoped<IReportResultManager, ReportResultManager>();
+        services.AddScoped<IUserReportManager, UserReportManager>();
 
     }
 

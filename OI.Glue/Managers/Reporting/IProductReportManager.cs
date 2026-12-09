@@ -13,4 +13,6 @@ public interface IProductReportManager
         DateTime? endDate,
         OrderStatus orderStatus = OrderStatus.None,
         CancellationToken token = default);
+
+    Task CreateProductPriceInconsistency(Guid reportId,string userName, string userId, CancellationToken token = default);
 }

@@ -163,4 +163,9 @@ public interface IOrder
     /// Gets or sets any notes associated with the order.
     /// </summary>
     string? Notes { get; set; }
+
+    /// <summary>
+    /// Gets or sets the name or identifier of the user who created the order.
+    /// </summary>
+    string CreatedBy { get; set; }
 }

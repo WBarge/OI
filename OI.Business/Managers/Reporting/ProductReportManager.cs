@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using OI.Business.Reports.Product.ProductListReport;
+using OI.Business.Reports.Product.ProductPriceInconsistencyReport;
 using OI.Business.Reports.Product.ProductProfitabilityReport;
 using OI.Business.Service;
 using OI.Common.Extensions.Comparison;
@@ -48,6 +49,17 @@ internal class ProductReportManager(ILogger<ProductReportManager> logger,IReport
 
         _logger.LogInformation("Successfully generated and saved Product Profitability report for ReportId: {ReportId}", reportId);
 
+    }
+
+    public async Task CreateProductPriceInconsistency(Guid reportId,string userName, string userId, CancellationToken token = default)
+    {
+        reportId.Required(nameof(reportId));
+        userName.Required(nameof(userName));
+        userId.Required(nameof(userId));
+
+        _logger.LogInformation("Starting Product Price Inconsistency report generation , ReportId: {ReportId}, User: {UserName}", reportId, userName);
+        await _reportOrchestrator.CreateAndSaveReport<ProductPriceInconsistency>(reportId, $"Product Price Inconsistency", userName, userId, token, []);
+        _logger.LogInformation("Successfully generated and saved Product Price Inconsistency report for ReportId: {ReportId}", reportId);
     }
 
 }

@@ -44,6 +44,7 @@ internal static class OrderTranslator
             OrderId = order.OrderId,
             InvoiceId = order.InvoiceId,
             Notes = order.Notes,
+            CreatedBy = order.CreatedBy,
             Status = order.CalculateOrderStatus()
         };
 

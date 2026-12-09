@@ -50,4 +50,5 @@ internal class Order : IOrder
 
     public OrderStatus Status { get; internal set; }
     public string? Notes { get; set; }
+    public string CreatedBy { get; set; }
 }
