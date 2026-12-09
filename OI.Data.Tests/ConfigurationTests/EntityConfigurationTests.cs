@@ -151,10 +151,10 @@ public class EntityConfigurationTests
     }
 
     [Test, Description("The database should be created with one order counter that starts at 1000")]
-    public async Task Seed_OrderCounterStartsAt1000()
+    public async Task Seed_OrderCounterStartsAt10()
     {
         List<OrderCounter> counters = await _context.OrderCounters.ToListAsync();
 
-        counters.Should().ContainSingle().Which.NextOrderNumber.Should().Be(1000);
+        counters.Should().ContainSingle().Which.NextOrderNumber.Should().Be(10);
     }
 }

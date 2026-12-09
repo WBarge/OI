@@ -70,6 +70,7 @@ export class OrdersService {
               tempItem.description = item.description;
               tempItem.sku = item.sku;
               tempItem.price = item.price;
+              tempItem.cost = item.cost;
               tempItem.quantity = item.quantity;
               tempItem.total = item.total;
               tempItem.productId = item.productId;
@@ -211,7 +212,6 @@ export class OrdersService {
       );
   }
 
-
   private toOrder(created:any, submitted:Order):Order{
     const order = new Order();
     order.idValue = created.id;
@@ -246,6 +246,7 @@ export class OrdersService {
       orderItem.description = item.description;
       orderItem.sku = item.sku;
       orderItem.price = item.price;
+      orderItem.cost = item.Cost;
       orderItem.quantity = item.quantity;
       orderItem.total = item.total;
       orderItem.options = item.options.map((option:any)=>{
@@ -327,6 +328,7 @@ export class OrdersService {
         description: item.description,
         sku: item.sku,
         price: item.price,
+        cost: item.cost,
         quantity: item.quantity,
         total: item.total,
         options: item.options.map((option:ProductOption)=>({

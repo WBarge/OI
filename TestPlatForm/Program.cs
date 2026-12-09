@@ -2,10 +2,14 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using OI.Business;
+using OI.Business.Reports;
+using OI.Business.Reports.Product.ProductProfitabilityReport;
 using OI.Business.Service;
 using OI.Data;
 using OI.Glue.Security;
 using OI.Glue.Services;
+using OI.Integration;
+using OI.Integration.Security;
 
 namespace TestPlatForm
 {
@@ -16,6 +20,7 @@ namespace TestPlatForm
             IConfiguration configuration = new ConfigurationBuilder()
                 .SetBasePath(AppContext.BaseDirectory)
                 .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .AddUserSecrets(typeof(Program).Assembly, optional: true)
                 .Build();
 
             Console.WriteLine("Configuration loaded successfully.");
@@ -24,6 +29,10 @@ namespace TestPlatForm
             //yes do the service location pattern here, but only for testing purposes
             ServiceCollection services = new ServiceCollection();
             
+            services.AddOiJwtBearer(configuration);
+            services.AddOiAuthorization();
+
+
             services.AddLogging(builder =>
             {
                 builder.AddConfiguration(configuration.GetSection("Logging")); // imported indirectly from oi.reporting project
@@ -34,33 +43,35 @@ namespace TestPlatForm
 
             using ServiceProvider provider = services.BuildServiceProvider();
             using IServiceScope scope = provider.CreateScope();
-            //IReportFactory factory = scope.ServiceProvider.GetRequiredService<IReportFactory>();
-           //await GenerateReport(factory);
+            IReportFactory factory = scope.ServiceProvider.GetRequiredService<IReportFactory>();
+            await GenerateReport(factory);
         }
 
-        //public static async Task GenerateReport(IReportFactory factory)
-        //{
-        //    //const string FILE_RESULT = @"d:\temp\customers.pdf";
-            
-        //    Guid reportId = Guid.NewGuid();
-        //    //Guid orderId = Guid.Parse("354AA2D8-0DB1-4731-B9A9-0BFEBE503CD7");
-            
-        //    //IBaseReport report = factory.GetReport<CustomerList>(reportId, []);
-        //    //byte[] reportResult = await report.GenerateReportAsync(CancellationToken.None);
-            
-        //    // ReSharper disable once MethodHasAsyncOverload
-        //    //File.WriteAllBytes(FILE_RESULT,reportResult);
+        public static async Task GenerateReport(IReportFactory factory)
+        {
+            const string FILE_RESULT = @"d:\temp\DEVELOPMENT_REPORT.pdf";
 
-        //}
+            Guid reportId = Guid.NewGuid();
+            //Guid orderId = Guid.Parse("354AA2D8-0DB1-4731-B9A9-0BFEBE503CD7");
+
+            BaseReport report = factory.GetReport<ProductProfitability>(reportId, []);
+            byte[] reportResult = await report.GenerateReportAsync(CancellationToken.None);
+
+            // ReSharper disable once MethodHasAsyncOverload
+            File.WriteAllBytes(FILE_RESULT,reportResult);
+
+        }
 
         public static void ConfigureDi(IServiceCollection services, IConfiguration configuration)
         {
             DataDi.ConfigureReportingDi(services, configuration);
             BusinessDi.ConfigureReportingDi(services);
 
+            services.AddProductManagerClient(configuration);
             // The company details (name, address, logo...) the UI uploads when it starts; report generation reads them from here.
             services.AddSingleton<IClientContext>(new FakeUserContext());
             services.AddScoped<ICompanyProfileService, CompanyProfileService>();
+            services.AddProductManagerClient(configuration);
         }   
 
         //private static async Task BuildDataModel(IServiceScope scope)

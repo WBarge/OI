@@ -1,0 +1,19 @@
+<p-fieldset legend="Product Profitability" class="reportInterface">
+  <div class="parameters">
+    <div class ="fieldOnSide">
+        <label for="dateRange">Order Started Date Range:</label>
+        <p-datepicker class="inputContainer" selectionMode="range" [(ngModel)]="dates" [readonlyInput]="true"  [showButtonBar]="true"/>
+    </div>
+    <div class="fieldOnSide">
+      <label for="orderStatus">Order Status:</label>
+      <p-select class="inputContainer" [options]="orderStatuses" [(ngModel)]="selectedOrderStatus" placeholder="Select an Order Status" />
+    </div>
+  </div>
+  <br/>
+  <div class="reportInterfaceButtons">
+    <button type="button" pButton label="Create" (click)="generateReport($event)">Create Report</button>
+    @if (canDownloadReport) {
+      <button type="button" pButton label="Download" (click)="downloadReport()">Download Report</button>
+    }
+  </div>
+</p-fieldset>

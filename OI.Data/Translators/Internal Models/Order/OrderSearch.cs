@@ -5,6 +5,7 @@ namespace OI.Data.Translators.Internal_Models.Order;
 public class OrderSearch :IOrderSearch
 {
     public Guid Id { get; set; }
+    public Guid CustomerId { get; set; }
     public string CustomerName { get; set; } = string.Empty;
     public int OrderNumber { get; set; }
     public string PhoneNumber { get; set; } = string.Empty;

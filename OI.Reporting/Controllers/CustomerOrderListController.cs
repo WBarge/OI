@@ -15,9 +15,9 @@ namespace OI.Reporting.Controllers
         private readonly IClientContext _clientContext = clientContext ?? throw new ArgumentNullException(nameof(clientContext));
 
         [HttpPost]
-        public IActionResult CreateOrderListReport([FromBody] CustomerOrderListRequest request,CancellationToken token)
+        public IActionResult CreateOrderListReport([FromBody] CreateOnCustomerOrderParametersRequest request,CancellationToken token)
         {
-            _logger.LogInformation(" Queueing up the generating of an order report ");
+            _logger.LogInformation(" Queueing up the generating of a customer order report ");
             string userName = _clientContext.DisplayName;
             string userId = _clientContext.UserId;
             Guid reportId = Guid.NewGuid();

@@ -16,7 +16,7 @@ partial class OiServiceDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261207194248_AddOrderItemDetails";
+    public override string LastMigrationId => "20261208161442_MissedMigration";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -319,7 +319,7 @@ partial class OiServiceDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = new Guid("c0ffee00-1234-5678-abcd-ef0123456789"),
                         Created = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                        NextOrderNumber = 1000
+                        NextOrderNumber = 10
                     });
             });
 
@@ -329,6 +329,10 @@ partial class OiServiceDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier")
                     .HasColumnName("Id");
+
+                b.Property<decimal>("Cost")
+                    .HasColumnType("decimal(18,2)")
+                    .HasColumnName("Cost");
 
                 b.Property<DateTime>("Created")
                     .ValueGeneratedOnAdd()

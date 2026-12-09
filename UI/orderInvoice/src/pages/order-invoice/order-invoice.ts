@@ -345,6 +345,7 @@ export class OrderInvoice implements OnInit {
         tempItem.nonTaxable = result.nonTaxable;
         tempItem.sku= result.sku;
         tempItem.price= result.price;
+        tempItem.cost=result.cost;
         tempItem.quantity= 1;
         tempItem.total= (result.price * 1);
         tempItem.options = result.options;

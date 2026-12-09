@@ -2,7 +2,7 @@
 
 namespace OI.Reporting.Models.Requests;
 
-public record CustomerOrderListRequest(
+public record CreateOnCustomerOrderParametersRequest(
     DateTime? StartDate,
     DateTime? EndDate,
     Guid? CustomerId,

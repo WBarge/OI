@@ -46,5 +46,24 @@ export class CustomerOrinatedReportGenerationService {
         }),
         catchError(this.handleError<string>('generateCustomerOrderListReport'))
       );
-    }
+  }
+
+  public generateCustomerProfitabilityReport(startDate: Date|null, endDate: Date|null,customerId: string|null,orderStatus: OrderStatus|null):Observable<string>{
+    var reportUrl = this.configService.config.reportingApiUrl + 'CustomerProfitability';
+    var requestBody = {
+      startDate: startDate ? startDate.toISOString() : null,
+      endDate: endDate ? endDate.toISOString() : null,
+      customerId: customerId,
+      orderStatus: orderStatus
+    };
+
+    return this.http.post(reportUrl, requestBody, { headers: { 'Content-Type': 'application/json' } })
+      .pipe(
+        map((results:any) => {
+          return results as string;
+        }),
+        catchError(this.handleError<string>('generateCustomerOrderListReport'))
+      );
+  }
+
 }

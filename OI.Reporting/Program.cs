@@ -4,7 +4,6 @@ using OI.Data.DBSchemaHelper;
 using OI.Integration.Middleware;
 using OI.Integration.Security;
 using OI.Reporting.Utilities;
-using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 
 namespace OI.Reporting

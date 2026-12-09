@@ -56,7 +56,7 @@ internal class OrderReportManager(ILogger<OrderReportManager> logger, IReportOrc
             throw new InvalidOperationException("Order not found");
         }
 
-        string reportingName = $"Estimate for Order {order.OrderNumber}";
+        string reportingName = $"Estimate for order#  {order.OrderNumber}";
         await _orchestrator.CreateAndSaveReport<EstimateReport>(reportId, reportingName, userName, userId, token, ("OrderId", orderId));
 
        _logger.LogInformation("Successfully generated and saved estimate report for ReportId: {ReportId}", reportId);
@@ -98,7 +98,7 @@ internal class OrderReportManager(ILogger<OrderReportManager> logger, IReportOrc
             throw new InvalidOperationException("Order not found");
         }
 
-        string reportingName = $"Order document for {order.OrderNumber}";
+        string reportingName = $"Order document for order# {order.OrderNumber}";
         await _orchestrator.CreateAndSaveReport<OrderReport>(reportId, reportingName, userName, userId, token, ("OrderId", orderId));
 
         _logger.LogInformation("Successfully generated and saved order report for ReportId: {ReportId}", reportId);
@@ -141,7 +141,7 @@ internal class OrderReportManager(ILogger<OrderReportManager> logger, IReportOrc
             throw new InvalidOperationException("Order not found");
         }
 
-        string reportingName = $"Invoice for {order.OrderNumber}";
+        string reportingName = $"Invoice for order# {order.OrderNumber}";
         await _orchestrator.CreateAndSaveReport<InvoiceReport>(reportId, reportingName, userName, userId, token, ("OrderId", orderId));
 
         _logger.LogInformation("Successfully generated and saved invoice report for ReportId: {ReportId}", reportId);

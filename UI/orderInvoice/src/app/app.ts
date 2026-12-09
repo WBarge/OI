@@ -30,7 +30,8 @@ export class App {
         items: [
           {label:'Customer',
             items: [
-              {label:'Customer List', routerLink:'/customerListReport'}
+              {label:'Customer List', routerLink:'/customerListReport'},
+              {label:'Customer Profitability',routerLink:'/customerProfitabilityReport'}
             ]
           },
           {label:'Order',
@@ -40,7 +41,8 @@ export class App {
           },
           {label:'Product',
             items: [
-              {label:'Product List', routerLink:'/productListReport'}
+              {label:'Product List', routerLink:'/productListReport'},
+              {label:'Product Profitability',routerLink:'/productProfitabilityReport'}
             ]
           },
           {label:'Report Results', routerLink:'/reportResults'}

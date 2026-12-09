@@ -9,6 +9,7 @@ internal class OrderItem : IOrderItem
     public string Description { get; set; } = string.Empty;
     public string Sku { get; set; } = string.Empty;
     public decimal Price { get; set; }
+    public decimal Cost { get; set; }
     public int Quantity { get; set; }
     public decimal Total { get; set; }
     public IEnumerable<IOrderItemOption> Options { get; set; }

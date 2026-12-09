@@ -1,6 +1,4 @@
-﻿using System.Dynamic;
-
-namespace OI.Glue.Models.Orders;
+﻿namespace OI.Glue.Models.Orders;
 
 public interface IOrderItem
 {
@@ -43,6 +41,11 @@ public interface IOrderItem
     /// </summary>
     /// <value>The price.</value>
     decimal Price { get; set; }
+
+    /// <summary>
+    /// Gets or sets the cost.
+    /// </summary>
+    decimal Cost { get; set; }
 
     /// <summary>
     /// The number of this product in the order.

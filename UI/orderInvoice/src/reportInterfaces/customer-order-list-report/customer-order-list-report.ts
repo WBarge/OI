@@ -75,7 +75,7 @@ export class CustomerOrderListReport {
       this.notify.error("ERROR","The report must be created before it can be downloaded");
       return;
     }
-    this.reportDownloadService.downloadReport(this.reportId,"CustomerList.pdf").subscribe((result:boolean)=>{
+    this.reportDownloadService.downloadReport(this.reportId,"OrdersByCustomerList.pdf").subscribe((result:boolean)=>{
       if (result){
         this.notify.success("Report Download","The report has been downloaded successfully");
       }

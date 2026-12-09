@@ -38,12 +38,35 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
     /// <inheritdoc cref="IOrderRepo.GetNextOrderNumberAsync"/>
     public async Task<int> GetNextOrderNumberAsync(CancellationToken cancellationToken = default)
     {
-        OrderCounter counter = await DbContext.OrderCounters.FirstAsync(cancellationToken);
-        int orderNumber = counter.NextOrderNumber;
-        counter.NextOrderNumber++;
-        counter.Modified = DateTime.UtcNow;
-        DbContext.OrderCounters.Update(counter);
-        await SaveAsync(cancellationToken);
+        int orderNumber = 10;
+        try
+        {
+            OrderCounter? counter = await DbContext.OrderCounters.FirstOrDefaultAsync(cancellationToken);
+            if (counter != null)
+            {
+                orderNumber = counter.NextOrderNumber;
+                counter.NextOrderNumber++;
+                counter.Modified = DateTime.UtcNow;
+                DbContext.OrderCounters.Update(counter);
+            }
+            else
+            {
+                counter = new OrderCounter
+                {
+                    NextOrderNumber = orderNumber + 1,
+                    Modified = DateTime.UtcNow,
+                    Created = DateTime.UtcNow
+                };
+                DbContext.OrderCounters.Add(counter);
+            }
+            await SaveAsync(cancellationToken);
+
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
         return orderNumber;
     }
 
@@ -371,6 +394,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             {
                 Id = o.Id,
                 OrderNumber = o.OrderNumber,
+                CustomerId = o.CustomerId ?? Guid.Empty,
                 CustomerName = (o.Customer != null ? o.Customer.FirstName + " " : string.Empty)
                                + (o.Customer != null ? o.Customer.LastName : string.Empty),
                 PhoneNumber = o.Customer != null ? o.Customer.PhoneNumber : string.Empty,
@@ -426,6 +450,7 @@ internal class OrderRepo(OiServiceDbContext serviceDbContext) : BaseEfRepo<OiSer
             Description = request.Description,
             Sku = request.Sku,
             Price = request.Price ?? decimal.Zero,
+            Cost = request.Cost ?? decimal.Zero,
             Quantity = request.Quantity ?? 0,
             Total = request.Total ?? (request.Price ?? decimal.Zero) * (request.Quantity ?? 0),
             NonTaxable = request.NonTaxable,

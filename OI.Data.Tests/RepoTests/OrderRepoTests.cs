@@ -46,7 +46,7 @@ public class OrderRepoTests
         int orderNumber = await sut.GetNextOrderNumberAsync(TestContext.CurrentContext.CancellationToken);
 
         await TestContext.Out.WriteLineAsync("Examining results");
-        orderNumber.Should().BeGreaterThanOrEqualTo(1000, "order numbers start at 1000");
+        orderNumber.Should().BeGreaterThanOrEqualTo(10, "order numbers start at 10");
     }
 
     [Test, Description("GetNextOrderNumberAsync should increment the order number for subsequent calls")]
@@ -737,30 +737,6 @@ public class OrderRepoTests
 
         await TestContext.Out.WriteLineAsync("Examining results", TestContext.CurrentContext.CancellationToken);
         await act.Should().ThrowAsync<OperationCanceledException>("the token was cancelled before the call");
-    }
-
-    [Test,
-     Description("GetNextOrderNumberAsync should throw InvalidOperationException when no OrderCounter row exists")]
-    public async Task GetNextOrderNumberAsync_ThrowsWhenNoCounterExists()
-    {
-        await TestContext.Out.WriteLineAsync("Setting up test", TestContext.CurrentContext.CancellationToken);
-        ServiceCollection services = new();
-        services.AddEntityFrameworkInMemoryDatabase()
-            .AddDbContext<OiServiceDbContext>(optionsBuilder =>
-                optionsBuilder.UseInMemoryDatabase($"NoCounter-{Guid.NewGuid()}"));
-        using ServiceProvider isolatedProvider = services.BuildServiceProvider();
-        using IServiceScope serviceScope = isolatedProvider.GetRequiredService<IServiceScopeFactory>().CreateScope();
-        using OiServiceDbContext context = serviceScope.ServiceProvider.GetRequiredService<OiServiceDbContext>();
-        await context.Database.EnsureCreatedAsync();
-        context.OrderCounters.RemoveRange(context.OrderCounters);
-        await context.SaveChangesAsync();
-        OrderRepo sut = new(context);
-
-        await TestContext.Out.WriteLineAsync("Executing test");
-        Func<Task> act = () => sut.GetNextOrderNumberAsync(TestContext.CurrentContext.CancellationToken);
-
-        await TestContext.Out.WriteLineAsync("Examining results");
-        await act.Should().ThrowAsync<InvalidOperationException>("FirstAsync throws when the table has no rows");
     }
 
     private static ICreateOrder CreateRequest()

@@ -32,7 +32,7 @@ internal class OrderCounterConfig : IEntityTypeConfiguration<OrderCounter>,IServ
             new OrderCounter
             {
                 Id = Guid.Parse("c0ffee00-1234-5678-abcd-ef0123456789"),
-                NextOrderNumber = 1000,
+                NextOrderNumber = 10,
                 Created = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)
             }
         );

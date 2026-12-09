@@ -1,0 +1,40 @@
+<p-fieldset legend="Customer Profitability" class="reportInterface">
+  <div class="parameters">
+    <div class ="fieldOnSide">
+        <label for="dateRange">Order Started Date Range:</label>
+        <p-datepicker class="inputContainer" selectionMode="range" [(ngModel)]="dates" [readonlyInput]="true"  [showButtonBar]="true"/>
+    </div>
+    <div class="fieldOnSide">
+      <label for="orderStatus">Order Status:</label>
+      <p-select class="inputContainer" [options]="orderStatuses" [(ngModel)]="selectedOrderStatus" placeholder="Select an Order Status" />
+    </div>
+    <div class="fieldOnSide">
+      <label for="customer">Selected Customer:</label>
+      <input class="inputContainer"
+      id="customer"
+      type="text"
+      pInputText
+      readonly="true"
+      [(ngModel)]="selectedCustomerName"
+      (click)="selectCustomer($event)"
+      placeholder="Click to Select a Customer"/>
+    </div>
+  </div>
+  <br/>
+  <div class="reportInterfaceButtons">
+    <button type="button" pButton label="Create" (click)="generateReport($event)">Create Report</button>
+    @if (canDownloadReport) {
+      <button type="button" pButton label="Download" (click)="downloadReport()">Download Report</button>
+    }
+  </div>
+</p-fieldset>
+
+<p-dialog header="Please select a customer" [style]="{ width: '75vw',height:'75vw' }" [(visible)]="showCustomerDialog" (onShow)="customerSelection.refresh(false)" [modal]="true" [closable]="false" >
+  <app-customer-selection [hideNewCustomerButton]="true" #customerSelection (selectedCustomer)="processSelectedCustomer($event)">
+  </app-customer-selection>
+  <ng-template #footer>
+      <button type="button" pButton (click)="customerSelection.refresh()" label="Refresh">Refresh</button>
+      <button type="button" pButton (click)="showCustomerDialog = false" label="Close">Close</button>
+  </ng-template>
+</p-dialog>
+

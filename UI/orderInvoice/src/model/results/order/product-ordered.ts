@@ -10,6 +10,7 @@ export class ProductOrdered {
   nonTaxable!:boolean;
   sku!: string;
   price!: number;
+  cost!:number;
   quantity!: number;
   total!: number;
   options!:ProductOption[];

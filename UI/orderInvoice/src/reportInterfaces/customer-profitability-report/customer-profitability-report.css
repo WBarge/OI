@@ -1,0 +1,44 @@
+:host ::ng-deep .p-fieldset > .p-fieldset-legend {
+  margin-inline:auto !important;
+}
+:host ::ng-deep .reportInterface .p-fieldset-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reportInterfaceButtons{
+  display: flex;
+  justify-content: flex-start;
+  gap: 2rem;
+}
+
+.parameters{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .5rem;
+  width: 32rem;
+}
+
+.fieldOnSide{
+  display:flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.fieldOnSide label{
+  flex: 1;
+  padding-top: 0.25rem;
+  padding-right: 10rem;
+}
+
+.inputContainer{
+  flex: 0 0 11rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  background-color: black;
+  border: 1px solid var(--p-input-border-color);
+}
+

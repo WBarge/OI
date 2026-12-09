@@ -108,6 +108,11 @@ internal class OrderItem
     public decimal Price { get; set; }
 
     /// <summary>
+    /// Gets or sets the cost. we want to track the cost of the product at the time of the order
+    /// </summary>
+    public decimal Cost { get; set; }
+
+    /// <summary>
     /// The number of this product in the order.
     /// </summary>
     public int Quantity { get; set; }

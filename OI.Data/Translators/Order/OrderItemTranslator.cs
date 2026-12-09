@@ -15,6 +15,7 @@ internal static class OrderItemTranslator
             Description = orderItem.Description,
             Sku = orderItem.Sku,
             Price = orderItem.Price,
+            Cost = orderItem.Cost,
             Quantity = orderItem.Quantity,
             Total = orderItem.Total,
             Options = orderItem.Options?.Select(orderItemOption => orderItemOption.Translate()).ToList() ?? [],

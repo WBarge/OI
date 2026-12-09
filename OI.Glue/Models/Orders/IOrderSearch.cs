@@ -5,6 +5,8 @@ namespace OI.Glue.Models.Orders;
 public interface IOrderSearch
 {
     Guid Id { get; set; }
+
+    Guid CustomerId { get; set; }
     string CustomerName { get; set; }
     int OrderNumber { get; set; }
     string PhoneNumber { get; set; }

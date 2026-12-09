@@ -1,5 +1,4 @@
 import { Component,output,inject,ChangeDetectionStrategy } from '@angular/core';
-import {CurrencyPipe} from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 
@@ -24,7 +23,6 @@ import { Product } from '../../model/results/product/product';
   styleUrl: './product-selection.css',
   templateUrl: './product-selection.html',
   imports: [TableModule,
-        CurrencyPipe,
         FieldsetModule,
         ToolbarModule,
         IftaLabelModule,

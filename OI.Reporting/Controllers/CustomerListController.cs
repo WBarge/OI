@@ -18,7 +18,7 @@ namespace OI.Reporting.Controllers
         [HttpPost]
         public IActionResult CreateCustomerList(CancellationToken token)
         {
-            _logger.LogInformation(" Queueing up the generating of an estimate ");
+            _logger.LogInformation(" Queueing up the generating of an customer list report ");
             string userName = _clientContext.DisplayName;
             string userId = _clientContext.UserId.ToString();
             Guid reportId = Guid.NewGuid();

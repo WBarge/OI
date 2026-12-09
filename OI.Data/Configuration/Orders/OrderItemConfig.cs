@@ -42,6 +42,9 @@ internal class OrderItemConfig : IEntityTypeConfiguration<OrderItem>,IServiceCon
         builder.Property(oi => oi.Price)
             .HasColumnName("Price")
             .IsRequired();
+        builder.Property(oi => oi.Cost)
+            .HasColumnName("Cost")
+            .IsRequired();
         builder.Property(oi => oi.Quantity)
             .HasColumnName("Quantity")
             .IsRequired();

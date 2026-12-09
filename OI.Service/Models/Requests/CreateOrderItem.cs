@@ -5,32 +5,25 @@ namespace OI.Service.Models.Requests;
 /// <summary>Represents a request to create an order item.</summary>
 public class CreateOrderItem : ICreateOrderItem
 {
-    /// <summary>
-    /// The id of the order item
-    /// </summary>
+    /// <inheritdoc/>
     public Guid? Id { get; set; }
-
-    /// <summary>Gets or sets the product identifier.</summary>
+    /// <inheritdoc/>
     public Guid ProductId { get; set; }
-
-    /// <summary>Gets or sets the name of the order item.</summary>
+    /// <inheritdoc/>
     public string Name { get; set; } = string.Empty;
-    /// <summary>Gets or sets the description of the order item.</summary>
+    /// <inheritdoc/>
     public string Description { get; set; } = string.Empty;
-    /// <summary>Gets or sets the SKU of the order item.</summary>
+    /// <inheritdoc/>
     public string Sku { get; set; } = string.Empty;
-    /// <summary>Gets or sets the unit price of the order item.</summary>
+    /// <inheritdoc/>
     public decimal? Price { get; set; }
-    /// <summary>Gets or sets the quantity of the order item.</summary>
+    /// <inheritdoc/>
+    public decimal? Cost { get; set; }
+    /// <inheritdoc/>
     public int? Quantity { get; set; }
-    /// <summary>
-    /// Gets or sets the total price of the order item (Price * Quantity). This value is calculated and overridden if it does not match the calculated value.
-    /// </summary>
+    /// <inheritdoc/>
     public decimal? Total { get; set; }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether the item is exempt from taxation.
-    /// </summary>
+    /// <inheritdoc/>
     public bool NonTaxable { get; set; }
 
     /// <summary>
@@ -38,12 +31,21 @@ public class CreateOrderItem : ICreateOrderItem
     /// </summary>
     public IEnumerable<OrderItemOption>? Options { get; set; }
 
+    /// <summary>
+    /// Gets or sets the options for the order item.
+    /// </summary>
     IEnumerable<IOrderItemOption>? ICreateOrderItem.Options
     {
         get => Options;
         set => Options = value?.Select(ToCreateOrderItemOption).ToList();
     }
 
+    /// <summary>
+    /// Creates an order item option from the specified option.
+    /// </summary>
+    /// <param name="option">The option to convert.</param>
+    /// <returns>The existing <see cref="OrderItemOption"/> if <paramref name="option"/> is already that type; otherwise, a new
+    /// instance with the option's values.</returns>
     private OrderItemOption ToCreateOrderItemOption(IOrderItemOption option)
     {
         return option as OrderItemOption ?? new OrderItemOption
@@ -62,12 +64,21 @@ public class CreateOrderItem : ICreateOrderItem
     /// </summary>
     public IEnumerable<OrderItemCharacteristic>? Characteristics { get; set; }
 
+    /// <summary>
+    /// Gets or sets the characteristics of the order item.
+    /// </summary>
     IEnumerable<IOrderItemCharacteristic>? ICreateOrderItem.Characteristics
     {
         get => Characteristics;
         set => Characteristics = value?.Select(ToOrderItemCharacteristic).ToList();
     }
 
+    /// <summary>
+    /// Converts an order item characteristic to an <see cref="OrderItemCharacteristic"/>.
+    /// </summary>
+    /// <param name="characteristic">The characteristic to convert.</param>
+    /// <returns>The existing <see cref="OrderItemCharacteristic"/> instance, or a new instance populated from the specified
+    /// characteristic.</returns>
     private static OrderItemCharacteristic ToOrderItemCharacteristic(IOrderItemCharacteristic characteristic)
     {
         return characteristic as OrderItemCharacteristic ?? new OrderItemCharacteristic
