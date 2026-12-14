@@ -129,12 +129,14 @@ public static class Program
         app.UseHttpsRedirection();
         app.UseRateLimiter();
 
+        app.UseStaticFiles();
         app.UseAuthentication();
         app.UseAuthorization();
         app.UseClientContext();   // the signed-in administrator, for the administration rules
 
         app.MapControllers();
         app.MapRazorPages().RequireRateLimiting("login-page");
+        app.MapGet("/favicon.ico", () => Results.NoContent()).AllowAnonymous();
 
         await app.RunAsync();
     }

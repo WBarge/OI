@@ -3,7 +3,7 @@
   "HideShippingAddress": false,
   "EnableCustomProducts": false,
   "productApiUrl": "https://192.168.0.182:7253/api/",
-  "productUiUrl": "http://192.168.0.182:4200/",
+  "productUiUrl": "https://192.168.0.182:4200/",
   "oiApiUrl": "https://192.168.0.182:7128/api/",
   "authApiUrl": "https://192.168.0.182:7300/api/",
   "reportingApiUrl": "https://192.168.0.182:7267/api/",

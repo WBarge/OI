@@ -28,4 +28,8 @@
     <ProjectReference Include="..\OI.Integration\OI.Integration.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
+  </ItemGroup>
+
 </Project>
