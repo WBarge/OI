@@ -1,0 +1,6 @@
+$kind: http-request
+url: https://192.168.0.182:7400/hubs/app/negotiate?negotiateVersion=1
+method: POST
+queryParams:
+  negotiateVersion: "1"
+order: 1000
