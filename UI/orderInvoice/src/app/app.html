@@ -1,12 +1,17 @@
 <p-toast position="top-center" [life]="2000"></p-toast>
 @if (auth.isAuthenticated()) {
-  <p-menubar [model]="items()">
+  <p-menubar [model]="items()" styleClass="oi-menubar">
     <ng-template #end>
       @if (updateReady()) {
-       <button type="button" pButton size="small" class="updateReady" (click)="reload()">Update available: reload</button>
+       <button type="button" pButton size="small" class="updateReady" (click)="reload()">
+         {{ layout.isPhone() ? 'Update' : 'Update available: reload' }}
+       </button>
       }
-      <span class="signedInAs">{{ auth.userName() }}</span>
-      <button type="button" pButton severity="secondary" size="small" (click)="signOut()">Sign out</button>
+      <!-- on a phone the name and Sign out live inside the hamburger menu (see items() in app.ts) -->
+      @if (!layout.isPhone()) {
+        <span class="signedInAs">{{ auth.userName() }}</span>
+        <button type="button" pButton severity="secondary" size="small" (click)="signOut()">Sign out</button>
+      }
     </ng-template>
   </p-menubar>
 }

@@ -28,6 +28,7 @@ import { Order } from '../../model/results/order/order';
 import { DropDownValues } from '../../model/misc/dropDownValues';
 import {OrderStatus, orderStatusToString} from '../../model/results/order/orderStatus';
 import { OrderMode } from '../../model/order/OrderMode';
+import { LayoutService } from '../../services/layout/layout-service';
 
 
 import { FieldsetModule } from 'primeng/fieldset';
@@ -45,7 +46,6 @@ import { ChevronDown } from '@primeicons/angular/chevron-down';
 import { ChevronRight } from '@primeicons/angular/chevron-right';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
-import { SplitterModule } from 'primeng/splitter';
 import { TextareaModule } from 'primeng/textarea';
 import { IftaLabelModule  } from 'primeng/iftalabel';
 
@@ -73,7 +73,6 @@ import { IftaLabelModule  } from 'primeng/iftalabel';
     ChevronRight,
     DialogModule,
     ButtonModule,
-    SplitterModule,
     TextareaModule,
     IftaLabelModule ,
     FormsModule],
@@ -96,6 +95,8 @@ export class OrderInvoice implements OnInit {
   private reportDownloadService = inject(ReportDownloadService);
   private reportStatus = inject(ReportStatusService);
   private changeDetector = inject(ChangeDetectorRef);
+  /** phone or not: the template swaps the items table for cards, and the date picker for a full screen one */
+  public readonly layout = inject(LayoutService);
 
   public configuration = signal<Configuration | null>(null);
 
@@ -293,13 +294,23 @@ export class OrderInvoice implements OnInit {
     this.calculateTotals();
   }
 
+  // Double click is the shortcut with a mouse; a finger cannot reliably double tap (browsers use it to zoom), so the
+  // same two actions are also reachable from the "Add product" and "Select customer" buttons.
   public onOrderItemsDoubleClick(event: MouseEvent): void {
-     if (this.isReadOnly) return;
-    this.showProductDialog = true;
+    this.openProductDialog();
   }
 
   public onCustomerDoubleClick(event: MouseEvent): void {
-     if (this.isReadOnly) return;
+    this.openCustomerDialog();
+  }
+
+  public openProductDialog(): void {
+    if (this.isReadOnly) return;
+    this.showProductDialog = true;
+  }
+
+  public openCustomerDialog(): void {
+    if (this.isReadOnly) return;
     this.showCustomerDialog = true;
   }
 

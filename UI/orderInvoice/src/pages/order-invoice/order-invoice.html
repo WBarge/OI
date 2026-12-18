@@ -12,6 +12,7 @@
                     id="dateRange"
                     selectionMode="single"
                     appendTo="body"
+                    [touchUI]="layout.isPhone()"
                     [disabled]="isReadOnly"
                     [(ngModel)]= "orderDate"
                   />
@@ -19,30 +20,36 @@
   </div>
 <p-divider />
 <p-fieldset legend="Customer" class="customerDetails" (dblclick)="onCustomerDoubleClick($event)">
-    <p-splitter class="customerArea"  [panelSizes]="[50, 50]">
-      <p-splitter-panel class="form-panel">
-        <span class="fieldOnSide">
-          <label for="customerName">Name: </label>
-          <input id="customerName" type="text" readonly pInputText [(ngModel)]="customerName " readonly="isReadOnly"/>
-        </span>
-      </p-splitter-panel>
-      <p-splitter-panel class="form-panel">
-        <span class="fieldOnSide">
-          <label >Phone Number: </label>
-          <input pInputText id="phone" readonly [value]="customerPhone|phoneFormat" readonly="isReadOnly"/>
-        </span>
-        <span class="fieldOnSide">
-          <label >Email: </label>
-          <input pInputText id="email" readonly [value]="customerEmail" readonly="isReadOnly"/>
-        </span>
-      </p-splitter-panel>
-    </p-splitter>
+  <div class="customer-grid">
+    <div class="customer-col">
+      <span class="fieldOnSide">
+        <label for="customerName">Name: </label>
+        <input id="customerName" type="text" readonly pInputText [(ngModel)]="customerName" readonly="isReadOnly"/>
+      </span>
+    </div>
+    <div class="customer-col">
+      <span class="fieldOnSide">
+        <label for="phone">Phone Number: </label>
+        <input pInputText id="phone" readonly [value]="customerPhone|phoneFormat" readonly="isReadOnly"/>
+      </span>
+      <span class="fieldOnSide">
+        <label for="email">Email: </label>
+        <input pInputText id="email" readonly [value]="customerEmail" readonly="isReadOnly"/>
+      </span>
+    </div>
+  </div>
+  @if (!isReadOnly) {
+    <!-- double clicking the box still works with a mouse; this is the way in on a touch screen -->
+    <button type="button" pButton severity="secondary" size="small" class="selectButton" (click)="openCustomerDialog()">
+      {{ customerId ? 'Change customer' : 'Select customer' }}
+    </button>
+  }
 </p-fieldset>
 @if (configuration(); as config) {
   @if (!config.disableAddresses) {
     <div class="address-panels">
       <address-panel [AddressData]="billingAddress" Header="Billing Address" [isReadOnly]="isReadOnly"></address-panel>
-      <p-divider layout="vertical" />
+      <p-divider layout="vertical" class="oi-hide-phone" />
       <address-panel
         [AddressData]="shippingAddress"
         Header="Shipping Address"
@@ -79,6 +86,70 @@
     </span>
   </div>
 <p-divider />
+@if (!isReadOnly) {
+  <div class="itemsActions">
+    <button type="button" pButton size="small" (click)="openProductDialog()">Add product</button>
+  </div>
+}
+@if (layout.isPhone()) {
+  <!-- phone: one card per line instead of a nine column table -->
+  <section class="itemCards" aria-label="Items ordered">
+    <h3 class="gridHeader">Items Ordered</h3>
+    @for (item of items; track item.idValue) {
+      <article class="itemCard">
+        <div class="itemCardTop">
+          <div class="itemCardTitle">
+            <div class="itemName">{{item.name}}</div>
+            <div class="itemSku">{{item.sku}}</div>
+          </div>
+          <div class="itemTotal">{{item.total | currency}}</div>
+        </div>
+        @if (item.description) {
+          <div class="itemDescription">{{item.description}}</div>
+        }
+        <div class="itemCardControls">
+          <span class="itemPrice">{{item.price | currency}} each</span>
+          <p-inputnumber
+            [(ngModel)]="item.quantity"
+            (ngModelChange)="onQuantityChange($event,item)"
+            [showButtons]="!isReadOnly"
+            buttonLayout="horizontal"
+            [min]="0"
+            [readonly]="isReadOnly"
+            [inputStyle]="{ width: '3.5rem', 'text-align': 'center' }"
+            [attr.aria-label]="'Quantity of ' + item.name"/>
+          @if (!isReadOnly) {
+            <button type="button" pButton severity="danger" iconOnly="true" [attr.aria-label]="'Remove ' + item.name" (click)="delete(item)">
+              <svg data-p-icon="trash"></svg>
+            </button>
+          }
+        </div>
+        @if (item.options?.length) {
+          <details class="itemExtra">
+            <summary>Paid Options ({{item.options.length}})</summary>
+            <ul>
+              @for (option of item.options; track option.name) {
+                <li><span>{{option.name}}</span><span>{{option.price | currency}}</span></li>
+              }
+            </ul>
+          </details>
+        }
+        @if (item.characteristics?.length) {
+          <details class="itemExtra">
+            <summary>Free Options ({{item.characteristics.length}})</summary>
+            <ul>
+              @for (charact of item.characteristics; track charact.name) {
+                <li><span>{{charact.name}}</span><span>{{charact.characteristicValue}}</span></li>
+              }
+            </ul>
+          </details>
+        }
+      </article>
+    } @empty {
+      <p class="itemsEmpty">No items yet.</p>
+    }
+  </section>
+} @else {
 <p-table id="itemsTable" [value]="items" dataKey="idValue"  (dblclick)="onOrderItemsDoubleClick($event)">
   <ng-template #header>
     <tr>
@@ -121,6 +192,7 @@
             }
           </button>
         }
+      </td>
       <td>{{item.sku}}</td>
       <td>{{item.name}}</td>
       <td>{{item.description}}</td>
@@ -179,9 +251,9 @@
     }
   </ng-template>
 </p-table>
-<p-splitter class="customerArea" [panelSizes]="[72, 28]">
-  <p-splitter-panel class="form-panel">
-    <span class="orderNotes">
+}
+<div class="notesAndTotals">
+  <span class="orderNotes">
       <p-iftalabel>
         <label for="notes">Notes</label>
         <textarea rows="8" cols="500"
@@ -194,9 +266,7 @@
         </textarea>
       </p-iftalabel>
       </span>
-  </p-splitter-panel>
-  <p-splitter-panel class="form-panel">
-    <p-fieldset class="totals" legend="Totals">
+  <p-fieldset class="totals" legend="Totals">
       <div class="totalRow">
         <span>Subtotal:</span>
         <span class="totalValue">{{subtotal | currency}}</span>
@@ -214,8 +284,7 @@
         <span class="totalValue">{{total | currency}}</span>
       </div>
     </p-fieldset>
-  </p-splitter-panel>
-</p-splitter>
+</div>
 <div class="buttonRow">
   @if (canSubmit  && !IsCompleted) {
 
@@ -257,7 +326,7 @@
   }
 </div>
 
-<p-dialog header="Please select a customer" [style]="{ width: '75vw',height:'75vw' }" [(visible)]="showCustomerDialog" (onShow)="customerSelection.refresh()" [modal]="true" [closable]="false" >
+<p-dialog header="Please select a customer" styleClass="oi-dialog" [draggable]="!layout.isPhone()" [(visible)]="showCustomerDialog" (onShow)="customerSelection.refresh()" [modal]="true" [closable]="false" >
   <app-customer-selection #customerSelection (selectedCustomer)="processSelectedCustomer($event)">
   </app-customer-selection>
   <ng-template #footer>
@@ -266,7 +335,7 @@
   </ng-template>
 </p-dialog>
 
-<p-dialog header="Please select a product" [style]="{ width: '75vw',height:'75vw' }" [(visible)]="showProductDialog" [modal]="true" [closable]="false" >
+<p-dialog header="Please select a product" styleClass="oi-dialog" [draggable]="!layout.isPhone()" [(visible)]="showProductDialog" [modal]="true" [closable]="false" >
   <app-product-selection (selectedProduct)="processSelectedProduct($event)" ></app-product-selection>
   <ng-template #footer>
       <button type="button" pButton (click)="showProductDialog = false" label="Close">Close</button>

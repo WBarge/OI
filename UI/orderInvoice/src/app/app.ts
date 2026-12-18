@@ -3,7 +3,6 @@ import { RouterOutlet } from '@angular/router';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, fromEvent, interval, merge } from 'rxjs';
-import { Platform } from '@ionic/angular';
 
 import { MenuItem } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
@@ -13,6 +12,7 @@ import { ToastModule } from 'primeng/toast';
 import { AuthService } from '../services/auth/auth-service';
 import { ConfigService } from '../services/config/config-service';
 import { HubConnectionService } from '../services/signalRHub/hub-connection-service';
+import { LayoutService } from '../services/layout/layout-service';
 
 
 @Component({
@@ -26,9 +26,14 @@ export class App {
   protected readonly title = signal('orderInvoice');
   protected readonly auth = inject(AuthService);
   private readonly injector = inject(Injector);
-  private readonly platform = inject(Platform);
+  protected readonly layout = inject(LayoutService);
 
-  private readonly hideProducts = this.platform.is('mobile') || this.platform.is('pwa');
+  /**
+   * The Product Manager is a desktop-only application, so its menu entry is left out on touch devices (phones, tablets).
+   * This used to be Ionic's platform.is('mobile') || platform.is('pwa'), but 'pwa' is also true for a desktop where the
+   * app was installed from Chrome or Edge, which hid the link from desktop users who do need it.
+   */
+  private readonly hideProducts = computed(() => this.layout.isTouchPrimary());
   protected readonly updateReady = signal(false);
 
   /** The menu. The Admin entry is only there for administrators; the server and the route guard enforce it as well. */
@@ -71,7 +76,7 @@ export class App {
     ];
     if (['Admin', 'Manager'].some(r => this.auth.roles().includes(r) )) {
       // the ProductManager UI is a separate application: it opens in its own window and is already signed in
-      if (!this.hideProducts){
+      if (!this.hideProducts()){
         items.push({label: 'Products', command: () => this.openProductManager()});
       }
 
@@ -86,6 +91,13 @@ export class App {
           ]
         });
       }
+    }
+    if (this.layout.isPhone()) {
+      // on a phone the bar is too narrow for the name and the Sign out button, so they move into the menu
+      items.push(
+        { separator: true },
+        { label: `Signed in as ${this.auth.userName()}`, disabled: true },
+        { label: 'Sign out', command: () => this.signOut() });
     }
     return items;
   });

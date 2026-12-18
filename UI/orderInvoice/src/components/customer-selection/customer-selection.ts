@@ -8,6 +8,7 @@ import { FilterTransformerService } from '../../services/transformers/filter-tra
 
 import { PhoneFormatPipe } from '../../pipes/phone-format-pipe';
 import { isEmpty } from '../../utils/string.utils'
+import { LayoutService } from '../../services/layout/layout-service';
 
 import { AddressPanel } from '../../components/address-panel/address-panel';
 
@@ -54,6 +55,8 @@ export class CustomerSelection implements OnInit{
   private customerService = inject(CustomerService);
   private filterTransformer=inject(FilterTransformerService);
   private configService = inject(ConfigService);
+  /** phone or not: on a phone the list rows are stacked cards and the new customer dialog fills the screen */
+  public readonly layout = inject(LayoutService);
 
   public configuration = signal<Configuration | null>(null);
   public showNewCustomerDialog:boolean = false;

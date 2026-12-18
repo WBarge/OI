@@ -14,23 +14,42 @@ selectionMode="single"
 currentPageReportTemplate="{first}-{last} of {totalRecords}"
 >
   <ng-template #header>
-    <tr>
-      <th>SKU
-        <p-column-filter type="text" field="sku" display="menu" />
-      </th>
-      <th>Name
-        <p-column-filter type="text" field="name" display="menu" />
-      </th>
-      <th>Description
-        <p-column-filter type="text" field="shortDescription" display="menu" />
-      </th>
-    </tr>
+    @if (layout.isPhone()) {
+      <tr>
+        <th class="filterBar">
+          <span class="filterBarLabel">Filter by</span>
+          <span class="filterChip">SKU <p-column-filter type="text" field="sku" display="menu" /></span>
+          <span class="filterChip">Name <p-column-filter type="text" field="name" display="menu" /></span>
+          <span class="filterChip">Description <p-column-filter type="text" field="shortDescription" display="menu" /></span>
+        </th>
+      </tr>
+    } @else {
+      <tr>
+        <th>SKU
+          <p-column-filter type="text" field="sku" display="menu" />
+        </th>
+        <th>Name
+          <p-column-filter type="text" field="name" display="menu" />
+        </th>
+        <th>Description
+          <p-column-filter type="text" field="shortDescription" display="menu" />
+        </th>
+      </tr>
+    }
   </ng-template>
   <ng-template #body let-product>
     <tr [pSelectableRow]="product">
-      <td>{{product.sku}}</td>
-      <td>{{product.name}}</td>
-      <td>{{product.shortDescription}}</td>
+      @if (layout.isPhone()) {
+        <td class="stackedRow">
+          <div class="rowTitle">{{product.name}}</div>
+          <div class="rowDetail">{{product.sku}}</div>
+          <div class="rowDetail">{{product.shortDescription}}</div>
+        </td>
+      } @else {
+        <td>{{product.sku}}</td>
+        <td>{{product.name}}</td>
+        <td>{{product.shortDescription}}</td>
+      }
     </tr>
   </ng-template>
 </p-table>

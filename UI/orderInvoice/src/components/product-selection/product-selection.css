@@ -5,3 +5,29 @@
   text-align: center;
 }
 
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.filterBarLabel {
+  font-weight: 400;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+}
+
+.stackedRow .rowTitle {
+  font-weight: 600;
+}
+
+.stackedRow .rowDetail {
+  font-size: 0.9rem;
+  color: var(--p-text-muted-color, #71717a);
+  overflow-wrap: anywhere;
+}

@@ -1,3 +1,10 @@
+/*
+ * Layout rules for this page.
+ * Desktop first, then one block at the bottom for phones (max-width 767.98px, the same breakpoint as
+ * LayoutService.isPhone and styles.css). Anything that is "a row on desktop, a column on a phone" is a grid or
+ * flex-wrap here so it stacks by itself.
+ */
+
 .order-details {
 	display: flex;
 	justify-content: space-between;
@@ -13,22 +20,24 @@
 	gap: 0.5rem;
 }
 
-.customerArea{
-  border: none;
-}
+/* ---------- customer ---------- */
 
-::ng-deep .customerArea .p-splitter-gutter {
-    display: none !important;
-}
-
-::ng-deep .customerArea .form-panel {
+.customer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 3rem;
   padding-left: 3rem;
 }
 
-.form-panel p-splitter-panel{
-   border: none;
-   display: flex;
-   flex-direction: column;
+.customer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.selectButton {
+  margin-top: 0.75rem;
+  margin-left: 3rem;
 }
 
 .address-panels {
@@ -41,10 +50,12 @@
   justify-self: center;
 }
 
+/* ---------- details row ---------- */
+
 .detailsRow {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;      /* wraps on narrow screens */
+  flex-wrap: wrap;
   gap: 1.5rem;
 }
 
@@ -72,32 +83,133 @@
   box-sizing: border-box;
 }
 
+/* ---------- items ---------- */
+
 .gridHeader{
   text-align: center;
+}
+
+.itemsActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.itemCards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.itemCards .gridHeader {
+  margin: 0.25rem 0;
+  font-size: 1.1rem;
+}
+
+.itemCard {
+  border: 1px solid var(--p-content-border-color, #d4d4d8);
+  border-radius: var(--p-content-border-radius, 0.5rem);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.itemCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.itemCardTitle {
+  min-width: 0;                  /* lets a long name wrap instead of pushing the total off screen */
+  overflow-wrap: anywhere;
+}
+
+.itemName {
+  font-weight: 600;
+}
+
+.itemSku,
+.itemPrice,
+.itemDescription {
+  color: var(--p-text-muted-color, #71717a);
+  font-size: 0.9rem;
+}
+
+.itemDescription {
+  overflow-wrap: anywhere;
+}
+
+.itemTotal {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.itemCardControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.itemExtra summary {
+  cursor: pointer;
+  padding: 0.5rem 0;            /* a taller target for a finger */
+  color: var(--p-primary-color, inherit);
+  font-weight: 600;
+}
+
+.itemExtra ul {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0 0 0 0.5rem;
+}
+
+.itemExtra li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.15rem 0;
+}
+
+.itemsEmpty {
+  text-align: center;
+  color: var(--p-text-muted-color, #71717a);
+}
+
+/* ---------- notes and totals ---------- */
+
+.notesAndTotals {
+  display: grid;
+  grid-template-columns: minmax(0, 72fr) minmax(0, 28fr);
+  gap: 1rem 2rem;
+  margin-top: 1rem;
 }
 
 .orderNotes{
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 0.5rem;
-  margin-top: 1rem;
-  margin-right: 14rem;
 }
 
 .totals {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 0.5rem;
-  margin-top: 1rem;
-  margin-right: 14rem;
 }
+
 .totalRow {
   display: flex;
   justify-content: space-between;
-  width: 15rem;
-   margin-bottom: 0.5rem;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 0.5rem;
 }
 
 .totalValue {
@@ -107,14 +219,80 @@
   box-sizing: border-box;
 }
 
+/* ---------- action buttons ---------- */
+
 .buttonRow{
   display: flex;
+  flex-wrap: wrap;                   /* up to eight buttons: wrap instead of running off the screen */
   justify-content: flex-start;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
 }
 
-@media (max-width: 700px) {
-	.address-panels {
-		grid-template-columns: 1fr;
-	}
+/* ---------- phones ---------- */
+
+@media (max-width: 767.98px) {
+  .order-details {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .customer-grid {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+  }
+
+  .selectButton {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  /* label above its field, field as wide as the screen */
+  .fieldOnSide {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .fieldOnSide label {
+    flex-basis: auto;
+    padding-top: 0;
+  }
+
+  .fieldOnSide input {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .address-panels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .address-panels address-panel {
+    display: block;               /* a custom element is inline by default, so it would not stretch */
+    justify-self: stretch;
+  }
+
+  .fieldOnTop {
+    flex: 1 1 100%;
+  }
+
+  .fieldOnTop input,
+  .fieldOnTop p-select {
+    width: 100%;
+  }
+
+  .notesAndTotals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* a two column button grid is easier to hit than a ragged row, and the odd one out spans the full width */
+  .buttonRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .buttonRow > button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }

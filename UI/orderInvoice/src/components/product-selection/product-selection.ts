@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 
 import { NotificationService } from '../../utils/notification-service';
 import { ProductService } from '../../services/order/product.service';
+import { LayoutService } from '../../services/layout/layout-service';
 import { FilterTransformerService } from '../../services/transformers/filter-transformer.service';
 
 import { FilterMetadata } from 'primeng/api';
@@ -36,6 +37,8 @@ export class ProductSelection {
   selectedProduct = output<Product>();
 
   private notify=inject(NotificationService);
+  /** phone or not: on a phone each row is a stacked card instead of three columns */
+  public readonly layout = inject(LayoutService);
 
   products!:Product[];
   currentPage:number =1;

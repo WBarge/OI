@@ -35,3 +35,57 @@
   flex-shrink: 0;
   box-sizing: border-box;
 }
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.filterBarLabel {
+  font-weight: 400;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+}
+
+.stackedRow .rowTitle {
+  font-weight: 600;
+}
+
+.stackedRow .rowDetail {
+  font-size: 0.9rem;
+  color: var(--p-text-muted-color, #71717a);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+  .address-panels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .address-panels address-panel {
+    display: block;
+    justify-self: stretch;
+  }
+
+  .fieldOnSide {
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .fieldOnSide label {
+    flex-basis: auto;
+    padding-top: 0;
+  }
+
+  .fieldOnSide input {
+    flex-basis: auto;
+    width: 100%;
+  }
+}
