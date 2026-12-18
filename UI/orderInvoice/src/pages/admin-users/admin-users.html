@@ -2,53 +2,85 @@
 
 <h2>Users</h2>
 
-<p-toolbar>
+<p-toolbar class="oi-toolbar">
   <ng-template #start>
-    <input pInputText type="text" class="userSearch" placeholder="Search by name or email" aria-label="Search users"
-           [ngModel]="search()" (ngModelChange)="search.set($event)" (keyup.enter)="applySearch()" />
-    <button pButton type="button" id="searchUsers" (click)="applySearch()">Search</button>
+    <div class="oi-search-box">
+      <input pInputText type="text" class="userSearch" placeholder="Search by name or email" aria-label="Search users"
+             [ngModel]="search()" (ngModelChange)="search.set($event)" (keyup.enter)="applySearch()" />
+      <button pButton type="button" id="searchUsers" (click)="applySearch()">Search</button>
+    </div>
   </ng-template>
   <ng-template #end>
     <button pButton type="button" id="newUser" (click)="openNew()">New user</button>
   </ng-template>
 </p-toolbar>
 
+<ng-template #userActions let-user>
+  <button pButton type="button" size="small" severity="secondary" class="editUser" (click)="openEdit(user)">Edit</button>
+  <button pButton type="button" size="small" severity="secondary" class="resetPassword" (click)="openResetPassword(user)">Password</button>
+  <button pButton type="button" size="small" severity="secondary" class="toggleDisabled"
+          [disabled]="isSelf(user) && !user.isDisabled" (click)="toggleDisabled(user)">{{ user.isDisabled ? 'Enable' : 'Disable' }}</button>
+  <button pButton type="button" size="small" severity="danger" class="deleteUser"
+          [disabled]="isSelf(user)" (click)="remove(user)">Delete</button>
+</ng-template>
+
 <p-table id="userTable" [value]="rows()" dataKey="id" [lazy]="true" (onLazyLoad)="load($event)"
          [paginator]="true" [rows]="pageSize()" [first]="first()" [totalRecords]="totalRecords()"
          [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading()">
   <ng-template #header>
-    <tr>
-      <th>Email</th>
-      <th>Name</th>
-      <th>Roles</th>
-      <th>Groups</th>
-      <th>Status</th>
-      <th></th>
-    </tr>
+    @if (!layout.isPhone()) {
+      <tr>
+        <th>Email</th>
+        <th>Name</th>
+        <th>Roles</th>
+        <th>Groups</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    }
   </ng-template>
   <ng-template #body let-user>
     <tr class="userRow">
-      <td class="userEmail">{{ user.email }}</td>
-      <td class="userName">{{ user.displayName }}</td>
-      <td class="userRoles">
-        @for (role of user.roles; track role) {
-          <p-tag [value]="role" severity="info" class="chip" />
-        }
-      </td>
-      <td class="userGroups">
-        @for (group of user.groups; track group) {
-          <p-tag [value]="group" severity="secondary" class="chip" />
-        }
-      </td>
-      <td class="userStatus"><p-tag [value]="statusOf(user)" [severity]="severityOf(user)" /></td>
-      <td class="userActions">
-        <button pButton type="button" size="small" severity="secondary" class="editUser" (click)="openEdit(user)">Edit</button>
-        <button pButton type="button" size="small" severity="secondary" class="resetPassword" (click)="openResetPassword(user)">Password</button>
-        <button pButton type="button" size="small" severity="secondary" class="toggleDisabled"
-                [disabled]="isSelf(user) && !user.isDisabled" (click)="toggleDisabled(user)">{{ user.isDisabled ? 'Enable' : 'Disable' }}</button>
-        <button pButton type="button" size="small" severity="danger" class="deleteUser"
-                [disabled]="isSelf(user)" (click)="remove(user)">Delete</button>
-      </td>
+      @if (layout.isPhone()) {
+        <!-- phone: one card per user instead of a six column table -->
+        <td class="oi-stacked-cell userCard">
+          <div class="oi-stacked-head">
+            <span class="oi-stacked-title userEmail">{{ user.email }}</span>
+            <p-tag [value]="statusOf(user)" [severity]="severityOf(user)" />
+          </div>
+          <div class="oi-stacked-detail userName">{{ user.displayName }}</div>
+          @if (user.roles?.length || user.groups?.length) {
+            <div class="userTags">
+              @for (role of user.roles; track role) {
+                <p-tag [value]="role" severity="info" class="chip" />
+              }
+              @for (group of user.groups; track group) {
+                <p-tag [value]="group" severity="secondary" class="chip" />
+              }
+            </div>
+          }
+          <div class="userActions userActionsGrid">
+            <ng-container [ngTemplateOutlet]="userActions" [ngTemplateOutletContext]="{ $implicit: user }" />
+          </div>
+        </td>
+      } @else {
+        <td class="userEmail">{{ user.email }}</td>
+        <td class="userName">{{ user.displayName }}</td>
+        <td class="userRoles">
+          @for (role of user.roles; track role) {
+            <p-tag [value]="role" severity="info" class="chip" />
+          }
+        </td>
+        <td class="userGroups">
+          @for (group of user.groups; track group) {
+            <p-tag [value]="group" severity="secondary" class="chip" />
+          }
+        </td>
+        <td class="userStatus"><p-tag [value]="statusOf(user)" [severity]="severityOf(user)" /></td>
+        <td class="userActions">
+          <ng-container [ngTemplateOutlet]="userActions" [ngTemplateOutletContext]="{ $implicit: user }" />
+        </td>
+      }
     </tr>
   </ng-template>
   <ng-template #emptymessage>
@@ -57,7 +89,7 @@
 </p-table>
 
 <p-dialog [header]="isNew() ? 'New user' : 'Edit user'" [visible]="dialogVisible()" (visibleChange)="dialogVisible.set($event)"
-          [modal]="true" [closable]="true" [style]="{ width: '34rem' }">
+          styleClass="oi-dialog-form" [draggable]="!layout.isPhone()" [modal]="true" [closable]="true" [style]="{ width: '34rem' }">
   <div class="field">
     <label for="userEmail">Email</label>
     <input id="userEmail" pInputText type="email" autocomplete="off" [readonly]="!isNew()"
@@ -96,7 +128,7 @@
 </p-dialog>
 
 <p-dialog header="Reset password" [visible]="passwordTarget() !== null" (visibleChange)="$event || closeResetPassword()"
-          [modal]="true" [closable]="true" [style]="{ width: '26rem' }">
+          styleClass="oi-dialog-form" [draggable]="!layout.isPhone()" [modal]="true" [closable]="true" [style]="{ width: '26rem' }">
   <p>Set a new password for <strong>{{ passwordTarget()?.email }}</strong>. They are signed out everywhere.</p>
   <div class="field">
     <label for="newPassword">New password</label>

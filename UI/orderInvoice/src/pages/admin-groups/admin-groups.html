@@ -2,7 +2,7 @@
 
 <h2>Groups</h2>
 
-<p-toolbar>
+<p-toolbar class="oi-toolbar">
   <ng-template #start>
     <span>A group collects users. Put users in groups on the Users page.</span>
   </ng-template>
@@ -13,22 +13,40 @@
 
 <p-table id="groupTable" [value]="rows()" dataKey="name" [loading]="loading()">
   <ng-template #header>
-    <tr>
-      <th>Group</th>
-      <th>Description</th>
-      <th>Members</th>
-      <th></th>
-    </tr>
+    @if (!layout.isPhone()) {
+      <tr>
+        <th>Group</th>
+        <th>Description</th>
+        <th>Members</th>
+        <th></th>
+      </tr>
+    }
   </ng-template>
   <ng-template #body let-group>
     <tr class="groupRow">
-      <td class="groupName">{{ group.name }}</td>
-      <td class="groupDescription">{{ group.description }}</td>
-      <td class="groupMembers">{{ group.memberCount }}</td>
-      <td>
-        <button pButton type="button" size="small" severity="secondary" class="editGroup" (click)="openEdit(group)">Edit</button>
-        <button pButton type="button" size="small" severity="danger" class="deleteGroup" (click)="remove(group)">Delete</button>
-      </td>
+      @if (layout.isPhone()) {
+        <td class="oi-stacked-cell">
+          <div class="oi-stacked-head">
+            <span class="oi-stacked-title groupName">{{ group.name }}</span>
+            <span class="oi-stacked-detail groupMembers">{{ group.memberCount }} {{ group.memberCount === 1 ? 'member' : 'members' }}</span>
+          </div>
+          @if (group.description) {
+            <div class="oi-stacked-detail groupDescription">{{ group.description }}</div>
+          }
+          <div class="groupActionsGrid">
+            <button pButton type="button" size="small" severity="secondary" class="editGroup" (click)="openEdit(group)">Edit</button>
+            <button pButton type="button" size="small" severity="danger" class="deleteGroup" (click)="remove(group)">Delete</button>
+          </div>
+        </td>
+      } @else {
+        <td class="groupName">{{ group.name }}</td>
+        <td class="groupDescription">{{ group.description }}</td>
+        <td class="groupMembers">{{ group.memberCount }}</td>
+        <td>
+          <button pButton type="button" size="small" severity="secondary" class="editGroup" (click)="openEdit(group)">Edit</button>
+          <button pButton type="button" size="small" severity="danger" class="deleteGroup" (click)="remove(group)">Delete</button>
+        </td>
+      }
     </tr>
   </ng-template>
   <ng-template #emptymessage>
@@ -37,7 +55,7 @@
 </p-table>
 
 <p-dialog [header]="isNew() ? 'New group' : 'Edit group'" [visible]="dialogVisible()" (visibleChange)="dialogVisible.set($event)"
-          [modal]="true" [closable]="true" [style]="{ width: '32rem' }">
+          styleClass="oi-dialog-form" [draggable]="!layout.isPhone()" [modal]="true" [closable]="true" [style]="{ width: '32rem' }">
   <div class="field">
     <label for="groupName">Name</label>
     <input id="groupName" pInputText type="text" autocomplete="off" maxlength="63" [readonly]="!isNew()"

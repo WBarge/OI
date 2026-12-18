@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
@@ -19,6 +20,7 @@ import { AdminUsersService } from '../../services/auth/admin-users-service';
 import { AuthService } from '../../services/auth/auth-service';
 import { NotificationService } from '../../utils/notification-service';
 
+import { LayoutService } from '../../services/layout/layout-service';
 /** Mirrors the server's password rule (AuthPolicy.MinPasswordLength). The server is what enforces it. */
 export const MIN_PASSWORD_LENGTH = 12;
 
@@ -29,7 +31,7 @@ type UserStatus = 'Active' | 'Locked' | 'Disabled';
  * is guarded, and every call is refused by the server for anyone else.
  */
 @Component({
-  imports: [FormsModule, ButtonDirective, ConfirmDialogModule, DialogModule, InputTextModule, MultiSelectModule, TableModule, TagModule, ToolbarModule],
+  imports: [FormsModule, NgTemplateOutlet, ButtonDirective, ConfirmDialogModule, DialogModule, InputTextModule, MultiSelectModule, TableModule, TagModule, ToolbarModule],
   providers: [ConfirmationService],
   selector: 'app-admin-users',
   styleUrl: './admin-users.css',
@@ -41,6 +43,8 @@ export class AdminUsers implements OnInit {
   private groups = inject(AdminGroupsService);
   private confirmation = inject(ConfirmationService);
   private notifications = inject(NotificationService);
+  /** phone or not: on a phone each row is a card and the dialogs fill the screen */
+  protected readonly layout = inject(LayoutService);
   protected readonly auth = inject(AuthService);
 
   protected readonly minPasswordLength = MIN_PASSWORD_LENGTH;

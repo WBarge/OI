@@ -14,6 +14,7 @@ import { AdminGroup, AdminGroupMember } from '../../model/admin/admin-group';
 import { AdminGroupsService } from '../../services/auth/admin-groups-service';
 import { NotificationService } from '../../utils/notification-service';
 
+import { LayoutService } from '../../services/layout/layout-service';
 /**
  * Create, describe and delete groups. Who is in a group is set on the user (Users page). A group's name never
  * changes, because policies and the hub use it; its description can. Administrators only.
@@ -29,6 +30,8 @@ export class AdminGroups implements OnInit {
   private groups = inject(AdminGroupsService);
   private confirmation = inject(ConfirmationService);
   private notifications = inject(NotificationService);
+  /** phone or not: on a phone each row is a card and the dialogs fill the screen */
+  protected readonly layout = inject(LayoutService);
 
   protected readonly rows = signal<AdminGroup[]>([]);
   protected readonly loading = signal(false);

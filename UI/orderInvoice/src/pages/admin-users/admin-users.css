@@ -1,10 +1,34 @@
 .userSearch {
-  margin-right: 0.5rem;
   min-width: 18rem;
 }
 
 .userActions button {
   margin-right: 0.25rem;
+}
+
+.userTags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 767.98px) {
+  .userSearch {
+    min-width: 0;
+  }
+
+  /* four actions as a 2 x 2 grid of full width buttons */
+  .userActionsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .userActionsGrid button {
+    width: 100%;
+    margin-right: 0;
+  }
 }
 
 .chip {

@@ -26,7 +26,8 @@ html {
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* the same system font stack Ionic's typography.css applied, so text looks exactly as it did; nothing is downloaded */
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Roboto", sans-serif;
   background: var(--p-content-background, Canvas);
   color: var(--p-text-color, CanvasText);
   /* the notch / rounded corners / gesture bar on a phone (index.html asks for viewport-fit=cover). All 0 on a desktop. */
@@ -43,7 +44,11 @@ img, svg, video {
 
 /* ---------- menu bar ---------- */
 
-.oi-menubar {
+app-root {
+  display: block;               /* a custom element is inline by default; the sticky menu needs a block to stick within */
+}
+
+.p-menubar.oi-menubar {         /* two classes: PrimeNG's own .p-menubar { position: relative } would otherwise win */
   position: sticky;           /* the menu stays reachable on a long page */
   top: 0;
   z-index: 1000;
@@ -60,6 +65,11 @@ img, svg, video {
   max-height: 90vh;
 }
 
+/* no dialog is ever wider than the screen, whatever width its page asked for */
+.p-dialog {
+  max-width: 100vw;
+}
+
 /* a dialog that holds a short form: as tall as its content on a desktop */
 .p-dialog.oi-dialog-form {
   max-width: 100vw;
@@ -71,6 +81,40 @@ img, svg, video {
 .oi-scroll-x {
   overflow-x: auto;
   max-width: 100%;
+}
+
+/* ---------- toolbars ---------- */
+/* <p-toolbar styleClass="oi-toolbar">: a start side and an end side that sit in a row on a desktop and stack on a phone. */
+
+.oi-search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  min-width: 0;                 /* flex items otherwise refuse to be narrower than their content */
+}
+
+@media (max-width: 767.98px) {
+  .p-toolbar.oi-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .oi-toolbar .p-toolbar-start,
+  .oi-toolbar .p-toolbar-end {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .oi-toolbar .p-toolbar-end .p-button {
+    width: 100%;
+  }
+
+  .oi-search-box .p-inputtext {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
 }
 
 /* ---------- list pages: the pieces a phone-sized row is built from ---------- */
@@ -188,7 +232,7 @@ img, svg, video {
   /* a dialog fills the screen: no sliver of page behind it to mis-tap, and the most room for lists */
   .p-dialog.oi-dialog,
   .p-dialog.oi-dialog-form {
-    width: 100vw;
+    width: 100vw !important;      /* !important: some pages still give their dialog an inline [style] width for desktop */
     height: 100dvh;
     max-height: 100dvh;
     margin: 0;

@@ -1,6 +1,6 @@
 <p-toast position="top-center" [life]="2000"></p-toast>
 @if (auth.isAuthenticated()) {
-  <p-menubar [model]="items()" styleClass="oi-menubar">
+  <p-menubar [model]="items()" class="oi-menubar">
     <ng-template #end>
       @if (updateReady()) {
        <button type="button" pButton size="small" class="updateReady" (click)="reload()">
