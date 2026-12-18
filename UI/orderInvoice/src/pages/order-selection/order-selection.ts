@@ -23,6 +23,7 @@ import { OrderListResult } from '../../model/results/order/order-list-result';
 import {OrderStatus, orderStatusToString} from '../../model/results/order/orderStatus';
 
 
+import { LayoutService } from '../../services/layout/layout-service';
 @Component({
   imports: [TableModule,
         CurrencyPipe,
@@ -43,6 +44,8 @@ import {OrderStatus, orderStatusToString} from '../../model/results/order/orderS
 export class OrderSelection {
 
   private notify=inject(NotificationService);
+  /** phone or not: on a phone each row/field is arranged for a narrow screen (see the template) */
+  public readonly layout = inject(LayoutService);
   private router = inject(Router);
 
   orders!:OrderSearch[];

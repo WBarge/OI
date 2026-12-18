@@ -31,6 +31,7 @@ import { Customer } from '../../model/results/customer/customer';
 import { Router } from '@angular/router';
 
 
+import { LayoutService } from '../../services/layout/layout-service';
 @Component({
     imports: [FormsModule,
     AddressPanel,
@@ -54,6 +55,8 @@ import { Router } from '@angular/router';
 export class CustomerManager implements OnInit{
 
   private notify=inject(NotificationService);
+  /** phone or not: on a phone each row/field is arranged for a narrow screen (see the template) */
+  public readonly layout = inject(LayoutService);
   private customerService = inject(CustomerService);
   private filterTransformer=inject(FilterTransformerService);
   private configService = inject(ConfigService);

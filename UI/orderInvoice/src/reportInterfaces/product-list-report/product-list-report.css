@@ -1,16 +1,1 @@
-:host ::ng-deep .p-fieldset > .p-fieldset-legend {
-  margin-inline:auto !important;
-}
-:host ::ng-deep .reportInterface .p-fieldset-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.reportInterfaceButtons{
-  display: flex;
-  justify-content: flex-start;
-  gap: 2rem;
-}
-
-
+/* The layout of the report parameter forms lives in src/styles.css ("report parameter forms"), one copy for all eight report pages. */

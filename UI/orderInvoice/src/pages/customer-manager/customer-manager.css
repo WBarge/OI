@@ -35,3 +35,31 @@
   flex-shrink: 0;
   box-sizing: border-box;
 }
+
+@media (max-width: 767.98px) {
+  .address-panels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .address-panels address-panel {
+    display: block;
+    justify-self: stretch;
+  }
+
+  .fieldOnSide {
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .fieldOnSide label {
+    flex-basis: auto;
+    padding-top: 0;
+  }
+
+  .fieldOnSide input {
+    flex-basis: auto;
+    width: 100%;
+  }
+}

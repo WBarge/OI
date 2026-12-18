@@ -22,6 +22,7 @@ import { OrderSearch } from '../../model/results/order/order-search';
 import { OrderListResult } from '../../model/results/order/order-list-result';
 
 
+import { LayoutService } from '../../services/layout/layout-service';
 @Component({
   imports: [TableModule,
         CurrencyPipe,
@@ -41,6 +42,8 @@ import { OrderListResult } from '../../model/results/order/order-list-result';
 })
 export class CanceledOrderSelection {
   private notify=inject(NotificationService);
+  /** phone or not: on a phone each row/field is arranged for a narrow screen (see the template) */
+  public readonly layout = inject(LayoutService);
   private router = inject(Router);
 
   orders!:OrderSearch[];

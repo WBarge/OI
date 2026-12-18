@@ -13,11 +13,13 @@ import { ButtonModule } from 'primeng/button';
 import { DatePickerModule } from 'primeng/datepicker';
 import { SelectModule } from 'primeng/select';
 import { DialogModule } from 'primeng/dialog';
+import { InputTextModule } from 'primeng/inputtext';
 
 import { OrderStatus } from '../../model/results/order/orderStatus';
 
 
 
+import { LayoutService } from '../../services/layout/layout-service';
 @Component({
   imports: [CustomerSelection,
     FormsModule,
@@ -25,7 +27,8 @@ import { OrderStatus } from '../../model/results/order/orderStatus';
     ButtonModule,
     DatePickerModule,
     SelectModule,
-    DialogModule],
+    DialogModule,
+    InputTextModule],
   selector: 'app-customer-profitability-report',
   styleUrl: './customer-profitability-report.css',
   templateUrl: './customer-profitability-report.html',
@@ -34,6 +37,8 @@ export class CustomerProfitabilityReport {
   private reportGenerationService = inject(CustomerOrinatedReportGenerationService);
   private reportDownloadService = inject(ReportDownloadService);
   private reportStatus = inject(ReportStatusService);
+  /** phone or not: a phone gets the full screen date picker and full width fields */
+  public readonly layout = inject(LayoutService);
   private changeDetector = inject(ChangeDetectorRef);
   private notify=inject(NotificationService);
   private reportId:string|null = null;

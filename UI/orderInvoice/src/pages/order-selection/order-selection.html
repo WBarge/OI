@@ -14,31 +14,54 @@ selectionMode="single"
 currentPageReportTemplate="{first}-{last} of {totalRecords}"
 >
   <ng-template #header>
-    <tr>
-      <th>Order #</th>
-      <th>Status
-        <p-column-filter type="text" field="status" display="menu" />
-      </th>
-      <th>Customer
-        <p-column-filter type="text" field="customerName" display="menu" />
-      </th>
-      <th>Phone Number
-        <p-column-filter type="text" field="phoneNumber" display="menu" />
-      </th>
-      <th>Order Date
-        <p-column-filter type="text" field="orderDate" display="menu" />
-      </th>
-      <th>Total</th>
-    </tr>
+    @if (layout.isPhone()) {
+      <tr>
+        <th class="oi-filter-bar">
+          <span>Filter by</span>
+          <span class="oi-filter-chip">Status <p-column-filter type="text" field="status" display="menu" /></span>
+          <span class="oi-filter-chip">Customer <p-column-filter type="text" field="customerName" display="menu" /></span>
+          <span class="oi-filter-chip">Phone <p-column-filter type="text" field="phoneNumber" display="menu" /></span>
+          <span class="oi-filter-chip">Date <p-column-filter type="text" field="orderDate" display="menu" /></span>
+        </th>
+      </tr>
+    } @else {
+      <tr>
+        <th>Order #</th>
+        <th>Status
+          <p-column-filter type="text" field="status" display="menu" />
+        </th>
+        <th>Customer
+          <p-column-filter type="text" field="customerName" display="menu" />
+        </th>
+        <th>Phone Number
+          <p-column-filter type="text" field="phoneNumber" display="menu" />
+        </th>
+        <th>Order Date
+          <p-column-filter type="text" field="orderDate" display="menu" />
+        </th>
+        <th>Total</th>
+      </tr>
+    }
   </ng-template>
   <ng-template #body let-order>
     <tr [pSelectableRow]="order">
-      <td>{{order.orderNumber}}</td>
-      <td>{{order.status}}</td>
-      <td>{{order.customerName}}</td>
-      <td>{{order.phoneNumber | phoneFormat}}</td>
-      <td>{{order.orderDate | date:'MM/dd/yyyy'}}</td>
-      <td>{{order.total | currency}}</td>
+      @if (layout.isPhone()) {
+        <td class="oi-stacked-cell">
+          <div class="oi-stacked-head">
+            <span class="oi-stacked-title">Order {{order.orderNumber}} <span class="oi-stacked-tag">{{order.status}}</span></span>
+            <span class="oi-stacked-amount">{{order.total | currency}}</span>
+          </div>
+          <div class="oi-stacked-detail">{{order.customerName}}</div>
+          <div class="oi-stacked-detail">{{order.phoneNumber | phoneFormat}} &middot; {{order.orderDate | date:'MM/dd/yyyy'}}</div>
+        </td>
+      } @else {
+        <td>{{order.orderNumber}}</td>
+        <td>{{order.status}}</td>
+        <td>{{order.customerName}}</td>
+        <td>{{order.phoneNumber | phoneFormat}}</td>
+        <td>{{order.orderDate | date:'MM/dd/yyyy'}}</td>
+        <td>{{order.total | currency}}</td>
+      }
     </tr>
   </ng-template>
 </p-table>

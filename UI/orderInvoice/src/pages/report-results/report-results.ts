@@ -24,6 +24,7 @@ import { ReportListResult } from '../../model/results/reporting/reportListResult
 import { ReportSearch } from '../../model/results/reporting/reportSearch';
 import {OrderStatus, orderStatusToString} from '../../model/results/order/orderStatus';
 
+import { LayoutService } from '../../services/layout/layout-service';
 @Component({
   imports: [TableModule,
         DatePipe,
@@ -43,6 +44,8 @@ import {OrderStatus, orderStatusToString} from '../../model/results/order/orderS
 })
 export class ReportResults {
   private notify=inject(NotificationService);
+  /** phone or not: on a phone each row/field is arranged for a narrow screen (see the template) */
+  public readonly layout = inject(LayoutService);
   private router = inject(Router);
 
   reports!:ReportSearch[];

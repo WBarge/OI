@@ -17,31 +17,54 @@ dataKey="idValue"
 currentPageReportTemplate="{first}-{last} of {totalRecords}"
 >
   <ng-template #header>
-    <tr>
-      <th colspan="5" class="gridHeader" >Existing Customers</th>
-    </tr>
-    <tr>
-      <th>First Name
-        <p-column-filter type="text" field="FirstName" display="menu" />
-      </th>
-      <th>Last Name
-        <p-column-filter type="text" field="LastName" display="menu" />
-      </th>
-      <th>Phone Number
-        <p-column-filter type="text" field="PhoneNumber" display="menu" />
-      </th>
-      <th>Email
-        <p-column-filter type="text" field="email" display="menu" />
-      </th>
-
-    </tr>
+    @if (layout.isPhone()) {
+      <tr>
+        <th class="gridHeader">Existing Customers</th>
+      </tr>
+      <tr>
+        <th class="oi-filter-bar">
+          <span>Filter by</span>
+          <span class="oi-filter-chip">First <p-column-filter type="text" field="FirstName" display="menu" /></span>
+          <span class="oi-filter-chip">Last <p-column-filter type="text" field="LastName" display="menu" /></span>
+          <span class="oi-filter-chip">Phone <p-column-filter type="text" field="PhoneNumber" display="menu" /></span>
+          <span class="oi-filter-chip">Email <p-column-filter type="text" field="email" display="menu" /></span>
+        </th>
+      </tr>
+    } @else {
+      <tr>
+        <th colspan="5" class="gridHeader" >Existing Customers</th>
+      </tr>
+      <tr>
+        <th>First Name
+          <p-column-filter type="text" field="FirstName" display="menu" />
+        </th>
+        <th>Last Name
+          <p-column-filter type="text" field="LastName" display="menu" />
+        </th>
+        <th>Phone Number
+          <p-column-filter type="text" field="PhoneNumber" display="menu" />
+        </th>
+        <th>Email
+          <p-column-filter type="text" field="email" display="menu" />
+        </th>
+  
+      </tr>
+    }
   </ng-template>
   <ng-template #body let-customer>
     <tr  [pSelectableRow]="customer">
-      <td>{{customer.firstName}}</td>
-      <td>{{customer.lastName}}</td>
-      <td>{{customer.phoneNumber |phoneFormat}}</td>
-      <td>{{customer.email}}</td>
+      @if (layout.isPhone()) {
+        <td class="oi-stacked-cell">
+          <div class="oi-stacked-title">{{customer.firstName}} {{customer.lastName}}</div>
+          <div class="oi-stacked-detail">{{customer.phoneNumber |phoneFormat}}</div>
+          <div class="oi-stacked-detail">{{customer.email}}</div>
+        </td>
+      } @else {
+        <td>{{customer.firstName}}</td>
+        <td>{{customer.lastName}}</td>
+        <td>{{customer.phoneNumber |phoneFormat}}</td>
+        <td>{{customer.email}}</td>
+      }
     </tr>
   </ng-template>
 </p-table>
@@ -49,7 +72,7 @@ currentPageReportTemplate="{first}-{last} of {totalRecords}"
 <button type="button" pButton (click)="done($event)" label="Done">Done</button>
 
 
-<p-dialog [header]="heading" [visible]="showNewCustomerDialog()" (visibleChange)="showNewCustomerDialog.set($event)" [modal]="true" [closable]="true" >
+<p-dialog [header]="heading" styleClass="oi-dialog-form" [draggable]="!layout.isPhone()" [visible]="showNewCustomerDialog()" (visibleChange)="showNewCustomerDialog.set($event)" [modal]="true" [closable]="true" >
   <p-fieldset legend="Customer" class="customerDetails">
     <span class="fieldOnSide">
       <label for="customerFirstName">First Name: </label>
@@ -76,7 +99,7 @@ currentPageReportTemplate="{first}-{last} of {totalRecords}"
     </span>
     <div class="address-panels">
       <address-panel  [AddressData]="billingAddress" Header="Billing Address" [isReadOnly]="false"></address-panel>
-      <p-divider layout="vertical" />
+      <p-divider layout="vertical" class="oi-hide-phone" />
       @if (configuration(); as config) {
         <address-panel [AddressData]="shippingAddress" Header="Shipping Address" [isHidden]="config.HideShippingAddress" [isReadOnly]="false"></address-panel>
       }

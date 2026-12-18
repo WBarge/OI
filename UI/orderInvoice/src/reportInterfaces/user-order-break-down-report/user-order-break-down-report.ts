@@ -14,6 +14,7 @@ import { DialogModule } from 'primeng/dialog';
 
 import { OrderStatus } from '../../model/results/order/orderStatus';
 
+import { LayoutService } from '../../services/layout/layout-service';
 @Component({
   imports: [
     FormsModule,
@@ -30,6 +31,8 @@ export class UserOrderBreakDownReport {
   private reportGenerationService = inject(UserOrinatedReportGenerationService);
     private reportDownloadService = inject(ReportDownloadService);
     private reportStatus = inject(ReportStatusService);
+  /** phone or not: a phone gets the full screen date picker and full width fields */
+  public readonly layout = inject(LayoutService);
     private changeDetector = inject(ChangeDetectorRef);
     private notify=inject(NotificationService);
     private reportId:string|null = null;
