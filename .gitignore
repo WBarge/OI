@@ -38,3 +38,5 @@ OI.Service/appsettings.Development.json
 /ProductManager.Service/appsettings.json
 
 *.ps1
+
+UI/sync.ffs_db
